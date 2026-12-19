@@ -64,6 +64,8 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
 .acts{display:grid;gap:10px;margin-top:14px}
 @media print{.hdr a.back,.bar,.no-print,.est{display:none!important}body{background:#fff}.step{border:0;padding:0}.done{display:block!important}main{padding:0}.print-only{display:block!important}}
 .print-only{display:none}
+.list td,.list th{font-size:14px;padding:8px 4px}.list .n{text-align:right;white-space:nowrap}.list tr.unk td{background:#fff6cc}.list .qty{width:56px}
+#rds.busy{color:var(--red);font-weight:600}
 </style>
 <header class="hdr"><img src="logo.png" alt="TSC — Tirupati Sales Corporation — Build With Trust"><a class="back" href="index.html">← वेबसाइट</a></header>
 <div class="est">यह कोटेशन अनुमानित है। सही कीमत के लिए TSC से बात करें।</div>
@@ -86,7 +88,10 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
 <section class="step no-print"><h2><i>3</i>मटेरियल स्लिप की फ़ोटो</h2>
   <label class="drop" for="ph"><b>📷 फ़ोटो लें या गैलरी से चुनें</b><img id="pv" alt="" hidden></label>
   <input type="file" id="ph" accept="image/*" capture="environment" hidden>
-  <p class="note">फ़ोटो से आइटम अपने-आप पढ़ने की सुविधा जल्द चालू होगी। तब तक नीचे से आइटम चुनकर जोड़िए।</p>
+  <button class="btn red" id="rdb" type="button" hidden style="width:100%;margin-top:10px">📖 स्लिप पढ़िए और कोटेशन बनाइए</button>
+  <p class="note" id="rds">फ़ोटो डालते ही ऊपर चुनी हुई पाइप कंपनी के भाव से कोटेशन बनेगा।</p>
+  <div id="rdo" hidden><table class="list rd"><thead><tr><th>क्र.</th><th>प्रोडक्ट</th><th class="n">नग</th><th class="n">MRP</th><th class="n">छूट</th><th class="n">रकम</th></tr></thead><tbody id="rdt"></tbody></table>
+  <p class="note">पीले आइटम पहचान में नहीं आए — उन्हें नीचे "आइटम जोड़िए" से सही चुनिए या WhatsApp पर पूछिए। ये सब आइटम नीचे कोटेशन में जुड़ गए हैं।</p></div>
 </section>
 
 <section class="step no-print"><h2><i>4</i>आइटम जोड़िए</h2>
@@ -110,7 +115,7 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
 <section class="step" id="s5"><h2 class="no-print"><i>5</i>आपका कोटेशन</h2>
   <div class="print-only"><img src="logo.png" alt="" style="height:50px"><p style="margin:4px 0">Tirupati Sales Corporation, Anand Nagar Road, Sharda Nagar, Nanded · +91 98603 16374</p><p style="font-weight:700">अनुमानित कोटेशन — यह अंतिम बिल नहीं है</p></div>
   <div class="qhead" id="qh"></div>
-  <table class="list"><thead><tr><th>आइटम</th><th style="text-align:right">मात्रा</th><th style="text-align:right">रकम (₹)</th><th class="no-print"></th></tr></thead><tbody id="lt"></tbody></table>
+  <table class="list"><thead><tr><th>क्र.</th><th>आइटम</th><th style="text-align:right">नग</th><th style="text-align:right">MRP</th><th style="text-align:right">छूट</th><th style="text-align:right">रकम (₹)</th><th class="no-print"></th></tr></thead><tbody id="lt"></tbody></table>
   <div class="tot"><span>अनुमानित कुल</span><span id="tt">₹0</span></div>
   <p class="note">कीमतें कंपनी की MRP पर हैं। छूट और असली भाव के लिए TSC से संपर्क करें। * वाले आइटम का भाव WhatsApp पर पूछिए।</p>
   <div class="acts no-print">
@@ -132,6 +137,8 @@ const SAN=[['Hindware','Hindware'],['Sonet','Sonet (भाव WhatsApp पर)']
 const CAT=['CPVC','uPVC','SWR','Solvent','Lubricant'];
 let D={pipe:{},san:{}},items=[];
 try{items=JSON.parse(localStorage.getItem('tsc_q')||'[]')}catch(e){}
+const API='https://tsc-slip.shaikh-imran-kasim.workers.dev';
+const disc=(b,g)=>{const t=(D.disc||{})[b];return t==null?0:typeof t==='number'?t:(t[g]??t._??0)};
 const save=()=>{try{localStorage.setItem('tsc_q',JSON.stringify(items))}catch(e){}};
 $('brands').innerHTML=BR.map(([b,s,on],i)=>`<label class="${on?'':'off'}"><input type="radio" name="br" value="${b}" ${i===0?'checked':''} ${on?'':'disabled'}><span>${b}<small>${s}</small></span></label>`).join('');
 const brand=()=>document.querySelector('input[name=br]:checked').value;
@@ -161,10 +168,10 @@ $('addb').onclick=()=>{const e=$('e4');e.textContent='';
   else{const t=$('sf').value.trim();items.push({g:'सैनिटरी',b,n:(t||b)+' (मॉडल बताइए)',c:'',p:0,q})}}
  save();draw();};
 // list
-const draw=()=>{const G=['CPVC','uPVC','SWR','Solvent','Lubricant','सैनिटरी'];let h='',tot=0;
- G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>x.g===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="4">${g}</td></tr>`;
-  rs.forEach(([x,i])=>{const a=x.p*x.q;tot+=a;h+=`<tr><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
- $('lt').innerHTML=h||`<tr><td colspan="4" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;
+const draw=()=>{const G=['CPVC','uPVC','SWR','Solvent','Lubricant','सैनिटरी'];let h='',tot=0,k=0;
+ G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>x.g===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="7">${g}</td></tr>`;
+  rs.forEach(([x,i])=>{const d=x.p?disc(x.b,x.g):0,a=x.p*x.q*(1-d/100);tot+=a;k++;h+=`<tr${x.p?'':' class="unk"'}><td>${k}</td><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(x.p).toLocaleString('en-IN'):'*'}</td><td class="n">${x.p?d+'%':''}</td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
+ $('lt').innerHTML=h||`<tr><td colspan="7" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;
  $('tt').textContent=fmt(tot);$('bt').textContent=fmt(tot);$('cnt').textContent=items.length;
  const d=new Date();$('qh').innerHTML=`<span>${esc($('nm').value||'ग्राहक')} ${$('mb').value?'· '+esc($('mb').value):''}</span><span>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} · ${esc(brand())} पाइप</span>`;
  return tot};
@@ -173,7 +180,22 @@ $('lt').addEventListener('click',e=>{const i=e.target.dataset.d;if(i==null)retur
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',draw));
 document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();draw()});
 // photo
-$('ph').onchange=()=>{const f=$('ph').files[0];if(!f)return;const im=$('pv');im.src=URL.createObjectURL(f);im.hidden=false};
+$('ph').onchange=()=>{const f=$('ph').files[0];if(!f)return;const im=$('pv');im.src=URL.createObjectURL(f);im.hidden=false;$('rdb').hidden=false;$('rds').classList.remove('busy');$('rds').textContent='अब "स्लिप पढ़िए" दबाइए। '+brand()+' के भाव से कोटेशन बनेगा।'};
+const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)});
+$('rdb').onclick=async()=>{const f=$('ph').files[0],st=$('rds');if(!f)return;if(!okInfo()){st.textContent='पहले ऊपर नाम और मोबाइल भरिए।';return}
+ const b=brand(),P=D.pipe[b]||[];if(!P.length){st.textContent=b+' की दर-सूची अभी नहीं जुड़ी है।';return}
+ $('rdb').disabled=true;st.classList.add('busy');st.textContent='स्लिप पढ़ी जा रही है… (30–40 सेकंड लग सकते हैं)';
+ try{const img=await shrink(f),r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:img})}),j=await r.json();
+  if(!r.ok||!j.lines)throw new Error(j.error||r.status);
+  if(!j.lines.length){st.textContent='स्लिप में आइटम नहीं पढ़े जा सके। साफ़ फ़ोटो डालिए या नीचे से आइटम चुनिए।';return}
+  let h='',tot=0;j.lines.forEach((l,k)=>{const row=l.code&&P.find(x=>x[3]===l.code);
+   if(row){const d=disc(b,row[0]),a=row[4]*l.qty*(1-d/100);tot+=a;items.push({g:row[0],b,n:row[1]+' '+(row[2]||''),c:row[3],p:row[4],q:l.qty});
+    h+=`<tr><td>${k+1}</td><td>${esc(row[1]+' '+(row[2]||''))}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${l.note?' · '+esc(l.note):''}</small></td><td class="n">${l.qty}</td><td class="n">${Math.round(row[4]).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td></tr>`}
+   else{items.push({g:'CPVC',b,n:l.text+' (पहचान नहीं हुआ)',c:'',p:0,q:l.qty});h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}<br><small>पहचान नहीं हुआ — भाव WhatsApp पर</small></td><td class="n">${l.qty}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`}});
+  h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;save();draw();
+  st.classList.remove('busy');st.textContent='स्लिप पढ़ ली गई ✓ नीचे देखिए।'}
+ catch(e){st.classList.remove('busy');st.textContent='अभी स्लिप नहीं पढ़ पाए। दोबारा कोशिश कीजिए या नीचे से आइटम चुनिए।'}
+ finally{$('rdb').disabled=false}};
 // validate + WhatsApp
 const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'');
  if(!n){$('e1').textContent='अपना नाम लिखिए';$('nm').focus();return false}
@@ -182,8 +204,8 @@ const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'')
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',()=>$('e1').textContent=''));
 $('wab').onclick=e=>{e.preventDefault();if(!okInfo()){$('s1').scrollIntoView();return}
  if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}$('e5').textContent='';
- const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.p?' = '+fmt(x.p*x.q):' = भाव बताइए'}`).join('\n');
- const msg=`नमस्ते Tirupati Sales,\nनाम: ${$('nm').value.trim()}\nमोबाइल: ${$('mb').value.trim()}\nसाइट: ${$('st').value.trim()||'-'}\nपाइप कंपनी: ${brand()}\n\n${L}\n\nअनुमानित कुल (MRP): ${fmt(t)}\nकृपया सही कोटेशन भेजिए।`;
+ const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.p?' = '+fmt(x.p*x.q*(1-disc(x.b,x.g)/100))+(disc(x.b,x.g)?' ('+disc(x.b,x.g)+'% छूट)':''):' = भाव बताइए'}`).join('\n');
+ const msg=`नमस्ते Tirupati Sales,\nनाम: ${$('nm').value.trim()}\nमोबाइल: ${$('mb').value.trim()}\nसाइट: ${$('st').value.trim()||'-'}\nपाइप कंपनी: ${brand()}\n\n${L}\n\nअनुमानित कुल: ${fmt(t)}\nकृपया सही कोटेशन भेजिए।`;
  window.open('https://wa.me/919860316374?text='+encodeURIComponent(msg),'_blank')||(location.href='https://wa.me/919860316374?text='+encodeURIComponent(msg))};
 $('prb').onclick=()=>{if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}draw();try{window.print()}catch(e){$('e5').textContent='प्रिंट इस प्रीव्यू में नहीं चलता, असली वेबसाइट पर चलेगा'}};
 // load rates

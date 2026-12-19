@@ -64,7 +64,7 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
 .acts{display:grid;gap:10px;margin-top:14px}
 @media print{.hdr a.back,.bar,.no-print,.est{display:none!important}body{background:#fff}.step{border:0;padding:0}.done{display:block!important}main{padding:0}.print-only{display:block!important}}
 .print-only{display:none}
-.list td,.list th{font-size:14px;padding:8px 4px}.list .n{text-align:right;white-space:nowrap}.list tr.unk td{background:#fff6cc}.list .qty{width:56px}
+.list{width:100%;border-collapse:collapse;border:1px solid #ddd}.list td,.list th{font-size:16px;padding:10px 6px;border-bottom:1px solid #e5e5e5;vertical-align:top}.list th{background:#222;color:#fff;font-size:15px}.list tr.grp td{background:#f1f1f1;font-weight:700}.list small{font-size:13px}.list .n{text-align:right;white-space:nowrap}.list tr.unk td{background:#fff6cc}.list .qty{width:56px}
 #rds.busy{color:var(--red);font-weight:600}
 </style>
 <header class="hdr"><img src="logo.png" alt="TSC — Tirupati Sales Corporation — Build With Trust"><a class="back" href="index.html">← वेबसाइट</a></header>
@@ -185,8 +185,9 @@ const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const m=
 $('rdb').onclick=async()=>{const f=$('ph').files[0],st=$('rds');if(!f)return;if(!okInfo()){st.textContent='पहले ऊपर नाम और मोबाइल भरिए।';return}
  const b=brand(),P=D.pipe[b]||[];if(!P.length){st.textContent=b+' की दर-सूची अभी नहीं जुड़ी है।';return}
  $('rdb').disabled=true;st.classList.add('busy');st.textContent='स्लिप पढ़ी जा रही है… (30–40 सेकंड लग सकते हैं)';
- try{const img=await shrink(f),r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:img})}),j=await r.json();
-  if(!r.ok||!j.lines)throw new Error(j.error||r.status);
+ try{const img=await shrink(f);let j,r,err='';
+  for(let t=0;t<3;t++){try{r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:img})});j=await r.json();if(r.ok&&j.lines)break;err=(j&&j.error||'')+' '+(j&&j.status||r.status)}catch(e){err='net'}j=null;if(t<2){st.textContent='सर्वर व्यस्त है, दोबारा कोशिश हो रही है… ('+(t+2)+'/3)';await new Promise(z=>setTimeout(z,4000))}}
+  if(!j)throw new Error(err);
   if(!j.lines.length){st.textContent='स्लिप में आइटम नहीं पढ़े जा सके। साफ़ फ़ोटो डालिए या नीचे से आइटम चुनिए।';return}
   let h='',tot=0;j.lines.forEach((l,k)=>{const row=l.code&&P.find(x=>x[3]===l.code);
    if(row){const d=disc(b,row[0]),a=row[4]*l.qty*(1-d/100);tot+=a;items.push({g:row[0],b,n:row[1]+' '+(row[2]||''),c:row[3],p:row[4],q:l.qty});
@@ -194,7 +195,7 @@ $('rdb').onclick=async()=>{const f=$('ph').files[0],st=$('rds');if(!f)return;if(
    else{items.push({g:'CPVC',b,n:l.text+' (पहचान नहीं हुआ)',c:'',p:0,q:l.qty});h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}<br><small>पहचान नहीं हुआ — भाव WhatsApp पर</small></td><td class="n">${l.qty}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`}});
   h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;save();draw();
   st.classList.remove('busy');st.textContent='स्लिप पढ़ ली गई ✓ नीचे देखिए।'}
- catch(e){st.classList.remove('busy');st.textContent='अभी स्लिप नहीं पढ़ पाए। दोबारा कोशिश कीजिए या नीचे से आइटम चुनिए।'}
+ catch(e){st.classList.remove('busy');st.textContent='अभी स्लिप नहीं पढ़ पाए ('+String(e.message||'').trim()+')। थोड़ी देर बाद दोबारा कोशिश कीजिए या नीचे से आइटम चुनिए।'}
  finally{$('rdb').disabled=false}};
 // validate + WhatsApp
 const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'');

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>अनुमानित कोटेशन | Tirupati Sales Corporation</title>
+<meta name="claude:search" content="A Hindi mobile page where a customer enters name and mobile, picks a plumbing pipe company, uploads a handwritten material slip photo, adds pipe and sanitary items, and gets an estimated quotation with print and WhatsApp buttons. Looks like a shop's clean step-by-step order form with a red accent.">
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, trustworthy shop counter; IDEA: a shop's estimate slip; PICTURE: the live quotation total; COLOUR+TYPE: site's white/charcoal/red, Mukta for Hindi; LAYOUT: one calm column of numbered steps */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#1e1e1e,#f1f1f1);--mute:light-dark(#666,#aaa);--grey:light-dark(#f4f4f4,#1d1d1d);--line:light-dark(#e3e3e3,#2e2e2e);--red:#d6232a;--warn:light-dark(#fff4d6,#3a2f10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--grey);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hdr{background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:5}
+.hdr img{height:44px}.hdr a.back{margin-left:auto;font:600 14px Montserrat,sans-serif;color:var(--red);text-decoration:none;padding:10px 0}
+.est{background:var(--warn);text-align:center;font-weight:600;padding:8px 14px;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:16px 14px 120px}
+h1{font-size:28px;line-height:1.15;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 16px}
+.step{background:var(--bg);border:1px solid var(--line);padding:16px;margin-bottom:14px}
+.step h2{font-size:19px;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.step h2 i{font-style:normal;background:var(--red);color:#fff;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px Montserrat,sans-serif;flex:none}
+label{display:block;font-weight:500;margin:10px 0 4px}
+input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:46px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;font:600 16px Mukta,sans-serif;border:1.5px solid transparent;cursor:pointer;text-decoration:none;border-radius:2px}
+.red{background:var(--red);color:#fff}.ghost{border-color:currentColor;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.err{color:#c0262c;font-size:14px;min-height:1em;margin-top:4px}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.brands label{margin:0;border:1.5px solid var(--line);padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;min-height:52px}
+.brands input{width:20px;min-height:0;height:20px;accent-color:var(--red);flex:none}
+.brands label:has(input:checked){border-color:var(--red)}
+.brands label.off{opacity:.55;cursor:not-allowed}.brands small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.drop{border:2px dashed var(--line);padding:18px;text-align:center;cursor:pointer;display:block}
+.drop img{max-width:100%;max-height:240px;display:block;margin:10px auto 0}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tabs button{font:600 15px Mukta,sans-serif;padding:8px 14px;min-height:44px;border:1.5px solid var(--line);background:none;color:inherit;cursor:pointer}
+.tabs button[aria-pressed=true]{border-color:var(--red);color:var(--red)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:end}
+.add .full{grid-column:1/-1}.add[hidden]{display:none}
+.list{width:100%;border-collapse:collapse;font-size:15px;margin-top:6px}
+.list th{text-align:left;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 4px;font-size:13px}
+.list td{border-bottom:1px solid var(--line);padding:8px 4px;vertical-align:top}
+.list td.n{text-align:right;white-space:nowrap}
+.list .grp td{background:var(--grey);font-weight:600;font-size:14px}
+.list button{background:none;border:0;color:var(--red);font-size:20px;cursor:pointer;min-width:36px;min-height:36px}
+.qty{width:64px;min-height:36px;padding:4px 6px;text-align:right}
+.empty{color:var(--mute);text-align:center;padding:16px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:12px 4px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px;z-index:6}
+.bar .in{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.bar .sum{flex:1;line-height:1.2}.bar .sum small{display:block;color:var(--mute);font-size:13px}.bar .sum b{font-size:22px;white-space:nowrap}
+.done{display:none}.done.on{display:block}
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:15px}
+.acts{display:grid;gap:10px;margin-top:14px}
+@media print{.hdr a.back,.bar,.no-print,.est{display:none!important}body{background:#fff}.step{border:0;padding:0}.done{display:block!important}main{padding:0}.print-only{display:block!important}}
+.print-only{display:none}
+</style>
+<header class="hdr"><img src="logo.png" alt="TSC — Tirupati Sales Corporation — Build With Trust"><a class="back" href="index.html">← वेबसाइट</a></header>
+<div class="est">यह कोटेशन अनुमानित है। सही कीमत के लिए TSC से बात करें।</div>
+<main>
+<h1>अनुमानित कोटेशन बनाइए</h1>
+<p class="sub">स्लिप की फ़ोटो डालिए और आइटम चुनिए। कुल रकम नीचे दिखती रहेगी।</p>
+
+<section class="step no-print" id="s1"><h2><i>1</i>आपकी जानकारी</h2>
+  <label for="nm">नाम</label><input id="nm" autocomplete="name" placeholder="जैसे: राहुल पाटिल">
+  <label for="mb">मोबाइल नंबर</label><input id="mb" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10 अंकों का नंबर">
+  <label for="st">साइट / इलाका (ज़रूरी नहीं)</label><input id="st" placeholder="जैसे: वज़ीराबाद, नांदेड़">
+  <div class="err" id="e1"></div>
+</section>
+
+<section class="step no-print"><h2><i>2</i>पाइप किस कंपनी का चाहिए?</h2>
+  <div class="brands" id="brands"></div>
+  <p class="note">बाकी कंपनियों की दर-सूची जल्द जुड़ेगी।</p>
+</section>
+
+<section class="step no-print"><h2><i>3</i>मटेरियल स्लिप की फ़ोटो</h2>
+  <label class="drop" for="ph"><b>📷 फ़ोटो लें या गैलरी से चुनें</b><img id="pv" alt="" hidden></label>
+  <input type="file" id="ph" accept="image/*" capture="environment" hidden>
+  <p class="note">फ़ोटो से आइटम अपने-आप पढ़ने की सुविधा जल्द चालू होगी। तब तक नीचे से आइटम चुनकर जोड़िए।</p>
+</section>
+
+<section class="step no-print"><h2><i>4</i>आइटम जोड़िए</h2>
+  <div class="tabs" role="group" aria-label="आइटम का प्रकार"><button id="tp" aria-pressed="true">पाइप-फ़िटिंग</button><button id="ts" aria-pressed="false">सैनिटरी</button></div>
+  <div id="ap" class="add">
+    <div class="full"><label for="pc">श्रेणी</label><select id="pc"></select></div>
+    <div class="full"><label for="pi">आइटम</label><select id="pi"></select></div>
+    <div><label for="pz">साइज़</label><select id="pz"></select></div>
+    <div><label for="pq">मात्रा</label><input id="pq" type="number" min="1" value="1" inputmode="numeric"></div>
+  </div>
+  <div id="as" class="add" hidden>
+    <div class="full"><label for="sb">कंपनी</label><select id="sb"></select></div>
+    <div class="full"><label for="sf">खोजें (जैसे: wall hung, pillar cock, flush)</label><input id="sf" placeholder="नाम या कोड लिखिए"></div>
+    <div><label for="sm">मॉडल</label><select id="sm"></select></div>
+    <div><label for="sq">मात्रा</label><input id="sq" type="number" min="1" value="1" inputmode="numeric"></div>
+  </div>
+  <div class="err" id="e4"></div>
+  <button class="btn red" id="addb" style="width:100%;margin-top:10px">+ लिस्ट में जोड़िए</button>
+</section>
+
+<section class="step" id="s5"><h2 class="no-print"><i>5</i>आपका कोटेशन</h2>
+  <div class="print-only"><img src="logo.png" alt="" style="height:50px"><p style="margin:4px 0">Tirupati Sales Corporation, Anand Nagar Road, Sharda Nagar, Nanded · +91 98603 16374</p><p style="font-weight:700">अनुमानित कोटेशन — यह अंतिम बिल नहीं है</p></div>
+  <div class="qhead" id="qh"></div>
+  <table class="list"><thead><tr><th>आइटम</th><th style="text-align:right">मात्रा</th><th style="text-align:right">रकम (₹)</th><th class="no-print"></th></tr></thead><tbody id="lt"></tbody></table>
+  <div class="tot"><span>अनुमानित कुल</span><span id="tt">₹0</span></div>
+  <p class="note">कीमतें कंपनी की MRP पर हैं। छूट और असली भाव के लिए TSC से संपर्क करें। * वाले आइटम का भाव WhatsApp पर पूछिए।</p>
+  <div class="acts no-print">
+    <a class="btn red" id="wab" href="#">सही कोटेशन के लिए TSC को WhatsApp करें</a>
+    <button class="btn ghost" id="prb">प्रिंट / PDF</button>
+  </div>
+  <div class="err no-print" id="e5"></div>
+</section>
+</main>
+<div class="bar no-print"><div class="in"><div class="sum"><small>अनुमानित कुल · <span id="cnt">0</span> आइटम</small><b id="bt">₹0</b></div><a class="btn red" href="#s5">कोटेशन देखें</a></div></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const BR=[['Birla','दर-सूची जुड़ी है',1],['Truflow','जल्द',0],['Astral','जल्द',0],['Ashirvad','जल्द',0]];
+const SAN=[['Hindware','Hindware'],['Sonet','Sonet (भाव WhatsApp पर)'],['Vanity','Vanity Collection (भाव WhatsApp पर)'],['Bathtub','Bathtub Collection']];
+const CAT=['CPVC','uPVC','SWR','Solvent','Lubricant'];
+let D={pipe:{},san:{}},items=[];
+try{items=JSON.parse(localStorage.getItem('tsc_q')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('tsc_q',JSON.stringify(items))}catch(e){}};
+$('brands').innerHTML=BR.map(([b,s,on],i)=>`<label class="${on?'':'off'}"><input type="radio" name="br" value="${b}" ${i===0?'checked':''} ${on?'':'disabled'}><span>${b}<small>${s}</small></span></label>`).join('');
+const brand=()=>document.querySelector('input[name=br]:checked').value;
+// tabs
+const tab=p=>{$('tp').setAttribute('aria-pressed',p);$('ts').setAttribute('aria-pressed',!p);$('ap').hidden=!p;$('as').hidden=p;$('e4').textContent=''};
+$('tp').onclick=()=>tab(true);$('ts').onclick=()=>tab(false);
+// pipe pickers
+const P=()=>D.pipe[brand()]||[];
+const fillPC=()=>{$('pc').innerHTML=CAT.filter(c=>P().some(r=>r[0]===c)).map(c=>`<option>${c}</option>`).join('');fillPI()};
+const fillPI=()=>{const s=[...new Set(P().filter(r=>r[0]===$('pc').value).map(r=>r[1]))].sort();$('pi').innerHTML=s.map(x=>`<option>${esc(x)}</option>`).join('');fillPZ()};
+const fillPZ=()=>{const rs=P().filter(r=>r[0]===$('pc').value&&r[1]===$('pi').value);$('pz').innerHTML=rs.map((r,i)=>`<option value="${esc(r[3])}">${esc(r[2]||r[3])}</option>`).join('')};
+$('pc').onchange=fillPI;$('pi').onchange=fillPZ;
+// sanitary pickers
+$('sb').innerHTML=SAN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
+const fillSM=()=>{const b=$('sb').value,q=$('sf').value.trim().toLowerCase(),rs=(D.san[b]||[]);$('sf').disabled=!rs.length;
+ if(!rs.length){$('sm').innerHTML=`<option value="">भाव WhatsApp पर पूछें</option>`;return}
+ const m=rs.filter(r=>!q||(r[0]+' '+r[1]).toLowerCase().includes(q)).slice(0,150);
+ $('sm').innerHTML=m.length?m.map(r=>`<option value="${esc(r[1])}">${esc(r[0])} · ${esc(r[1])} · ${fmt(r[2])}</option>`).join(''):`<option value="">कुछ नहीं मिला</option>`};
+$('sb').onchange=fillSM;$('sf').oninput=fillSM;
+// add
+$('addb').onclick=()=>{const e=$('e4');e.textContent='';
+ if(!$('ap').hidden){const q=Math.max(1,parseInt($('pq').value)||0),r=P().find(r=>r[3]===$('pz').value&&r[1]===$('pi').value);
+  if(!r){e.textContent='पहले आइटम और साइज़ चुनिए';return}
+  items.push({g:r[0],b:brand(),n:`${r[1]} ${r[2]}`.trim(),c:r[3],p:r[4],q})}
+ else{const b=$('sb').value,q=Math.max(1,parseInt($('sq').value)||0),rs=D.san[b]||[];
+  if(rs.length){const r=rs.find(r=>r[1]===$('sm').value);if(!r){e.textContent='पहले मॉडल चुनिए';return}items.push({g:'सैनिटरी',b,n:r[0],c:r[1],p:r[2],q})}
+  else{const t=$('sf').value.trim();items.push({g:'सैनिटरी',b,n:(t||b)+' (मॉडल बताइए)',c:'',p:0,q})}}
+ save();draw();};
+// list
+const draw=()=>{const G=['CPVC','uPVC','SWR','Solvent','Lubricant','सैनिटरी'];let h='',tot=0;
+ G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>x.g===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="4">${g}</td></tr>`;
+  rs.forEach(([x,i])=>{const a=x.p*x.q;tot+=a;h+=`<tr><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
+ $('lt').innerHTML=h||`<tr><td colspan="4" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;
+ $('tt').textContent=fmt(tot);$('bt').textContent=fmt(tot);$('cnt').textContent=items.length;
+ const d=new Date();$('qh').innerHTML=`<span>${esc($('nm').value||'ग्राहक')} ${$('mb').value?'· '+esc($('mb').value):''}</span><span>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} · ${esc(brand())} पाइप</span>`;
+ return tot};
+$('lt').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;items[i].q=Math.max(1,parseInt(e.target.value)||1);save();draw()});
+$('lt').addEventListener('click',e=>{const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);save();draw()});
+['nm','mb'].forEach(id=>$(id).addEventListener('input',draw));
+document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();draw()});
+// photo
+$('ph').onchange=()=>{const f=$('ph').files[0];if(!f)return;const im=$('pv');im.src=URL.createObjectURL(f);im.hidden=false};
+// validate + WhatsApp
+const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'');
+ if(!n){$('e1').textContent='अपना नाम लिखिए';$('nm').focus();return false}
+ if(m.length!==10){$('e1').textContent='10 अंकों का मोबाइल नंबर लिखिए';$('mb').focus();return false}
+ $('e1').textContent='';return true};
+['nm','mb'].forEach(id=>$(id).addEventListener('input',()=>$('e1').textContent=''));
+$('wab').onclick=e=>{e.preventDefault();if(!okInfo()){$('s1').scrollIntoView();return}
+ if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}$('e5').textContent='';
+ const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.p?' = '+fmt(x.p*x.q):' = भाव बताइए'}`).join('\n');
+ const msg=`नमस्ते Tirupati Sales,\nनाम: ${$('nm').value.trim()}\nमोबाइल: ${$('mb').value.trim()}\nसाइट: ${$('st').value.trim()||'-'}\nपाइप कंपनी: ${brand()}\n\n${L}\n\nअनुमानित कुल (MRP): ${fmt(t)}\nकृपया सही कोटेशन भेजिए।`;
+ window.open('https://wa.me/919860316374?text='+encodeURIComponent(msg),'_blank')||(location.href='https://wa.me/919860316374?text='+encodeURIComponent(msg))};
+$('prb').onclick=()=>{if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}draw();try{window.print()}catch(e){$('e5').textContent='प्रिंट इस प्रीव्यू में नहीं चलता, असली वेबसाइट पर चलेगा'}};
+// load rates
+fetch('rates.json').then(r=>r.json()).then(j=>{D=j;fillPC();fillSM();draw();
+ const cat=new URLSearchParams(location.search).get('cat')||'';if(/Pipe|UPVC/i.test(cat))tab(true);else if(cat)tab(false);
+}).catch(()=>{$('e4').textContent='दर-सूची लोड नहीं हुई, पेज फिर से खोलिए'});
+draw();
+}
+</script>
+</body>
+</html>

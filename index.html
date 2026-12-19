@@ -99,6 +99,51 @@ a{color:inherit}.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.wrap{max-width
 </div></section>
 
 <style>
+.dw-bg{position:fixed;inset:0;background:#0008;z-index:20;display:none}
+.dw{position:fixed;left:0;right:0;bottom:0;z-index:21;background:var(--bg);max-height:88vh;overflow:auto;transform:translateY(105%);transition:transform .3s;border-radius:14px 14px 0 0;box-shadow:0 -10px 40px #0005}
+.dw.on{transform:none}.dw-bg.on{display:block}
+.dw-in{max-width:720px;margin:0 auto;padding:14px 18px 26px}
+.dw-grip{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.dw-top{display:flex;gap:14px;align-items:center}
+.dw-top img{width:96px;height:96px;object-fit:cover;flex:none;background:var(--grey)}
+.dw-top h3{font-size:20px;margin-bottom:4px}.dw-top p{margin:0;color:var(--mute);font-size:14px}
+.dw-x{margin-left:auto;align-self:flex-start;width:44px;height:44px;border:1px solid var(--line);background:none;color:inherit;font-size:22px;cursor:pointer;flex:none}
+.dw h4{font:600 14px Montserrat,sans-serif;margin:18px 0 8px;color:var(--mute)}
+.dw-cats{display:grid;gap:8px}
+.dw-cats a{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);text-decoration:none;min-height:52px}
+.dw-cats a b{display:block;font-size:15px}.dw-cats a span{font-size:13px;color:var(--mute)}
+.dw-cats a i{flex:none;width:34px;height:42px;background:var(--red);color:#fff;font:700 10px Montserrat,sans-serif;display:grid;place-items:center;font-style:normal}
+.dw-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.dw-acts .btn{width:100%;font-family:Mukta,Montserrat,sans-serif;font-size:16px}
+@media(max-width:480px){.dw-acts{grid-template-columns:1fr}}
+</style>
+<div class="dw-bg" id="dwbg"></div>
+<div class="dw" id="dw" role="dialog" aria-modal="true" aria-labelledby="dwt"><div class="dw-in">
+  <div class="dw-grip"></div>
+  <div class="dw-top"><img id="dwimg" alt=""><div><h3 id="dwt"></h3><p id="dws"></p></div><button class="dw-x" id="dwx" aria-label="बंद करें">×</button></div>
+  <h4>कैटलॉग देखें</h4><div class="dw-cats" id="dwc"></div>
+  <div class="dw-acts"><a class="btn red" id="dwwa" href="#">WhatsApp पर भाव पूछिए</a><a class="btn ghost" id="dwq" href="quote.html">कोटेशन बनाइए</a></div>
+</div></div>
+
+<style>
+.cv{position:fixed;inset:0;z-index:30;background:#2a2a2a;display:none;flex-direction:column}
+.cv.on{display:flex}
+.cv-bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#1a1a1a;color:#fff}
+.cv-bar b{font:600 15px Montserrat,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cv-bar button,.cv-bar a{min-width:44px;min-height:44px;border:1px solid #555;background:none;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;text-decoration:none;padding:0 10px}
+.cv-pages{flex:1;overflow:auto;padding:10px 0;-webkit-overflow-scrolling:touch}
+.cv-pages canvas{display:block;margin:0 auto 10px;max-width:100%;height:auto;background:#fff;box-shadow:0 2px 10px #0006}
+.cv-msg{color:#ddd;text-align:center;padding:30px 16px;font:16px Mukta,Montserrat,sans-serif}
+.cv-foot{display:flex;gap:10px;padding:10px 12px;background:#1a1a1a}
+.cv-foot .btn{flex:1;font-family:Mukta,Montserrat,sans-serif;font-size:16px}
+</style>
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-labelledby="cvt">
+  <div class="cv-bar"><button id="cvx" aria-label="बंद करें">←</button><b id="cvt"></b><span id="cvn" style="font-size:13px;color:#bbb;white-space:nowrap"></span><a id="cvd" href="#" target="_blank" rel="noopener" aria-label="PDF खोलें">⤓</a></div>
+  <div class="cv-pages" id="cvp"></div>
+  <div class="cv-foot"><a class="btn red" id="cvwa" href="#">WhatsApp पर भाव</a><a class="btn ghost" style="color:#fff" id="cvq" href="quote.html">कोटेशन बनाइए</a></div>
+</div>
+
+<style>
 .spaces{background:var(--grey)}
 .sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .sp{position:relative;min-height:300px;display:flex;align-items:flex-end;padding:24px;color:#fff;text-decoration:none;overflow:hidden}
@@ -207,7 +252,38 @@ const R=[
  ["CPVC / UPVC Pipes","Pipes, elbows, tees & valves","",'M6 22h30q8 0 8 8v28M6 34h18q8 0 8 8v16']
 ];
 const wa=t=>'https://wa.me/919860316374?text='+encodeURIComponent(t);
-document.getElementById('cgrid').innerHTML=R.map(r=>`<a class="cat" href="${wa('Hello Tirupati Sales, please send photos and price of '+r[0])}"><div class="img">${r[2]?`<img src="${r[2]}" alt="${r[1]}" loading="lazy">`:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r[3]}"/></svg>`}</div><h3>${r[0]}</h3><small>${r[1]}</small><span>Get photos &amp; price →</span></a>`).join('');
+const C={vanity:['Vanity Collection','वैनिटी कैबिनेट, मिरर के साथ'],hindware:['Hindware','बाथवेयर कलेक्शन 2026'],'sonet-sanitary':['Sonet Sanitary','कमोड, बेसिन, पैन 2026'],'sonet-cp':['Sonet CP','नल, मिक्सर, किचन सिंक'],'zeecry-shower-panel':['Shower Panel Collection','मल्टी-फ़ंक्शन शावर पैनल'],bathtub:['Bathtub Collection','फ़्रीस्टैंडिंग बाथटब'],'birla-plumbing':['Birla Plumbing','CPVC, uPVC, SWR दर-सूची']};
+const M={"Vanity Cabinets":['vanity'],"Wash Basins":['hindware','sonet-sanitary'],"Kitchen Sinks & Mixers":['hindware','sonet-cp'],"Faucets & Taps":['sonet-sanitary','hindware'],"WCs & Commodes":['sonet-sanitary','hindware'],"Showers & Shower Panels":['zeecry-shower-panel'],"Bathtubs":['bathtub'],"CPVC / UPVC Pipes":['birla-plumbing']};
+const dw=document.getElementById('dw'),dwbg=document.getElementById('dwbg');let last=null;
+const openDw=i=>{const r=R[i];last=document.activeElement;
+ document.getElementById('dwt').textContent=r[0];document.getElementById('dws').textContent=r[1];
+ const im=document.getElementById('dwimg');im.style.display=r[2]?'':'none';if(r[2])im.src=r[2];
+ document.getElementById('dwc').innerHTML=(M[r[0]]||[]).map(k=>`<a href="catalogs/${k}.pdf" data-k="${k}" data-c="${i}"><i>PDF</i><div><b>${C[k][0]}</b><span>${C[k][1]}</span></div></a>`).join('');
+ document.getElementById('dwwa').href=wa('नमस्ते Tirupati Sales, मुझे '+r[0]+' का भाव चाहिए');
+ document.getElementById('dwq').href='quote.html?cat='+encodeURIComponent(r[0]);
+ dw.classList.add('on');dwbg.classList.add('on');document.getElementById('dwx').focus();};
+const closeDw=()=>{dw.classList.remove('on');dwbg.classList.remove('on');if(last)last.focus();};
+dwbg.onclick=closeDw;document.getElementById('dwx').onclick=closeDw;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDw()});
+// catalogue viewer (PDF.js, loaded only when first needed)
+const cv=document.getElementById('cv'),cvp=document.getElementById('cvp');let lib=null,job=0;
+const loadLib=()=>lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='js/pdf.worker.min.js';ok(pdfjsLib)};s.onerror=no;document.head.appendChild(s)}));
+const openCv=(k,i)=>{const r=R[i],url='catalogs/'+k+'.pdf',my=++job;closeDw();
+ document.getElementById('cvt').textContent=C[k][0];document.getElementById('cvn').textContent='';document.getElementById('cvd').href=url;
+ document.getElementById('cvwa').href=wa('नमस्ते Tirupati Sales, मुझे '+C[k][0]+' कैटलॉग से '+r[0]+' का भाव चाहिए');
+ document.getElementById('cvq').href='quote.html?cat='+encodeURIComponent(r[0]);
+ cvp.innerHTML='<p class="cv-msg">कैटलॉग खुल रहा है…</p>';cv.classList.add('on');document.body.style.overflow='hidden';document.getElementById('cvx').focus();
+ loadLib().then(L=>{const t=L.getDocument({url,disableAutoFetch:true});t.onProgress=p=>{if(my===job&&p.total&&cvp.firstChild&&cvp.firstChild.className==='cv-msg')cvp.firstChild.textContent='कैटलॉग खुल रहा है… '+Math.round(p.loaded/p.total*100)+'%'};return t.promise}).then(doc=>{
+  if(my!==job)return;cvp.innerHTML='';document.getElementById('cvn').textContent=doc.numPages+' पेज';
+  const W=Math.min(cvp.clientWidth,1100)*(window.devicePixelRatio>1?1.6:1);
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||e.target.dataset.done)return;e.target.dataset.done=1;const n=+e.target.dataset.n;
+   doc.getPage(n).then(pg=>{const v=pg.getViewport({scale:1}),sc=W/v.width,vp=pg.getViewport({scale:sc}),c=e.target;c.width=vp.width;c.height=vp.height;return pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise})}),{root:cvp,rootMargin:'600px 0px'});
+  for(let n=1;n<=doc.numPages;n++){const c=document.createElement('canvas');c.dataset.n=n;c.width=600;c.height=800;c.setAttribute('aria-label','पेज '+n);cvp.appendChild(c);io.observe(c)}
+ }).catch(()=>{if(my===job)cvp.innerHTML='<p class="cv-msg">कैटलॉग यहाँ नहीं खुल पाया। ऊपर ⤓ दबाकर खोलिए या WhatsApp पर पूछिए।</p>'});};
+const closeCv=()=>{job++;cv.classList.remove('on');cvp.innerHTML='';document.body.style.overflow=''};
+document.getElementById('cvx').onclick=closeCv;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cv.classList.contains('on'))closeCv()});
+document.getElementById('dwc').addEventListener('click',e=>{const a=e.target.closest('a[data-k]');if(!a)return;e.preventDefault();openCv(a.dataset.k,+a.dataset.c)});
+document.getElementById('cgrid').addEventListener('click',e=>{const a=e.target.closest('.cat');if(!a)return;e.preventDefault();const i=+a.dataset.i,ks=M[R[i][0]]||[];if(ks.length===1)openCv(ks[0],i);else openDw(i)});
+document.getElementById('cgrid').innerHTML=R.map((r,i)=>`<a class="cat" data-i="${i}" href="${wa('Hello Tirupati Sales, please send photos and price of '+r[0])}"><div class="img">${r[2]?`<img src="${r[2]}" alt="${r[1]}" loading="lazy">`:`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${r[3]}"/></svg>`}</div><h3>${r[0]}</h3><small>${r[1]}</small><span>Catalogue &amp; price →</span></a>`).join('');
 document.getElementById('fcat').innerHTML=R.slice(0,6).map(r=>`<li><a href="#cats">${r[0]}</a></li>`).join('');
 document.getElementById('pr').innerHTML=R.map(r=>`<option>${r[0]}</option>`).join('')+'<option>Complete bathroom set</option><option>Other</option>';
 const D=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];

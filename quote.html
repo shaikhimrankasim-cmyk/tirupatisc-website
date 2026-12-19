@@ -91,7 +91,7 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
   <button class="btn red" id="rdb" type="button" hidden style="width:100%;margin-top:10px">📖 स्लिप पढ़िए और कोटेशन बनाइए</button>
   <p class="note" id="rds">फ़ोटो डालते ही ऊपर चुनी हुई पाइप कंपनी के भाव से कोटेशन बनेगा।</p>
   <div id="rdo" hidden><table class="list rd"><thead><tr><th>क्र.</th><th>प्रोडक्ट</th><th class="n">नग</th><th class="n">MRP</th><th class="n">छूट</th><th class="n">रकम</th></tr></thead><tbody id="rdt"></tbody></table>
-  <p class="note">पीले आइटम पहचान में नहीं आए — उन्हें नीचे "आइटम जोड़िए" से सही चुनिए या WhatsApp पर पूछिए। ये सब आइटम नीचे कोटेशन में जुड़ गए हैं।</p></div>
+  <p class="note">पीले आइटम पहचान में नहीं आए — नीचे "आपका कोटेशन" में उनके सर्च बॉक्स में नाम या कोड लिखकर सही आइटम चुनिए। ये सब आइटम नीचे कोटेशन में जुड़ गए हैं।</p></div>
 </section>
 
 <section class="step no-print"><h2><i>4</i>आइटम जोड़िए</h2>
@@ -133,8 +133,19 @@ const $=id=>document.getElementById(id);
 const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BR=[['Birla','दर-सूची जुड़ी है',1],['Truflow','जल्द',0],['Astral','जल्द',0],['Ashirvad','जल्द',0]];
-const SAN=[['Hindware','Hindware'],['Sonet','Sonet (भाव WhatsApp पर)'],['Vanity','Vanity Collection (भाव WhatsApp पर)'],['Bathtub','Bathtub Collection']];
-const CAT=['CPVC','uPVC','SWR','Solvent','Lubricant'];
+const SAN=[['Hindware','Hindware'],['Sonet Sanitary','Sonet सैनिटरी (WC, बेसिन, पैन)'],['Sonet CP','Sonet नल, शावर, सिंक, एक्सेसरीज़'],['Bathtub','Bathtub Collection'],['Vanity','Vanity Collection (भाव WhatsApp पर)'],['Shower Panel','Shower Panel (भाव WhatsApp पर)']];
+const UNK='पहचान नहीं हुए — सर्च करके चुनिए';
+// search helpers: Hindi/Marathi words and inch fractions -> catalogue words
+const SYN={'टी':'tee','एल्बो':'elbow','एलबो':'elbow','एल्बोव':'elbow','कोहनी':'elbow','सॉकेट':'socket','सोकेट':'socket','कपलर':'coupler','कप्लर':'coupler','कपलिंग':'coupling','पाइप':'pipe','पाईप':'pipe','बेंड':'bend','बैंड':'bend','वाल्व':'valve','वॉल्व':'valve','बॉल':'ball','बाल':'ball','सॉल्वेंट':'solvent','सोल्वेंट':'solvent','यूनियन':'union','कैप':'cap','प्लग':'plug','बुश':'bush','रिड्यूसर':'reducer','रेड्यूसर':'reducer','रिड्यूसिंग':'reducing','टैंक':'tank','टंकी':'tank','निपल':'nipple','निप्पल':'nipple','पीतल':'brass','ब्रास':'brass','क्लैंप':'clamp','क्लिप':'clip','ट्रैप':'trap','जाली':'jali','नल':'cock','बिब':'bib','पिलर':'pillar','एंगल':'angle','शावर':'shower','मिक्सर':'mixer','बेसिन':'basin','सिंक':'sink','कमोड':'ewc','डोर':'door','फ्लैंज':'flange','एमटीए':'mta','एफटीए':'fta','स्टेप':'step','ओवर':'over','लॉन्ग':'long','तार':'tape','टेफ्लॉन':'ptfe','कॉलम':'column','केसिंग':'casing'};
+const FR=[[/(\d)\s*-?\s*1\/2/g,'$1½'],[/(\d)\s*-?\s*1\/4/g,'$1¼'],[/(\d)\s*-?\s*3\/4/g,'$1¾'],[/\b1\/2\b|\b0?\.5\b/g,'½'],[/\b3\/4\b|\b0?\.75\b/g,'¾'],[/\b1\/4\b/g,'¼'],[/1\.5/g,'1½'],[/2\.5/g,'2½'],[/1\.25/g,'1¼']];
+const norm=t=>{t=String(t).toLowerCase().replace(/["”“″']|inch|इंच|नग|nos?\b|pcs?\b/g,' ');FR.forEach(([a,b])=>t=t.replace(a,b));return t.split(/[\s,()\-:/x×]+/).map(w=>SYN[w]||w).filter(w=>w&&w.length>0)};
+const rowsOf=(b,kind)=>kind==='p'?(D.pipe[b]||[]).map((r,i)=>({i,n:r[1],s:r[2],c:r[3],p:r[4],g:r[0],img:r[5]||''})):(D.san[b]||[]).map((r,i)=>({i,n:r[0],s:'',c:r[1],p:r[2],g:'सैनिटरी',img:r[3]||''}));
+const search=(b,kind,q,lim=25)=>{const qs=norm(q);if(!qs.length)return[];const out=[];
+ const isSz=w=>/^\d+[½¼¾]?$|^[½¼¾]$/.test(w)&&!/^\d{6,}$/.test(w);
+ rowsOf(b,kind).forEach(r=>{const hay=(r.g+' '+r.n+' '+r.c).toLowerCase(),sz=String(r.s+' '+r.n).toLowerCase().split(/[\s/x×,()]+/);let sc=0,miss=0;
+  qs.forEach(w=>{if(isSz(w)){if(sz.includes(w))sc+=3;else miss++}else if(hay.includes(w)||String(r.s).toLowerCase().includes(w))sc+=w.length>2?2:1;else miss++});
+  if(sc)out.push([sc-miss*0.5,r])});
+ return out.sort((a,b)=>b[0]-a[0]||a[1].n.length-b[1].n.length).slice(0,lim).map(x=>x[1])};
 let D={pipe:{},san:{}},items=[];
 try{items=JSON.parse(localStorage.getItem('tsc_q')||'[]')}catch(e){}
 const API='https://tsc-slip.shaikh-imran-kasim.workers.dev';
@@ -147,16 +158,16 @@ const tab=p=>{$('tp').setAttribute('aria-pressed',p);$('ts').setAttribute('aria-
 $('tp').onclick=()=>tab(true);$('ts').onclick=()=>tab(false);
 // pipe pickers
 const P=()=>D.pipe[brand()]||[];
-const fillPC=()=>{$('pc').innerHTML=CAT.filter(c=>P().some(r=>r[0]===c)).map(c=>`<option>${c}</option>`).join('');fillPI()};
+const fillPC=()=>{$('pc').innerHTML=[...new Set(P().map(r=>r[0]))].map(c=>`<option>${c}</option>`).join('');fillPI()};
 const fillPI=()=>{const s=[...new Set(P().filter(r=>r[0]===$('pc').value).map(r=>r[1]))].sort();$('pi').innerHTML=s.map(x=>`<option>${esc(x)}</option>`).join('');fillPZ()};
 const fillPZ=()=>{const rs=P().filter(r=>r[0]===$('pc').value&&r[1]===$('pi').value);$('pz').innerHTML=rs.map((r,i)=>`<option value="${esc(r[3])}">${esc(r[2]||r[3])}</option>`).join('')};
 $('pc').onchange=fillPI;$('pi').onchange=fillPZ;
 // sanitary pickers
 $('sb').innerHTML=SAN.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');
-const fillSM=()=>{const b=$('sb').value,q=$('sf').value.trim().toLowerCase(),rs=(D.san[b]||[]);$('sf').disabled=!rs.length;
- if(!rs.length){$('sm').innerHTML=`<option value="">भाव WhatsApp पर पूछें</option>`;return}
- const m=rs.filter(r=>!q||(r[0]+' '+r[1]).toLowerCase().includes(q)).slice(0,150);
- $('sm').innerHTML=m.length?m.map(r=>`<option value="${esc(r[1])}">${esc(r[0])} · ${esc(r[1])} · ${fmt(r[2])}</option>`).join(''):`<option value="">कुछ नहीं मिला</option>`};
+const fillSM=()=>{const b=$('sb').value,q=$('sf').value.trim(),all=rowsOf(b,'s');$('sf').disabled=!all.length;
+ if(!all.length){$('sm').innerHTML=`<option value="">भाव WhatsApp पर पूछें</option>`;return}
+ const m=q?search(b,'s',q,150):all.slice(0,150);
+ $('sm').innerHTML=m.length?m.map(r=>`<option value="${r.i}">${esc(r.n)}${r.c?' · '+esc(r.c):''} · ${r.p?fmt(r.p):'भाव WhatsApp पर'}</option>`).join(''):`<option value="">कुछ नहीं मिला</option>`};
 $('sb').onchange=fillSM;$('sf').oninput=fillSM;
 // add
 $('addb').onclick=()=>{const e=$('e4');e.textContent='';
@@ -164,19 +175,23 @@ $('addb').onclick=()=>{const e=$('e4');e.textContent='';
   if(!r){e.textContent='पहले आइटम और साइज़ चुनिए';return}
   items.push({g:r[0],b:brand(),n:`${r[1]} ${r[2]}`.trim(),c:r[3],p:r[4],q})}
  else{const b=$('sb').value,q=Math.max(1,parseInt($('sq').value)||0),rs=D.san[b]||[];
-  if(rs.length){const r=rs.find(r=>r[1]===$('sm').value);if(!r){e.textContent='पहले मॉडल चुनिए';return}items.push({g:'सैनिटरी',b,n:r[0],c:r[1],p:r[2],q})}
+  if(rs.length){const r=rs[+$('sm').value];if($('sm').value===''||!r){e.textContent='पहले मॉडल चुनिए';return}items.push({g:'सैनिटरी',b,n:r[0],c:r[1],p:r[2],q})}
   else{const t=$('sf').value.trim();items.push({g:'सैनिटरी',b,n:(t||b)+' (मॉडल बताइए)',c:'',p:0,q})}}
  save();draw();};
 // list
-const draw=()=>{const G=['CPVC','uPVC','SWR','Solvent','Lubricant','सैनिटरी'];let h='',tot=0,k=0;
- G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>x.g===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="7">${g}</td></tr>`;
-  rs.forEach(([x,i])=>{const d=x.p?disc(x.b,x.g):0,a=x.p*x.q*(1-d/100);tot+=a;k++;h+=`<tr${x.p?'':' class="unk"'}><td>${k}</td><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(x.p).toLocaleString('en-IN'):'*'}</td><td class="n">${x.p?d+'%':''}</td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
- $('lt').innerHTML=h||`<tr><td colspan="7" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;
+const draw=()=>{const G=[UNK,...new Set(items.filter(x=>!x.u).map(x=>x.g))];let h='',tot=0,k=0;
+ G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>(x.u?UNK:x.g)===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="7">${g}</td></tr>`;
+  rs.forEach(([x,i])=>{const d=x.p?disc(x.b,x.g):0,a=x.p*x.q*(1-d/100);tot+=a;k++;if(x.u){h+=`<tr class="unk"><td>${k}</td><td colspan="5"><b>स्लिप: ${esc(x.n)}</b><br><label style="font-size:13px">नाम या कोड से खोजिए (जैसे: tee 1, एल्बो ¾, 96000044)</label><input class="fx" data-i="${i}" value="${esc(x.s||x.n)}" style="width:100%;padding:8px;font-size:16px;margin:4px 0"><div class="fxr" id="fx${i}"></div><small>नग: ${x.q}</small></td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`;return}h+=`<tr${x.p?'':' class="unk"'}><td>${k}</td><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(x.p).toLocaleString('en-IN'):'*'}</td><td class="n">${x.p?d+'%':''}</td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
+ $('lt').innerHTML=h||`<tr><td colspan="7" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;document.querySelectorAll('#lt .fx').forEach(showFx);
  $('tt').textContent=fmt(tot);$('bt').textContent=fmt(tot);$('cnt').textContent=items.length;
  const d=new Date();$('qh').innerHTML=`<span>${esc($('nm').value||'ग्राहक')} ${$('mb').value?'· '+esc($('mb').value):''}</span><span>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} · ${esc(brand())} पाइप</span>`;
  return tot};
-$('lt').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;items[i].q=Math.max(1,parseInt(e.target.value)||1);save();draw()});
-$('lt').addEventListener('click',e=>{const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);save();draw()});
+const showFx=inp=>{const i=+inp.dataset.i,x=items[i],box=$('fx'+i);if(!box)return;const kind=x.k||'p',res=search(x.b,kind,inp.value,20);
+ box.innerHTML=res.length?res.map(r=>`<button type="button" class="pick" data-i="${i}" data-r="${r.i}" style="display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:6px;margin:3px 0;border:1px solid #ccc;background:#fff;font-size:14px">${r.img?`<img src="${r.img}" alt="" style="width:40px;height:40px;object-fit:contain">`:''}<span>${x.k!=='s'?'<b>'+esc(r.g)+'</b> ':''}${esc(r.n)} ${esc(r.s)}<br><small>कोड ${esc(r.c)} · ${r.p?fmt(r.p):'भाव WhatsApp पर'}</small></span></button>`).join(''):'<small>कुछ नहीं मिला — दूसरा शब्द लिखिए</small>'};
+$('lt').addEventListener('input',e=>{if(e.target.classList.contains('fx')){showFx(e.target);return}if(!e.target.classList.contains('qty'))return;const i=e.target.dataset.i;if(i==null)return;items[i].q=Math.max(1,parseInt(e.target.value)||1);save();draw()});
+$('lt').addEventListener('click',e=>{const pk=e.target.closest('.pick');if(pk){const x=items[+pk.dataset.i],r=rowsOf(x.b,x.k||'p')[+pk.dataset.r];
+  Object.assign(x,{u:0,g:r.g,n:(r.n+' '+r.s).trim(),c:r.c,p:r.p});save();draw();return}
+ const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);save();draw()});
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',draw));
 document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();draw()});
 // photo
@@ -192,7 +207,7 @@ $('rdb').onclick=async()=>{const f=$('ph').files[0],st=$('rds');if(!f)return;if(
   let h='',tot=0;j.lines.forEach((l,k)=>{const row=l.code&&P.find(x=>x[3]===l.code);
    if(row){const d=disc(b,row[0]),a=row[4]*l.qty*(1-d/100);tot+=a;items.push({g:row[0],b,n:row[1]+' '+(row[2]||''),c:row[3],p:row[4],q:l.qty});
     h+=`<tr><td>${k+1}</td><td>${esc(row[1]+' '+(row[2]||''))}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${l.note?' · '+esc(l.note):''}</small></td><td class="n">${l.qty}</td><td class="n">${Math.round(row[4]).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td></tr>`}
-   else{items.push({g:'CPVC',b,n:l.text+' (पहचान नहीं हुआ)',c:'',p:0,q:l.qty});h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}<br><small>पहचान नहीं हुआ — भाव WhatsApp पर</small></td><td class="n">${l.qty}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`}});
+   else{items.push({g:UNK,u:1,k:'p',b,n:l.text,s:l.text,c:'',p:0,q:l.qty});h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}<br><small>पहचान नहीं हुआ — नीचे कोटेशन में सर्च करके चुनिए</small></td><td class="n">${l.qty}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`}});
   h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;save();draw();
   st.classList.remove('busy');st.textContent='स्लिप पढ़ ली गई ✓ नीचे देखिए।'}
  catch(e){st.classList.remove('busy');st.textContent='अभी स्लिप नहीं पढ़ पाए ('+String(e.message||'').trim()+')। थोड़ी देर बाद दोबारा कोशिश कीजिए या नीचे से आइटम चुनिए।'}
@@ -205,7 +220,7 @@ const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'')
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',()=>$('e1').textContent=''));
 $('wab').onclick=e=>{e.preventDefault();if(!okInfo()){$('s1').scrollIntoView();return}
  if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}$('e5').textContent='';
- const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.p?' = '+fmt(x.p*x.q*(1-disc(x.b,x.g)/100))+(disc(x.b,x.g)?' ('+disc(x.b,x.g)+'% छूट)':''):' = भाव बताइए'}`).join('\n');
+ const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.u?' = (पहचान नहीं हुआ, भाव बताइए)':x.p?' = '+fmt(x.p*x.q*(1-disc(x.b,x.g)/100))+(disc(x.b,x.g)?' ('+disc(x.b,x.g)+'% छूट)':''):' = भाव बताइए'}`).join('\n');
  const msg=`नमस्ते Tirupati Sales,\nनाम: ${$('nm').value.trim()}\nमोबाइल: ${$('mb').value.trim()}\nसाइट: ${$('st').value.trim()||'-'}\nपाइप कंपनी: ${brand()}\n\n${L}\n\nअनुमानित कुल: ${fmt(t)}\nकृपया सही कोटेशन भेजिए।`;
  window.open('https://wa.me/919860316374?text='+encodeURIComponent(msg),'_blank')||(location.href='https://wa.me/919860316374?text='+encodeURIComponent(msg))};
 $('prb').onclick=()=>{if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}draw();try{window.print()}catch(e){$('e5').textContent='प्रिंट इस प्रीव्यू में नहीं चलता, असली वेबसाइट पर चलेगा'}};

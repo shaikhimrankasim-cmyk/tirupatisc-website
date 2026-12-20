@@ -205,12 +205,16 @@ document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();
 // photo
 let SLIP=null,RD=[];
 const drawRD=()=>{const b=brand(),P=D.pipe[b]||[];let h='',tot=0;RD.forEach((x,k)=>{const it=items[k],l=x.l;if(!it)return;const un=l.unit&&!/^pcs?$/i.test(l.unit)?' · '+esc(l.unit):'';
- const opts=x.m.alts.filter(i=>i>=0).map(i=>`<option value="${i}" ${P[i][3]===it.c?'selected':''}>${esc(P[i][1]+' '+(P[i][2]||''))} — ₹${Math.round(P[i][4])}</option>`).join('');
- const sel=x.m.alts.length>1?`<select class="alt" data-k="${k}">${it.u?'<option value="">— चुनिए —</option>':''}${opts}</select>`:'';
- if(!it.u){const d=disc(b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure?'':'<br><small><b>जाँचिए</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td></tr>`}
+ const open=!x.m.sure||it.u||x.open;let sel='';
+ if(open){const o=TSCMatch.options(l,P,x.m.best),lab=i=>`<option value="${i}" ${P[i][3]===it.c?'selected':''}>${esc(P[i][1]+' '+(P[i][2]||''))} — ₹${Math.round(P[i][4])}</option>`;
+  const grp=(t,a)=>{if(!a.length)return'';let s='',c='';a.forEach(i=>{if(P[i][0]!==c){if(c)s+='</optgroup>';c=P[i][0];s+=`<optgroup label="${esc(t+' · '+c)}">`}s+=lab(i)});return s+'</optgroup>'};
+  sel=`<select class="alt" data-k="${k}">${it.u?'<option value="">— चुनिए —</option>':''}<optgroup label="सबसे मिलते">${x.m.alts.filter(i=>i>=0).map(lab).join('')}</optgroup>${grp('सभी ऐसे आइटम',o.fam)}${grp('इसी साइज़ के सभी',o.same)}</select>`}
+ else sel=`<br><a href="#" class="fixl" data-k="${k}" style="font-size:13px">गलत है? बदलें</a>`;
+ if(!it.u){const d=disc(b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure&&!x.open?sel:'<br><small><b>'+(x.m.sure?'सही आइटम चुनिए':'जाँचिए')+'</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td></tr>`}
  else h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}${un}<br><small>पहचान नहीं हुआ — चुनिए या नीचे सर्च कीजिए</small>${sel}</td><td class="n">${it.q}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`});
  h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;
- document.querySelectorAll('#rdt .alt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=P[+e.value];if(!r)return;Object.assign(items[k],{g:r[0],n:r[1]+' '+(r[2]||''),c:r[3],p:r[4]});delete items[k].u;RD[k].m.sure=true;drawRD();save();draw()})};
+ document.querySelectorAll('#rdt .alt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=P[+e.value];if(!r)return;Object.assign(items[k],{g:r[0],n:r[1]+' '+(r[2]||''),c:r[3],p:r[4]});delete items[k].u;RD[k].m.sure=true;RD[k].open=false;drawRD();save();draw()});
+ document.querySelectorAll('#rdt .fixl').forEach(e=>e.onclick=v=>{v.preventDefault();RD[+e.dataset.k].open=true;drawRD()})};
 const onPhoto=inp=>{const f=inp.files[0];if(!f)return;SLIP=f;if(!f)return;const im=$('pv');im.src=URL.createObjectURL(f);im.hidden=false;$('rdb').hidden=false;$('rds').classList.remove('busy');$('rds').textContent='अब "स्लिप पढ़िए" दबाइए। '+brand()+' के भाव से कोटेशन बनेगा।'};
 $('ph').onchange=()=>onPhoto($('ph'));$('phc').onchange=()=>onPhoto($('phc'));
 $('newq').onclick=()=>{if(items.length&&!confirm('पूरा कोटेशन साफ़ करें?'))return;items=[];RD=[];save();draw();$('rdo').hidden=true;$('rdt').innerHTML='';};

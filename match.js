@@ -48,7 +48,7 @@
   const RULES = [
     [/door\s*tee|tee\s*door|डोर\s*टी/, n => /Tee with Door/.test(n) && !/Reducing|Swept|Double/.test(n)],
     [/door\s*bend|bend\s*door|डोर\s*बेंड|elbow\s*with\s*door/, n => /Elbow with Door|Bend with Door/.test(n)],
-    [/reduc(er|ing)\s*tee|r\.?\s*tee/, n => /Reducing Tee/.test(n) && !/Door/.test(n)],
+    [/reduc(er|ing)\s*tee|\br\.\s*tee|\brtee\b/, n => /Reducing Tee/.test(n) && !/Door/.test(n)],
     [/cross/, n => /Cross Tee/.test(n)],
     [/single\s*y|^y$|\by\b|वाय/, n => /Single Y/.test(n) && !/Door/.test(n)],
     [/45/, n => /45°/.test(n)],
@@ -87,9 +87,10 @@
     return line.cat || '';
   }
   function match(line, rows, lim = 4) {
-    const text = (line.item + ' ' + line.text).toLowerCase();
+    let text = (line.item + ' ' + line.text).toLowerCase();
     const cat = catOf(line);
     const req = parseSize(line.size || '');
+    if (req.parts.length >= 2 && /tee|टी/.test(text) && !/door|reduc/.test(text)) text = 'reducing tee ' + text;
     const rule = RULES.find(([re]) => re.test(text));
     const out = [];
     rows.forEach((r, i) => {
@@ -111,6 +112,37 @@
     const ok = top.length && top[0][0] >= 22 && (top.length < 2 || top[0][0] > top[1][0] || rows[top[0][1]][4] === rows[top[1][1]][4]);
     return { best: top.length ? top[0][1] : -1, alts: top.map(t => t[1]), sure: !!ok, score: top.length ? top[0][0] : 0 };
   }
-  const api = { match, parseSize, rowSize, swrDefault: 'Pushfit' };
+  const FAM = [
+    [/door\s*(tee|bend)|tee|टी|\by\b|वाय/, /Tee|\bY\b/],
+    [/elbow|bend|एल्बो|बेंड|45|shoe/, /Elbow|Bend/],
+    [/coupl|socket(?!\s*plug)|सॉकेट|union/, /Coupler|Union/],
+    [/reduc|bush/, /Reduc|Bush/],
+    [/end\s*(cap|plug)|cap|plug|ढक्कन/, /Cap|Plug/],
+    [/clamp|clip|patra|patti|पत्रा|पट्टी/, /Clamp|Clip/],
+    [/valve|बॉल/, /Valve/],
+    [/trap|nahani|नानी|नहानी|jali/, /Trap|Jali/],
+    [/mta|fta|adaptor|adapter|nipple/, /MTA|FTA|Nipple/],
+    [/tank|टंकी|टैंक/, /Tank/],
+    [/solvent|सॉल्वेंट|primer|cement/, /Solvent|Primer/],
+    [/pipe|पाइप/, /Pipe/],
+  ];
+  const ORDER = ['CPVC', 'uPVC', 'SWR', 'Silent', 'Underground Drainage', 'Foamcore', 'Pressure (Agri)', 'Column Pipe', 'Casing Pipe', 'Rainwater', 'Water Tank', 'Solvent', 'Lubricant'];
+  // all catalogue rows of the same kind (all tees, all pipes ...) and all rows of the same size
+  function options(line, rows, best) {
+    const t = ((line.item || '') + ' ' + (line.text || '')).toLowerCase();
+    let f = FAM.find(([re]) => re.test(t));
+    if (!f && rows[best]) f = FAM.find(([, nr]) => nr.test(rows[best][1]));
+    const fam = [], same = [];
+    const req = parseSize(line.size || '');
+    rows.forEach((r, i) => {
+      if (f && f[1].test(r[1]) && !(f[1].source === 'Pipe' && /Clip|Cleaning/.test(r[1]))) fam.push(i);
+      if (req.parts.length && sizeScore(req, r[2], r[0]) >= 9) same.push(i);
+    });
+    const cat = catOf({ cat: line.cat || '', item: line.item || '', text: line.text || '' });
+    const key = i => { const c = rows[i][0]; return [c === cat ? -1 : ORDER.indexOf(c), rows[i][1], rowSize(rows[i][2]).mmPart[0] || 0]; };
+    const cmp = (a, b) => { const x = key(a), y = key(b); return x[0] - y[0] || (x[1] < y[1] ? -1 : x[1] > y[1] ? 1 : 0) || x[2] - y[2]; };
+    return { fam: fam.sort(cmp), same: same.sort(cmp) };
+  }
+  const api = { match, options, parseSize, rowSize, swrDefault: 'Pushfit' };
   if (typeof module !== 'undefined') module.exports = api; else G.TSCMatch = api;
 })(this);

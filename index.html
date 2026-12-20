@@ -157,7 +157,7 @@ a{color:inherit}.band{padding:clamp(40px,5vw,72px) max(5vw,16px)}.wrap{max-width
   <div class="sgrid">
     <a class="sp" href="#cats"><img src="hero-bathroom.jpg" alt="" loading="lazy"><div><h3>Bathroom</h3><p>Faucets, basins, WCs, vanities, tubs</p></div></a>
     <a class="sp" href="#cats"><img src="kitchen-crown.jpg" alt="" loading="lazy"><div><h3>Kitchen</h3><p>Sinks and kitchen mixers</p></div></a>
-    <a class="sp" href="#cats"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#6d5a45"/><g fill="none" stroke-linecap="round" stroke-width="26"><path d="M0 90h200q30 0 30 30v180" stroke="#f0b35a"/><path d="M0 180h110q30 0 30 30v90" stroke="#eae6dc"/><path d="M300 0v120q0 30 30 30h70" stroke="#eae6dc"/></g></svg><div><h3>Plumbing</h3><p>CPVC / UPVC pipes and fittings</p></div></a>
+    <a class="sp" href="#cats"><svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="#6d5a45"/><g fill="none" stroke-linecap="round" stroke-width="26"><path d="M0 90h200q30 0 30 30v180" stroke="#f0b35a"/><path d="M0 180h110q30 0 30 30v90" stroke="#eae6dc"/><path d="M300 0v120q0 30 30 30h70" stroke="#eae6dc"/></g></svg><div><h3>Plumbing</h3><p>CPVC, UPVC & SWR pipes and fittings</p></div></a>
   </div>
 </div></section>
 
@@ -249,11 +249,11 @@ const R=[
  ["WCs & Commodes","COMMANDER wall-hung WC, black matt","wc-commander.jpg"],
  ["Vanity Cabinets","Fluted vanity with basin","vanity.jpg"],
  ["Bathtubs","Apple series freestanding tub","bathtub-apple.jpg"],
- ["CPVC / UPVC Pipes","Pipes, elbows, tees & valves","",'M6 22h30q8 0 8 8v28M6 34h18q8 0 8 8v16']
+ ["CPVC, UPVC & SWR Pipes","Pipes, fittings, tanks & valves","pipes.jpg"]
 ];
 const wa=t=>'https://wa.me/919860316374?text='+encodeURIComponent(t);
 const C={vanity:['Vanity Collection','वैनिटी कैबिनेट, मिरर के साथ'],hindware:['Hindware','बाथवेयर कलेक्शन 2026'],'sonet-sanitary':['Sonet Sanitary','कमोड, बेसिन, पैन 2026'],'sonet-cp':['Sonet CP','नल, मिक्सर, किचन सिंक'],'zeecry-shower-panel':['Shower Panel Collection','मल्टी-फ़ंक्शन शावर पैनल'],bathtub:['Bathtub Collection','फ़्रीस्टैंडिंग बाथटब'],'birla-plumbing':['Birla Plumbing','CPVC, uPVC, SWR दर-सूची']};
-const M={"Vanity Cabinets":['vanity'],"Wash Basins":['hindware','sonet-sanitary'],"Kitchen Sinks & Mixers":['hindware','sonet-cp'],"Faucets & Taps":['sonet-sanitary','hindware'],"WCs & Commodes":['sonet-sanitary','hindware'],"Showers & Shower Panels":['zeecry-shower-panel'],"Bathtubs":['bathtub'],"CPVC / UPVC Pipes":['birla-plumbing']};
+const M={"Vanity Cabinets":['vanity'],"Wash Basins":['hindware','sonet-sanitary'],"Kitchen Sinks & Mixers":['hindware','sonet-cp'],"Faucets & Taps":['sonet-sanitary','hindware'],"WCs & Commodes":['sonet-sanitary','hindware'],"Showers & Shower Panels":['zeecry-shower-panel'],"Bathtubs":['bathtub'],"CPVC, UPVC & SWR Pipes":['birla-plumbing']};
 const dw=document.getElementById('dw'),dwbg=document.getElementById('dwbg');let last=null;
 const openDw=i=>{const r=R[i];last=document.activeElement;
  document.getElementById('dwt').textContent=r[0];document.getElementById('dws').textContent=r[1];
@@ -294,7 +294,7 @@ o.textContent=isOpen?'● Open now':'● Closed now';o.style.background=isOpen?'
 document.getElementById('yr').textContent=ist.getFullYear();
 const sl=document.getElementById('slides'),dots=[...document.querySelectorAll('#dots i')];
 const idx=()=>Math.round(sl.scrollLeft/sl.clientWidth);
-const go=i=>{const n=dots.length;i=(i+n)%n;sl.children[i].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+const go=i=>{const n=dots.length;i=(i+n)%n;sl.scrollTo({left:i*sl.clientWidth,behavior:'smooth'})};
 sl.addEventListener('scroll',()=>{const i=idx();dots.forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true});
 document.getElementById('pv').onclick=()=>go(idx()-1);document.getElementById('nx').onclick=()=>go(idx()+1);
 document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft')go(idx()-1);if(e.key==='ArrowRight')go(idx()+1)});

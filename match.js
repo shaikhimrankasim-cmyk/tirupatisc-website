@@ -10,7 +10,7 @@
     return parseFloat(s); };
   // "1 1/4", "11/4" (slip shorthand for 1¼), "3/4", "314" (=3/4), "1x3/4", "110x75", "25mm"
   function parseSize(raw) {
-    let s = String(raw || '').toLowerCase().replace(/inch|इंच|इंची|"|”|“|″|''/g, ' ').replace(/×|\*/g, 'x').replace(/\s+/g, ' ').trim();
+    let s = String(raw || '').toLowerCase().replace(/litres?|liters?|ltrs?|lit|lt|लीटर/g, ' ').replace(/inch|इंच|इंची|"|”|“|″|''/g, ' ').replace(/×|\*/g, 'x').replace(/\s+/g, ' ').trim();
     s = s.replace(/\b11\/2\b/g, '1 1/2').replace(/\b11\/4\b/g, '1 1/4').replace(/\b21\/2\b/g, '2 1/2').replace(/\b314\b/g, '3/4').replace(/\b112\b/g, '1/2').replace(/\b1114\b/g, '1 1/4');
     const mm = /mm/.test(s);
     const parts = s.replace(/mm/g, '').split(/\s*x\s*/).map(p => p.trim()).filter(Boolean).map(num).filter(v => !isNaN(v));
@@ -29,6 +29,7 @@
   const near = (a, b) => Math.abs(a - b) < 0.01;
   function sizeScore(req, row, cat) {
     if (!req.parts.length) return 0;
+    const lt = String(row).match(/^(\d+)\s*L\b/); if (lt) return req.parts.length === 1 && near(req.parts[0], +lt[1]) ? 10 : -6;
     const r = rowSize(row);
     const n = req.parts.length;
     const okArr = (want, have) => have.length === want.length && want.every((v, i) => near(v, have[i]));

@@ -217,7 +217,7 @@ $('newq').onclick=()=>{if(items.length&&!confirm('पूरा कोटेश�
 const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)});
 $('rdb').onclick=async()=>{const f=SLIP,st=$('rds');if(!f)return;if(!okInfo()){st.textContent='पहले ऊपर नाम और मोबाइल भरिए।';return}
  const b=brand(),P=D.pipe[b]||[];if(!P.length){st.textContent=b+' की दर-सूची अभी नहीं जुड़ी है।';return}
- $('rdb').disabled=true;st.classList.add('busy');st.textContent='स्लिप पढ़ी जा रही है… (लगभग 30–50 सेकंड)';
+ $('rdb').disabled=true;st.classList.add('busy');st.textContent='स्लिप पढ़ी जा रही है… (5–10 सेकंड)';
  try{const img=await shrink(f);let j,r,err='';
   for(let t=0;t<3;t++){try{r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:img})});j=await r.json();if(r.ok&&j.lines)break;err=(j&&j.error||'')+' '+(j&&j.status||r.status)}catch(e){err='net'}j=null;if(t<2){st.textContent='सर्वर व्यस्त है, दोबारा कोशिश हो रही है… ('+(t+2)+'/3)';await new Promise(z=>setTimeout(z,4000))}}
   if(!j)throw new Error(err);

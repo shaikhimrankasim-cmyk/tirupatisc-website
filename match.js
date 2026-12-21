@@ -3,7 +3,7 @@
 (function (G) {
   const FR = { '½': .5, '¼': .25, '¾': .75 };
   const IN_MM = { '0.5': 15, '0.75': 20, '1': 25, '1.25': 32, '1.5': 40, '2': 50, '2.5': 65, '3': 80, '4': 100, '6': 150 };      // CPVC/uPVC nominal
-  const SWR_MM = { '1.25': 40, '1.5': 50, '2': 63, '2.5': 75, '3': 90, '4': 110, '5': 125, '6': 160, '8': 200 };              // SWR / pressure OD
+  const SWR_MM = { '1.25': 40, '1.5': 50, '2': 63, '2.5': 75, '3': 75, '4': 110, '5': 125, '6': 160, '8': 200 };              // SWR / pressure OD
   const num = s => { s = String(s).trim(); const m = s.match(/^(\d+)?\s*([½¼¾])$/); if (m) return (+(m[1] || 0)) + FR[m[2]];
     const f = s.match(/^(\d+)\s*\/\s*(\d+)$/); if (f) return +f[1] / +f[2];
     const g = s.match(/^(\d+)\s+(\d+)\s*\/\s*(\d+)$/); if (g) return +g[1] + +g[2] / +g[3];
@@ -29,6 +29,7 @@
   const near = (a, b) => Math.abs(a - b) < 0.01;
   function sizeScore(req, row, cat) {
     if (!req.parts.length) return 0;
+    if (cat === 'SWR' && !req.parts.some(v => v >= 10)) req = { parts: req.parts.map(v => near(v, 3) ? 2.5 : v), mm: false };  // shop rule: 3" SWR = 75 mm
     const lt = String(row).match(/^(\d+)\s*L\b/); if (lt) return req.parts.length === 1 && near(req.parts[0], +lt[1]) ? 10 : -6;
     const r = rowSize(row);
     const n = req.parts.length;

@@ -15,6 +15,7 @@
 body{margin:0;background:var(--grey);color:var(--ink);font:17px/1.55 Mukta,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #rdt tr.chk{background:#fff7d6}#rdt select.alt{width:100%;margin-top:4px;padding:6px;font-size:14px}
+@media print{.eq{border:0;background:none;width:auto!important;-moz-appearance:textfield}}.eq::-webkit-inner-spin-button{display:none}
 </style>
 </head>
 <body>
@@ -157,6 +158,9 @@ const search=(b,kind,q,lim=25)=>{const qs=norm(q);if(!qs.length)return[];const o
 let D={pipe:{},san:{}},items=[];
 try{items=JSON.parse(localStorage.getItem('tsc_q')||'[]')}catch(e){}
 const API='https://tsc-slip.shaikh-imran-kasim.workers.dev';
+const ed=x=>x.d!=null?x.d:(x.p?disc(x.b,x.g):0);
+const eq=(i,f,v,w)=>`<input class="eq" type="number" inputmode="decimal" min="0" ${f==='d'?'max="100" ':''}step="any" data-i="${i}" data-f="${f}" value="${v}" aria-label="${f==='q'?'नग':f==='p'?'MRP':'छूट %'}" style="width:${w}px;padding:5px;font-size:15px;text-align:right">`;
+const num=v=>Math.round(v*100)/100;
 const disc=(b,g)=>{const t=(D.disc||{})[b];return t==null?0:typeof t==='number'?t:(t[g]??t._??0)};
 const save=()=>{try{localStorage.setItem('tsc_q',JSON.stringify(items))}catch(e){}};
 $('brands').innerHTML=BR.map(([b,s,on],i)=>`<label class="${on?'':'off'}"><input type="radio" name="br" value="${b}" ${i===0?'checked':''} ${on?'':'disabled'}><span>${b}<small>${s}</small></span></label>`).join('');
@@ -189,7 +193,7 @@ $('addb').onclick=()=>{const e=$('e4');e.textContent='';
 // list
 const draw=()=>{const G=[UNK,...new Set(items.filter(x=>!x.u).map(x=>x.g))];let h='',tot=0,k=0;
  G.forEach(g=>{const rs=items.map((x,i)=>[x,i]).filter(([x])=>(x.u?UNK:x.g)===g);if(!rs.length)return;h+=`<tr class="grp"><td colspan="7">${g}</td></tr>`;
-  rs.forEach(([x,i])=>{const d=x.p?disc(x.b,x.g):0,a=x.p*x.q*(1-d/100);tot+=a;k++;if(x.u){h+=`<tr class="unk"><td>${k}</td><td colspan="5"><b>स्लिप: ${esc(x.n)}</b><br><label style="font-size:13px">नाम या कोड से खोजिए (जैसे: tee 1, एल्बो ¾, 96000044)</label><input class="fx" data-i="${i}" value="${esc(x.s||x.n)}" style="width:100%;padding:8px;font-size:16px;margin:4px 0"><div class="fxr" id="fx${i}"></div><small>नग: ${x.q}</small></td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`;return}h+=`<tr${x.p?'':' class="unk"'}><td>${k}</td><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n"><input class="qty" type="number" min="1" value="${x.q}" data-i="${i}" aria-label="मात्रा"></td><td class="n">${x.p?Math.round(x.p).toLocaleString('en-IN'):'*'}</td><td class="n">${x.p?d+'%':''}</td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
+  rs.forEach(([x,i])=>{const d=ed(x),a=x.p*x.q*(1-d/100);tot+=a;k++;if(x.u){h+=`<tr class="unk"><td>${k}</td><td colspan="5"><b>स्लिप: ${esc(x.n)}</b><br><label style="font-size:13px">नाम या कोड से खोजिए (जैसे: tee 1, एल्बो ¾, 96000044)</label><input class="fx" data-i="${i}" value="${esc(x.s||x.n)}" style="width:100%;padding:8px;font-size:16px;margin:4px 0"><div class="fxr" id="fx${i}"></div><small>नग: ${x.q}</small></td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`;return}h+=`<tr${x.p?'':' class="unk"'}><td>${k}</td><td>${esc(x.b)} ${esc(x.n)}${x.c?`<br><small style="color:var(--mute)">${esc(x.c)}</small>`:''}</td><td class="n">${eq(i,'q',x.q,56)}</td><td class="n">${eq(i,'p',num(x.p),76)}</td><td class="n">${eq(i,'d',d,52)}%</td><td class="n">${x.p?Math.round(a).toLocaleString('en-IN'):'*'}</td><td class="no-print"><button data-d="${i}" aria-label="हटाइए">×</button></td></tr>`})});
  $('lt').innerHTML=h||`<tr><td colspan="7" class="empty">अभी कोई आइटम नहीं जोड़ा गया</td></tr>`;document.querySelectorAll('#lt .fx').forEach(showFx);
  $('tt').textContent=fmt(tot);$('bt').textContent=fmt(tot);$('cnt').textContent=items.length;
  const d=new Date();$('qh').innerHTML=`<span>${esc($('nm').value||'ग्राहक')} ${$('mb').value?'· '+esc($('mb').value):''}</span><span>${d.getDate()}/${d.getMonth()+1}/${d.getFullYear()} · ${esc(brand())} पाइप</span>`;
@@ -198,10 +202,13 @@ const showFx=inp=>{const i=+inp.dataset.i,x=items[i],box=$('fx'+i);if(!box)retur
  box.innerHTML=res.length?res.map(r=>`<button type="button" class="pick" data-i="${i}" data-r="${r.i}" style="display:flex;gap:8px;align-items:center;width:100%;text-align:left;padding:6px;margin:3px 0;border:1px solid #ccc;background:#fff;font-size:14px">${r.img?`<img src="${r.img}" alt="" style="width:40px;height:40px;object-fit:contain">`:''}<span>${x.k!=='s'?'<b>'+esc(r.g)+'</b> ':''}${esc(r.n)} ${esc(r.s)}<br><small>कोड ${esc(r.c)} · ${r.p?fmt(r.p):'भाव WhatsApp पर'}</small></span></button>`).join(''):'<small>कुछ नहीं मिला — दूसरा शब्द लिखिए</small>'};
 $('lt').addEventListener('input',e=>{if(e.target.classList.contains('fx')){showFx(e.target);return}if(!e.target.classList.contains('qty'))return;const i=e.target.dataset.i;if(i==null)return;items[i].q=Math.max(1,parseInt(e.target.value)||1);save();draw()});
 $('lt').addEventListener('click',e=>{const pk=e.target.closest('.pick');if(pk){const x=items[+pk.dataset.i],r=rowsOf(x.b,x.k||'p')[+pk.dataset.r];
-  Object.assign(x,{u:0,g:r.g,n:(r.n+' '+r.s).trim(),c:r.c,p:r.p});save();draw();return}
+  Object.assign(x,{u:0,g:r.g,n:(r.n+' '+r.s).trim(),c:r.c,p:r.p});delete x.d;save();draw();return}
  const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);if(+i<RD.length){RD.splice(+i,1);RD.length?drawRD():($('rdo').hidden=true)}save();draw()});
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',draw));
 document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();draw()});
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('eq'))return;const x=items[+t.dataset.i];if(!x)return;let v=parseFloat(t.value);if(isNaN(v))v=0;
+ if(t.dataset.f==='q')x.q=Math.max(1,Math.round(v));else if(t.dataset.f==='p')x.p=Math.max(0,v);else x.d=Math.min(100,Math.max(0,v));
+ save();draw();if(RD.length)drawRD()});
 // photo
 let SLIPS=[],RD=[];
 const drawPV=()=>{$('pvs').innerHTML=SLIPS.map((f,i)=>`<div style="position:relative;width:96px"><img src="${f.u}" alt="पन्ना ${i+1}" style="width:96px;height:120px;object-fit:cover;border:1px solid #ccc;border-radius:6px"><b style="position:absolute;left:4px;top:2px;background:#c8102e;color:#fff;border-radius:10px;padding:0 7px;font-size:13px">${i+1}</b><button type="button" class="pvx" data-i="${i}" aria-label="यह फ़ोटो हटाइए" style="position:absolute;right:2px;top:2px;border:0;background:#fff;border-radius:50%;width:26px;height:26px;font-size:15px">✕</button></div>`).join('');$('rdb').hidden=!SLIPS.length;$('rdb').textContent=SLIPS.length>1?`📖 ${SLIPS.length} पन्ने पढ़िए और कोटेशन बनाइए`:'📖 स्लिप पढ़िए और कोटेशन बनाइए'};
@@ -210,17 +217,17 @@ const SANW=/waste\s*coupl|seat|commode|wc|toilet|one\s*-?\s*p|basin|बेसि
 const SANSYN=[[/indian\s*(seat|pan)?|इंडियन/ig,'orissa pan squatting'],[/one\s*-?\s*p[a-z]*\s*(seat|commode)?/ig,'one piece toilet'],[/flush\s*tank|tank\s*flush/ig,'cistern'],[/flush\s*(wall|valve|vall)|gravity\s*flush/ig,'flush valve'],[/wash\s*b[a-z]*/ig,'wash basin'],[/\bjali\b/ig,'drain jali']];
 const sanFind=l=>{let t=(l.item+' '+l.text).trim();if(!SANW.test(t))return[];t=t.replace(/\b(hindware|safari|plasto|ss|s\.s|\d+\s*x\s*\d+)\b/ig,' ');SANSYN.forEach(([a,b])=>t=t.replace(a,b));return search('Hindware','s',t,8)};
 const drawRD=()=>{const b=brand(),P=D.pipe[b]||[];let h='',tot=0;RD.forEach((x,k)=>{const it=items[k],l=x.l;if(!it)return;const del=`<td class="no-print"><button type="button" class="rdx" data-k="${k}" aria-label="यह लाइन हटाइए" style="border:0;background:none;font-size:18px">🗑</button></td>`;
- if(x.h){const d=disc(it.b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr class="chk"><td>${k+1}</td><td>${esc(it.b+' '+it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}</small><br><small><b>जाँचिए</b> — Hindware से चुना, सही न हो तो बदलें:</small><select class="halt" data-k="${k}">${x.h.map((r,i)=>`<option value="${i}" ${r.c===it.c?'selected':''}>${esc(r.n)} · ${esc(r.c)} — ₹${Math.round(r.p)}</option>`).join('')}</select></td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`;return}const un=l.unit&&!/^pcs?$/i.test(l.unit)?' · '+esc(l.unit):'';
+ if(x.h){const d=ed(it),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr class="chk"><td>${k+1}</td><td>${esc(it.b+' '+it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}</small><br><small><b>जाँचिए</b> — Hindware से चुना, सही न हो तो बदलें:</small><select class="halt" data-k="${k}">${x.h.map((r,i)=>`<option value="${i}" ${r.c===it.c?'selected':''}>${esc(r.n)} · ${esc(r.c)} — ₹${Math.round(r.p)}</option>`).join('')}</select></td><td class="n">${eq(k,'q',it.q,56)}</td><td class="n">${eq(k,'p',num(it.p),76)}</td><td class="n">${eq(k,'d',d,52)}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`;return}const un=l.unit&&!/^pcs?$/i.test(l.unit)?' · '+esc(l.unit):'';
  const open=!x.m.sure||it.u||x.open;let sel='';
  if(open){const o=TSCMatch.options(l,P,x.m.best),lab=i=>`<option value="${i}" ${P[i][3]===it.c?'selected':''}>${esc(P[i][1]+' '+(P[i][2]||''))} — ₹${Math.round(P[i][4])}</option>`;
   const grp=(t,a)=>{if(!a.length)return'';let s='',c='';a.forEach(i=>{if(P[i][0]!==c){if(c)s+='</optgroup>';c=P[i][0];s+=`<optgroup label="${esc(t+' · '+c)}">`}s+=lab(i)});return s+'</optgroup>'};
   sel=`<select class="alt" data-k="${k}">${it.u?'<option value="">— चुनिए —</option>':''}<optgroup label="सबसे मिलते">${x.m.alts.filter(i=>i>=0).map(lab).join('')}</optgroup>${grp('सभी ऐसे आइटम',o.fam)}${grp('इसी साइज़ के सभी',o.same)}</select>`}
  else sel=`<br><a href="#" class="fixl" data-k="${k}" style="font-size:13px">गलत है? बदलें</a>`;
- if(!it.u){const d=disc(b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure&&!x.open?sel:'<br><small><b>'+(x.m.sure?'सही आइटम चुनिए':'जाँचिए')+'</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`}
- else h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}${un}<br><small>पहचान नहीं हुआ — चुनिए या नीचे सर्च कीजिए</small>${sel}</td><td class="n">${it.q}</td><td class="n">*</td><td class="n"></td><td class="n">*</td>${del}</tr>`});
+ if(!it.u){const d=ed(it),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure&&!x.open?sel:'<br><small><b>'+(x.m.sure?'सही आइटम चुनिए':'जाँचिए')+'</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${eq(k,'q',it.q,56)}</td><td class="n">${eq(k,'p',num(it.p),76)}</td><td class="n">${eq(k,'d',d,52)}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`}
+ else h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}${un}<br><small>पहचान नहीं हुआ — चुनिए या नीचे सर्च कीजिए</small>${sel}</td><td class="n">${eq(k,'q',it.q,56)}</td><td class="n">*</td><td class="n"></td><td class="n">*</td>${del}</tr>`});
  h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td><td></td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;
- document.querySelectorAll('#rdt .alt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=P[+e.value];if(!r)return;Object.assign(items[k],{g:r[0],n:r[1]+' '+(r[2]||''),c:r[3],p:r[4]});delete items[k].u;RD[k].m.sure=true;RD[k].open=false;drawRD();save();draw()});
- document.querySelectorAll('#rdt .halt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=RD[k].h[+e.value];Object.assign(items[k],{n:r.n,c:r.c,p:r.p});drawRD();save();draw()});
+ document.querySelectorAll('#rdt .alt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=P[+e.value];if(!r)return;Object.assign(items[k],{g:r[0],n:r[1]+' '+(r[2]||''),c:r[3],p:r[4]});delete items[k].u;delete items[k].d;RD[k].m.sure=true;RD[k].open=false;drawRD();save();draw()});
+ document.querySelectorAll('#rdt .halt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=RD[k].h[+e.value];Object.assign(items[k],{n:r.n,c:r.c,p:r.p});delete items[k].d;drawRD();save();draw()});
  document.querySelectorAll('#rdt .rdx').forEach(e=>e.onclick=()=>{const k=+e.dataset.k;items.splice(k,1);RD.splice(k,1);drawRD();save();draw()});
  document.querySelectorAll('#rdt .fixl').forEach(e=>e.onclick=v=>{v.preventDefault();RD[+e.dataset.k].open=true;drawRD()})};
 const onPhoto=inp=>{const fs=[...inp.files];if(!fs.length)return;fs.forEach(f=>SLIPS.push({f,u:URL.createObjectURL(f)}));inp.value='';drawPV();$('rds').classList.remove('busy');$('rds').textContent=(SLIPS.length>1?SLIPS.length+' पन्ने जुड़े। और पन्ना हो तो जोड़िए, फिर ':'और पन्ना हो तो जोड़िए, फिर ')+'"पढ़िए" दबाइए। '+brand()+' के भाव से कोटेशन बनेगा।'};
@@ -254,7 +261,7 @@ const okInfo=()=>{const n=$('nm').value.trim(),m=$('mb').value.replace(/\D/g,'')
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',()=>$('e1').textContent=''));
 $('wab').onclick=e=>{e.preventDefault();if(!okInfo()){$('s1').scrollIntoView();return}
  if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}$('e5').textContent='';
- const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.u?' = (पहचान नहीं हुआ, भाव बताइए)':x.p?' = '+fmt(x.p*x.q*(1-disc(x.b,x.g)/100))+(disc(x.b,x.g)?' ('+disc(x.b,x.g)+'% छूट)':''):' = भाव बताइए'}`).join('\n');
+ const t=draw(),L=items.map(x=>`• ${x.b} ${x.n}${x.c?' ('+x.c+')':''} × ${x.q}${x.u?' = (पहचान नहीं हुआ, भाव बताइए)':x.p?' = '+fmt(x.p*x.q*(1-ed(x)/100))+' (MRP '+fmt(x.p)+(ed(x)?', '+ed(x)+'% छूट':'')+')':' = भाव बताइए'}`).join('\n');
  const msg=`नमस्ते Tirupati Sales,\nनाम: ${$('nm').value.trim()}\nमोबाइल: ${$('mb').value.trim()}\nसाइट: ${$('st').value.trim()||'-'}\nपाइप कंपनी: ${brand()}\n\n${L}\n\nअनुमानित कुल: ${fmt(t)}\nकृपया सही कोटेशन भेजिए।`;
  window.open('https://wa.me/919860316374?text='+encodeURIComponent(msg),'_blank')||(location.href='https://wa.me/919860316374?text='+encodeURIComponent(msg))};
 $('prb').onclick=()=>{if(!items.length){$('e5').textContent='पहले कम से कम एक आइटम जोड़िए';return}draw();try{window.print()}catch(e){$('e5').textContent='प्रिंट इस प्रीव्यू में नहीं चलता, असली वेबसाइट पर चलेगा'}};

@@ -10,7 +10,7 @@
     return parseFloat(s); };
   // "1 1/4", "11/4" (slip shorthand for 1¼), "3/4", "314" (=3/4), "1x3/4", "110x75", "25mm"
   function parseSize(raw) {
-    let s = String(raw || '').toLowerCase().replace(/litres?|liters?|ltrs?|lit|lt|लीटर/g, ' ').replace(/inch|इंच|इंची|"|”|“|″|''/g, ' ').replace(/×|\*/g, 'x').replace(/\s+/g, ' ').trim();
+    let s = String(raw || '').toLowerCase().replace(/litres?|liters?|ltrs?|lit|lt|लीटर|ml/g, ' ').replace(/inch|इंच|इंची|"|”|“|″|''/g, ' ').replace(/×|\*/g, 'x').replace(/\s+/g, ' ').trim();
     s = s.replace(/\b11\/2\b/g, '1 1/2').replace(/\b11\/4\b/g, '1 1/4').replace(/\b21\/2\b/g, '2 1/2').replace(/\b314\b/g, '3/4').replace(/\b112\b/g, '1/2').replace(/\b1114\b/g, '1 1/4');
     const mm = /mm/.test(s);
     const parts = s.replace(/mm/g, '').split(/\s*x\s*/).map(p => p.trim()).filter(Boolean).map(num).filter(v => !isNaN(v));
@@ -70,10 +70,11 @@
     [/clamp|clip|patra|patti|पत्रा|पट्टी/, n => /Metal Clamp|Pipe Clip/.test(n)],
     [/union/, n => /^Union$/.test(n)],
     [/ball\s*valve|बॉल/, n => /Ball Valve/.test(n)],
+    [/tank\s*nipple|टंकी\s*निप/, n => /^Tank Nipple/.test(n)],
     [/nahani|नानी|नहानी/, n => /Nahani/.test(n)],
     [/floor\s*trap|multi/, n => /Floor Trap|Multifloor/.test(n)],
     [/gully/, n => /Gully/.test(n)],
-    [/solvent|सॉल्वेंट|cement/, n => /Solvent/.test(n)],
+    [/solvent|solution|सॉल्वेंट|cement/, n => /Solvent/.test(n)],
     [/tank|टंकी|टैंक/, n => /Water Tank/.test(n)],
     [/pipe|पाइप/, n => /Pipe$|Pipe\s|Pipe \(|Plumbing Pipe/.test(n) && !/Clip|Cleaning/.test(n)],
   ];
@@ -92,13 +93,15 @@
     const cat = catOf(line);
     const req = parseSize(line.size || '');
     if (req.parts.length >= 2 && /tee|टी/.test(text) && !/door|reduc/.test(text)) text = 'reducing tee ' + text;
+    if (req.parts.length < 2 && /tee|टी|elbow|bend|coupl|socket|bush/.test(text)) text = text.replace(/reduc\w*\s*/g, '');  // plain item unless two sizes are written
     const rule = RULES.find(([re]) => re.test(text));
     const out = [];
     rows.forEach((r, i) => {
       const [rc, name, size] = r;
       let sc = 0;
       if (rule) { if (!rule[1](name, rc)) return; sc += 10; } else return;
-      if (cat === 'CPVC' || cat === 'uPVC' || cat === 'SWR' || cat === 'Solvent') sc += rc === cat ? 8 : (cat === 'SWR' && /Silent|Underground/.test(rc) ? -2 : -12);
+      if (rc === 'Solvent' && /solvent|solution|cement/.test(text)) sc += 8;
+      else if (cat === 'CPVC' || cat === 'uPVC' || cat === 'SWR' || cat === 'Solvent') sc += rc === cat ? 8 : (cat === 'SWR' && /Silent|Underground/.test(rc) ? -2 : -12);
       if (cat === 'PVC') sc += rc === 'uPVC' || /Pressure/.test(rc) ? 4 : -8;
       const big = req.parts.length && req.parts[0] >= 2.5 && req.parts[0] < 15;
       if (!cat && big) sc += rc === 'SWR' ? 8 : -4;

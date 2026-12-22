@@ -93,11 +93,11 @@ input,select{width:100%;font:16px Mukta,sans-serif;padding:10px 12px;min-height:
    <label class="btn ghost" for="ph" style="text-align:center;cursor:pointer">🖼️ गैलरी से चुनें</label>
   </div>
   <input type="file" id="phc" accept="image/*" capture="environment" hidden>
-  <input type="file" id="ph" accept="image/*" hidden>
-  <img id="pv" alt="स्लिप की फ़ोटो" hidden style="max-width:100%;max-height:420px;display:block;margin:10px auto 0;border:1px solid #ddd">
+  <input type="file" id="ph" accept="image/*" multiple hidden>
+  <p class="note" style="margin:6px 0 0">एक स्लिप के कई पन्ने हों तो सब फ़ोटो एक-एक करके जोड़िए (क्रम से)। गैलरी से एक साथ कई चुन सकते हैं।</p><div id="pvs" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px"></div>
   <button class="btn red" id="rdb" type="button" hidden style="width:100%;margin-top:10px">📖 स्लिप पढ़िए और कोटेशन बनाइए</button>
   <p class="note" id="rds">फ़ोटो डालते ही ऊपर चुनी हुई पाइप कंपनी के भाव से कोटेशन बनेगा।</p>
-  <div id="rdo" hidden><table class="list rd"><thead><tr><th>क्र.</th><th>प्रोडक्ट</th><th class="n">नग</th><th class="n">MRP</th><th class="n">छूट</th><th class="n">रकम</th></tr></thead><tbody id="rdt"></tbody></table>
+  <div id="rdo" hidden><table class="list rd"><thead><tr><th>क्र.</th><th>प्रोडक्ट</th><th class="n">नग</th><th class="n">MRP</th><th class="n">छूट</th><th class="n">रकम</th><th class="no-print"></th></tr></thead><tbody id="rdt"></tbody></table>
   <p class="note">पीले आइटम पहचान में नहीं आए — नीचे "आपका कोटेशन" में उनके सर्च बॉक्स में नाम या कोड लिखकर सही आइटम चुनिए। ये सब आइटम नीचे कोटेशन में जुड़ गए हैं।</p></div>
 </section>
 
@@ -199,36 +199,49 @@ const showFx=inp=>{const i=+inp.dataset.i,x=items[i],box=$('fx'+i);if(!box)retur
 $('lt').addEventListener('input',e=>{if(e.target.classList.contains('fx')){showFx(e.target);return}if(!e.target.classList.contains('qty'))return;const i=e.target.dataset.i;if(i==null)return;items[i].q=Math.max(1,parseInt(e.target.value)||1);save();draw()});
 $('lt').addEventListener('click',e=>{const pk=e.target.closest('.pick');if(pk){const x=items[+pk.dataset.i],r=rowsOf(x.b,x.k||'p')[+pk.dataset.r];
   Object.assign(x,{u:0,g:r.g,n:(r.n+' '+r.s).trim(),c:r.c,p:r.p});save();draw();return}
- const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);save();draw()});
+ const i=e.target.dataset.d;if(i==null)return;items.splice(+i,1);if(+i<RD.length){RD.splice(+i,1);RD.length?drawRD():($('rdo').hidden=true)}save();draw()});
 ['nm','mb'].forEach(id=>$(id).addEventListener('input',draw));
 document.querySelectorAll('input[name=br]').forEach(r=>r.onchange=()=>{fillPC();draw()});
 // photo
-let SLIP=null,RD=[];
-const drawRD=()=>{const b=brand(),P=D.pipe[b]||[];let h='',tot=0;RD.forEach((x,k)=>{const it=items[k],l=x.l;if(!it)return;const un=l.unit&&!/^pcs?$/i.test(l.unit)?' · '+esc(l.unit):'';
+let SLIPS=[],RD=[];
+const drawPV=()=>{$('pvs').innerHTML=SLIPS.map((f,i)=>`<div style="position:relative;width:96px"><img src="${f.u}" alt="पन्ना ${i+1}" style="width:96px;height:120px;object-fit:cover;border:1px solid #ccc;border-radius:6px"><b style="position:absolute;left:4px;top:2px;background:#c8102e;color:#fff;border-radius:10px;padding:0 7px;font-size:13px">${i+1}</b><button type="button" class="pvx" data-i="${i}" aria-label="यह फ़ोटो हटाइए" style="position:absolute;right:2px;top:2px;border:0;background:#fff;border-radius:50%;width:26px;height:26px;font-size:15px">✕</button></div>`).join('');$('rdb').hidden=!SLIPS.length;$('rdb').textContent=SLIPS.length>1?`📖 ${SLIPS.length} पन्ने पढ़िए और कोटेशन बनाइए`:'📖 स्लिप पढ़िए और कोटेशन बनाइए'};
+$('pvs').addEventListener('click',e=>{const b=e.target.closest('.pvx');if(!b)return;SLIPS.splice(+b.dataset.i,1);drawPV()});
+const SANW=/waste\s*coupl|seat|commode|wc|toilet|one\s*-?\s*p|basin|बेसिन|flush|फ्लश|cistern|urinal|pan\b|jali|जाली|waste|bottle\s*trap|faucet|tap|cock|mixer|shower|spout|sink|mirror|health|faucet|nozzle|pillar|angle|seat cover|connection/i;
+const SANSYN=[[/indian\s*(seat|pan)?|इंडियन/ig,'orissa pan squatting'],[/one\s*-?\s*p[a-z]*\s*(seat|commode)?/ig,'one piece toilet'],[/flush\s*tank|tank\s*flush/ig,'cistern'],[/flush\s*(wall|valve|vall)|gravity\s*flush/ig,'flush valve'],[/wash\s*b[a-z]*/ig,'wash basin'],[/\bjali\b/ig,'drain jali']];
+const sanFind=l=>{let t=(l.item+' '+l.text).trim();if(!SANW.test(t))return[];t=t.replace(/\b(hindware|safari|plasto|ss|s\.s|\d+\s*x\s*\d+)\b/ig,' ');SANSYN.forEach(([a,b])=>t=t.replace(a,b));return search('Hindware','s',t,8)};
+const drawRD=()=>{const b=brand(),P=D.pipe[b]||[];let h='',tot=0;RD.forEach((x,k)=>{const it=items[k],l=x.l;if(!it)return;const del=`<td class="no-print"><button type="button" class="rdx" data-k="${k}" aria-label="यह लाइन हटाइए" style="border:0;background:none;font-size:18px">🗑</button></td>`;
+ if(x.h){const d=disc(it.b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr class="chk"><td>${k+1}</td><td>${esc(it.b+' '+it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}</small><br><small><b>जाँचिए</b> — Hindware से चुना, सही न हो तो बदलें:</small><select class="halt" data-k="${k}">${x.h.map((r,i)=>`<option value="${i}" ${r.c===it.c?'selected':''}>${esc(r.n)} · ${esc(r.c)} — ₹${Math.round(r.p)}</option>`).join('')}</select></td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`;return}const un=l.unit&&!/^pcs?$/i.test(l.unit)?' · '+esc(l.unit):'';
  const open=!x.m.sure||it.u||x.open;let sel='';
  if(open){const o=TSCMatch.options(l,P,x.m.best),lab=i=>`<option value="${i}" ${P[i][3]===it.c?'selected':''}>${esc(P[i][1]+' '+(P[i][2]||''))} — ₹${Math.round(P[i][4])}</option>`;
   const grp=(t,a)=>{if(!a.length)return'';let s='',c='';a.forEach(i=>{if(P[i][0]!==c){if(c)s+='</optgroup>';c=P[i][0];s+=`<optgroup label="${esc(t+' · '+c)}">`}s+=lab(i)});return s+'</optgroup>'};
   sel=`<select class="alt" data-k="${k}">${it.u?'<option value="">— चुनिए —</option>':''}<optgroup label="सबसे मिलते">${x.m.alts.filter(i=>i>=0).map(lab).join('')}</optgroup>${grp('सभी ऐसे आइटम',o.fam)}${grp('इसी साइज़ के सभी',o.same)}</select>`}
  else sel=`<br><a href="#" class="fixl" data-k="${k}" style="font-size:13px">गलत है? बदलें</a>`;
- if(!it.u){const d=disc(b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure&&!x.open?sel:'<br><small><b>'+(x.m.sure?'सही आइटम चुनिए':'जाँचिए')+'</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td></tr>`}
- else h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}${un}<br><small>पहचान नहीं हुआ — चुनिए या नीचे सर्च कीजिए</small>${sel}</td><td class="n">${it.q}</td><td class="n">*</td><td class="n"></td><td class="n">*</td></tr>`});
- h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;
+ if(!it.u){const d=disc(b,it.g),a=it.p*it.q*(1-d/100);tot+=a;h+=`<tr${x.m.sure?'':' class="chk"'}><td>${k+1}</td><td>${esc(it.n)}<br><small style="color:var(--mute)">स्लिप: ${esc(l.text)}${un}</small>${x.m.sure&&!x.open?sel:'<br><small><b>'+(x.m.sure?'सही आइटम चुनिए':'जाँचिए')+'</b> — सही न हो तो बदलें:</small>'+sel}</td><td class="n">${it.q}</td><td class="n">${Math.round(it.p).toLocaleString('en-IN')}</td><td class="n">${d}%</td><td class="n">${Math.round(a).toLocaleString('en-IN')}</td>${del}</tr>`}
+ else h+=`<tr class="unk"><td>${k+1}</td><td>${esc(l.text)}${un}<br><small>पहचान नहीं हुआ — चुनिए या नीचे सर्च कीजिए</small>${sel}</td><td class="n">${it.q}</td><td class="n">*</td><td class="n"></td><td class="n">*</td>${del}</tr>`});
+ h+=`<tr class="grp"><td colspan="5">अनुमानित कुल</td><td class="n">${fmt(tot)}</td><td></td></tr>`;$('rdt').innerHTML=h;$('rdo').hidden=false;
  document.querySelectorAll('#rdt .alt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=P[+e.value];if(!r)return;Object.assign(items[k],{g:r[0],n:r[1]+' '+(r[2]||''),c:r[3],p:r[4]});delete items[k].u;RD[k].m.sure=true;RD[k].open=false;drawRD();save();draw()});
+ document.querySelectorAll('#rdt .halt').forEach(e=>e.onchange=()=>{const k=+e.dataset.k,r=RD[k].h[+e.value];Object.assign(items[k],{n:r.n,c:r.c,p:r.p});drawRD();save();draw()});
+ document.querySelectorAll('#rdt .rdx').forEach(e=>e.onclick=()=>{const k=+e.dataset.k;items.splice(k,1);RD.splice(k,1);drawRD();save();draw()});
  document.querySelectorAll('#rdt .fixl').forEach(e=>e.onclick=v=>{v.preventDefault();RD[+e.dataset.k].open=true;drawRD()})};
-const onPhoto=inp=>{const f=inp.files[0];if(!f)return;SLIP=f;if(!f)return;const im=$('pv');im.src=URL.createObjectURL(f);im.hidden=false;$('rdb').hidden=false;$('rds').classList.remove('busy');$('rds').textContent='अब "स्लिप पढ़िए" दबाइए। '+brand()+' के भाव से कोटेशन बनेगा।'};
+const onPhoto=inp=>{const fs=[...inp.files];if(!fs.length)return;fs.forEach(f=>SLIPS.push({f,u:URL.createObjectURL(f)}));inp.value='';drawPV();$('rds').classList.remove('busy');$('rds').textContent=(SLIPS.length>1?SLIPS.length+' पन्ने जुड़े। और पन्ना हो तो जोड़िए, फिर ':'और पन्ना हो तो जोड़िए, फिर ')+'"पढ़िए" दबाइए। '+brand()+' के भाव से कोटेशन बनेगा।'};
 $('ph').onchange=()=>onPhoto($('ph'));$('phc').onchange=()=>onPhoto($('phc'));
-$('newq').onclick=()=>{if(items.length&&!confirm('पूरा कोटेशन साफ़ करें?'))return;items=[];RD=[];save();draw();$('rdo').hidden=true;$('rdt').innerHTML='';};
+$('newq').onclick=()=>{if(items.length&&!confirm('पूरा कोटेशन साफ़ करें?'))return;items=[];RD=[];SLIPS=[];drawPV();save();draw();$('rdo').hidden=true;$('rdt').innerHTML='';};
 const shrink=f=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const m=1600,r=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*r);c.height=Math.round(i.height*r);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};i.onerror=no;i.src=URL.createObjectURL(f)});
-$('rdb').onclick=async()=>{const f=SLIP,st=$('rds');if(!f)return;if(!okInfo()){st.textContent='पहले ऊपर नाम और मोबाइल भरिए।';return}
+$('rdb').onclick=async()=>{const st=$('rds');if(!SLIPS.length)return;if(!okInfo()){st.textContent='पहले ऊपर नाम और मोबाइल भरिए।';return}
  const b=brand(),P=D.pipe[b]||[];if(!P.length){st.textContent=b+' की दर-सूची अभी नहीं जुड़ी है।';return}
- $('rdb').disabled=true;st.classList.add('busy');st.textContent='स्लिप पढ़ी जा रही है… (5–10 सेकंड)';
- try{const img=await shrink(f);let j,r,err='';
-  for(let t=0;t<3;t++){try{r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:img})});j=await r.json();if(r.ok&&j.lines)break;err=(j&&j.error||'')+' '+(j&&j.status||r.status)}catch(e){err='net'}j=null;if(t<2){st.textContent='सर्वर व्यस्त है, दोबारा कोशिश हो रही है… ('+(t+2)+'/3)';await new Promise(z=>setTimeout(z,4000))}}
-  if(!j)throw new Error(err);
+ $('rdb').disabled=true;st.classList.add('busy');st.textContent=(SLIPS.length>1?SLIPS.length+' पन्ने':'स्लिप')+' पढ़ी जा रही है… (5–15 सेकंड)';
+ try{const imgs=await Promise.all(SLIPS.map(x=>shrink(x.f)));
+  const one=async(im,pg)=>{let j,r,err='';for(let t=0;t<3;t++){try{r=await fetch(API+'/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({company:b,image:im})});j=await r.json();if(r.ok&&j.lines)return j.lines;err=(j&&j.error||'')+' '+(j&&j.status||r.status)}catch(e){err='net'}if(t<2){st.textContent='सर्वर व्यस्त है, दोबारा कोशिश हो रही है… (पन्ना '+pg+', '+(t+2)+'/3)';await new Promise(z=>setTimeout(z,4000))}}throw new Error('पन्ना '+pg+': '+err)};
+  const pages=await Promise.all(imgs.map((im,i)=>one(im,i+1)));
+  // one list in page order; a ditto line (-॥-, 〃) with no material takes the material of the line above, also across pages
+  const DIT=/-\s*[1lI|॥]{2}\s*-|॥|〃|”|"/;let prev=null;const j={lines:[]};
+  pages.forEach(L=>L.forEach(l=>{if(!l.cat&&prev&&prev.cat&&DIT.test(l.text||''))l.cat=prev.cat;j.lines.push(l);prev=l}));
   if(!j.lines.length){st.textContent='स्लिप में आइटम नहीं पढ़े जा सके। साफ़ फ़ोटो डालिए या नीचे से आइटम चुनिए।';return}
-  items=[];RD=[];j.lines.forEach(l=>{const cr=l.code&&P.findIndex(x=>x[3]===l.code);const m=cr>=0&&cr!==false?{best:cr,alts:[cr],sure:true,score:99}:TSCMatch.match({text:l.text||'',item:l.item||'',size:l.size||'',cat:l.cat||'',qty:l.qty,unit:l.unit||''},P,4);RD.push({l,m});const row=P[m.best];
-   if(row&&m.score>=18)items.push({g:row[0],b,n:row[1]+' '+(row[2]||''),c:row[3],p:row[4],q:l.qty});
-   else items.push({g:UNK,u:1,k:'p',b,n:l.text,s:(l.size+' '+l.item).trim()||l.text,c:'',p:0,q:l.qty})});
+  items=[];RD=[];j.lines.forEach(l=>{const cr=l.code&&P.findIndex(x=>x[3]===l.code);const m=cr>=0&&cr!==false?{best:cr,alts:[cr],sure:true,score:99}:TSCMatch.match({text:l.text||'',item:l.item||'',size:l.size||'',cat:l.cat||'',qty:l.qty,unit:l.unit||''},P,4);const row=P[m.best];
+   const strong=/waste\s*coupl|s\.\s*s\b|basin|seat|commode|cistern|flush\s*tank|jali/i.test((l.item||'')+' '+(l.text||''));
+   if(row&&m.score>=18&&!strong){RD.push({l,m});items.push({g:row[0],b,n:row[1]+' '+(row[2]||''),c:row[3],p:row[4],q:l.qty});return}
+   const hs=sanFind(l);if(hs.length){const r=hs[0];RD.push({l,m:{best:-1,alts:[],sure:false,score:0},h:hs});items.push({g:'सैनिटरी',b:'Hindware',n:r.n,c:r.c,p:r.p,q:l.qty});return}
+   RD.push({l,m});items.push({g:UNK,u:1,k:'p',b,n:l.text,s:(l.size+' '+l.item).trim()||l.text,c:'',p:0,q:l.qty})});
   drawRD();save();draw();
   st.classList.remove('busy');st.textContent='स्लिप पढ़ ली गई ✓ नीचे देखिए।'}
  catch(e){st.classList.remove('busy');st.textContent='अभी स्लिप नहीं पढ़ पाए ('+String(e.message||'').trim()+')। थोड़ी देर बाद दोबारा कोशिश कीजिए या नीचे से आइटम चुनिए।'}

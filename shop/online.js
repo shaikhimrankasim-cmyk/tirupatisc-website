@@ -47,9 +47,11 @@
 // Chrome में "Desktop site" चालू हो तो phone पर पन्ना PC जितना चौड़ा (980) बनता है और सब कुछ बारीक दिखता है.
 // ऐसे में पन्ने को phone के आकार में ही दिखाओ. PC पर यह कुछ नहीं करता.
 (function () {
-  var w = Math.min(screen.width, screen.height), wide = window.innerWidth;
-  if (!(navigator.maxTouchPoints > 0) || w >= 600 || wide < w * 1.3) return;
-  var k = wide / screen.width, root = document.documentElement;
+  var wide = window.innerWidth, vv = window.visualViewport;
+  // phone की असली चौड़ाई: अलग-अलग phone इसे अलग जगह सही बताते हैं, इसलिए सबसे छोटी
+  var w = Math.min(screen.width || 9999, window.outerWidth || 9999, vv && vv.scale < 1 ? wide * vv.scale : 9999);
+  if (!(navigator.maxTouchPoints > 0) || w < 200 || w >= 600 || wide < w * 1.3) return;
+  var k = wide / w, root = document.documentElement;
   root.style.zoom = k;
   root.classList.add('phone-fit');
   var css = document.createElement('style');

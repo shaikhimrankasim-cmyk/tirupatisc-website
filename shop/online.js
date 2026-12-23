@@ -41,3 +41,35 @@
   Object.defineProperty(P, 'src', { configurable: true, enumerable: true, get: own.get, set: function (v) { own.set.call(this, fix(v)); } });
   P.setAttribute = function (n, v) { return setA.call(this, n, String(n).toLowerCase() === 'src' ? fix(v) : v); };
 })();
+
+// Chrome में "Desktop site" चालू हो तो phone पर पन्ना PC जितना चौड़ा (980) बनता है और सब कुछ बारीक दिखता है.
+// ऐसे में पन्ने को phone के आकार में ही दिखाओ. PC पर यह कुछ नहीं करता.
+(function () {
+  var w = Math.min(screen.width, screen.height), wide = window.innerWidth;
+  if (!(navigator.maxTouchPoints > 0) || w >= 600 || wide < w * 1.3) return;
+  var k = wide / screen.width, root = document.documentElement;
+  root.style.zoom = k;
+  root.classList.add('phone-fit');
+  var css = document.createElement('style');
+  css.textContent = 'html.phone-fit,html.phone-fit body{max-width:none!important}';
+  document.head.appendChild(css);
+  function px(m) { return m.replace(/([\d.]+)px/g, function (_, n) { return n * k + 'px'; }); }
+  function rules(list) {
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i];
+      if (r.media && /width/.test(r.media.mediaText) && !r.fitted) { r.fitted = true; r.media.mediaText = px(r.media.mediaText); }
+      if (r.style && !r.fitted && /[\d.](d?vh|vw)/.test(r.cssText)) { // zoom इन नापों को भी बढ़ा देता है
+        r.fitted = true;
+        Array.prototype.slice.call(r.style).forEach(function (n) {
+          var v = r.style.getPropertyValue(n);
+          if (/[\d.](d?vh|vw)/.test(v)) r.style.setProperty(n, v.replace(/([\d.]+)(d?vh|vw)/g, function (_, a, u) { return a / k + u; }), r.style.getPropertyPriority(n));
+        });
+      }
+      if (r.cssRules) rules(r.cssRules);
+    }
+  }
+  function fit() { Array.prototype.forEach.call(document.styleSheets, function (s) { try { rules(s.cssRules); } catch (e) { /* बाहर की css */ } }); }
+  document.addEventListener('load', function (e) { if (e.target.tagName === 'LINK') fit(); }, true);
+  document.addEventListener('DOMContentLoaded', fit);
+  window.addEventListener('load', fit);
+})();

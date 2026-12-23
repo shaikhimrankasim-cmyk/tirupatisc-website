@@ -1,6 +1,7 @@
 // PC वाली screen को online server से जोड़ता है. Screen का अपना code जैसा था वैसा ही है.
 (function () {
   var SERVER = window.TSC_TEST_SERVER || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/shop';
+  var PBILLS = window.TSC_TEST_PBILLS || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/pbills';
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -27,6 +28,7 @@
   window.fetch = function (input, init) {
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
     if (input === '/api/snapshot?lite=1') return snapshot(init);
+    if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
     return realFetch(SERVER + input, init);
   };
 
@@ -72,4 +74,32 @@
   document.addEventListener('load', function (e) { if (e.target.tagName === 'LINK') fit(); }, true);
   document.addEventListener('DOMContentLoaded', fit);
   window.addEventListener('load', fit);
+})();
+
+// Update23: मुख्य स्क्रीन पर "🧾 Purchase बिल" बटन — सिर्फ़ Owner / Manager को (server पूछकर). मुख्य screen का code नहीं बदला.
+(function () {
+  if (/bill\.html$/.test(location.pathname)) return;
+  var KEY = 'tsc-local-desktop-jwt', btn = null, checkedFor = '';
+  function show(on) {
+    if (on && !btn) {
+      btn = document.createElement('a');
+      btn.href = './bill.html'; btn.textContent = '🧾 Purchase बिल';
+      btn.setAttribute('style', 'position:fixed;right:12px;bottom:150px;z-index:60;background:#18825a;color:#fff;padding:10px 14px;border-radius:24px;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)');
+      document.body.appendChild(btn);
+    }
+    if (btn) btn.style.display = on ? 'block' : 'none';
+  }
+  function tick() {
+    var t = '';
+    try { t = sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ }
+    if (!t) { show(false); checkedFor = ''; return; }
+    if (t === checkedFor) return;
+    checkedFor = t;
+    window.fetch('/api/pbills/me', { headers: { Authorization: 'Bearer ' + t } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (me) { show(!!(me && (me.isOwner || me.isManager))); })
+      .catch(function () { checkedFor = ''; });
+  }
+  setInterval(tick, 4000);
+  document.addEventListener('DOMContentLoaded', tick);
 })();

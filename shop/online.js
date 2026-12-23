@@ -93,7 +93,7 @@
   }
   function tick() {
     var t = '';
-    try { t = sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ }
+    try { t = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ } // login अब localStorage में रहता है
     if (!t) { show(false); checkedFor = ''; return; }
     if (t === checkedFor) return;
     checkedFor = t;

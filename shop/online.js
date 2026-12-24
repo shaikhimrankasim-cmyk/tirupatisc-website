@@ -80,6 +80,8 @@
 
 // Update23: मुख्य स्क्रीन पर "🧾 Purchase बिल" बटन — सिर्फ़ Owner / Manager को (server पूछकर). मुख्य screen का code नहीं बदला.
 (function () {
+  // Update39: Purchase बिल अब "📥 माल आया" के अंदर है — यह पुराना अलग बटन बंद (डबल बटन नहीं)
+  if (true) return;
   if (/bill\.html$/.test(location.pathname)) return;
   var KEY = 'tsc-local-desktop-jwt', btn = null, checkedFor = '', okFor = '';
   // Update25: बटन अब "Smart Stock" वाले नीले डिब्बे के अंदर, लिखे हुए के नीचे — किसी चीज़ को ढकता नहीं

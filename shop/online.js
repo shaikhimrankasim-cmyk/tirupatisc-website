@@ -81,7 +81,7 @@
 // Update23: मुख्य स्क्रीन पर "🧾 Purchase बिल" बटन — सिर्फ़ Owner / Manager को (server पूछकर). मुख्य screen का code नहीं बदला.
 (function () {
   if (/bill\.html$/.test(location.pathname)) return;
-  var KEY = 'tsc-local-desktop-jwt', btn = null, checkedFor = '';
+  var KEY = 'tsc-local-desktop-jwt', btn = null, checkedFor = '', okFor = '';
   function show(on) {
     if (on && !btn) {
       btn = document.createElement('a');
@@ -94,14 +94,16 @@
   function tick() {
     var t = '';
     try { t = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ } // login अब localStorage में रहता है
-    if (!t) { show(false); checkedFor = ''; return; }
-    if (t === checkedFor) return;
+    // बटन तभी जब app पूरा खुल चुका हो (नीचे वाली menu दिखे); login / "data आ रहा है" वाली screen पर नहीं
+    var ready = !!document.querySelector('nav.bottom-nav');
+    if (!t || !ready) { show(false); if (!t) { checkedFor = ''; okFor = ''; } return; }
+    if (t === checkedFor) { if (btn && okFor === t) btn.style.display = 'block'; return; }
     checkedFor = t;
     window.fetch('/api/pbills/me', { headers: { Authorization: 'Bearer ' + t } })
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (me) { show(!!(me && (me.isOwner || me.isManager))); })
+      .then(function (me) { var ok = !!(me && (me.isOwner || me.isManager)); okFor = ok ? t : ''; show(ok && !!document.querySelector('nav.bottom-nav')); })
       .catch(function () { checkedFor = ''; });
   }
-  setInterval(tick, 4000);
+  setInterval(tick, 1500);
   document.addEventListener('DOMContentLoaded', tick);
 })();

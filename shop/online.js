@@ -2,6 +2,7 @@
 (function () {
   var SERVER = window.TSC_TEST_SERVER || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/shop';
   var PBILLS = window.TSC_TEST_PBILLS || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/pbills';
+  var MILAN = window.TSC_TEST_MILAN || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/milan';
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -29,6 +30,7 @@
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
+    if (input.indexOf('/api/milan') === 0) return realFetch(MILAN + input, init); // Update44: Tally + GST मिलान का अलग server
     return realFetch(SERVER + input, init);
   };
 

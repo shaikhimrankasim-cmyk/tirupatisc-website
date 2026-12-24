@@ -82,14 +82,17 @@
 (function () {
   if (/bill\.html$/.test(location.pathname)) return;
   var KEY = 'tsc-local-desktop-jwt', btn = null, checkedFor = '', okFor = '';
+  // Update25: बटन अब "Smart Stock" वाले नीले डिब्बे के अंदर, लिखे हुए के नीचे — किसी चीज़ को ढकता नहीं
   function show(on) {
     if (on && !btn) {
       btn = document.createElement('a');
-      btn.href = './bill.html'; btn.textContent = '🧾 Purchase बिल';
-      btn.setAttribute('style', 'position:fixed;right:12px;bottom:150px;z-index:60;background:#18825a;color:#fff;padding:10px 14px;border-radius:24px;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.25)');
-      document.body.appendChild(btn);
+      btn.href = './bill.html'; btn.textContent = '🧾 Purchase बिल'; btn.id = 'tsc-pbill-btn';
+      btn.setAttribute('style', 'display:inline-block;margin-top:10px;background:#18825a;color:#fff;padding:8px 14px;border-radius:20px;font:600 15px system-ui,sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)');
     }
-    if (btn) btn.style.display = on ? 'block' : 'none';
+    if (!btn) return;
+    var home = document.querySelector('section.dashboard-welcome > div');
+    if (on && home) { if (btn.parentNode !== home) home.appendChild(btn); btn.style.display = 'inline-block'; }
+    else btn.style.display = 'none';
   }
   function tick() {
     var t = '';
@@ -97,7 +100,7 @@
     // बटन तभी जब app पूरा खुल चुका हो (नीचे वाली menu दिखे); login / "data आ रहा है" वाली screen पर नहीं
     var ready = !!document.querySelector('nav.bottom-nav');
     if (!t || !ready) { show(false); if (!t) { checkedFor = ''; okFor = ''; } return; }
-    if (t === checkedFor) { if (btn && okFor === t) btn.style.display = 'block'; return; }
+    if (t === checkedFor) { if (okFor === t) show(true); return; }
     checkedFor = t;
     window.fetch('/api/pbills/me', { headers: { Authorization: 'Bearer ' + t } })
       .then(function (r) { return r.ok ? r.json() : null; })

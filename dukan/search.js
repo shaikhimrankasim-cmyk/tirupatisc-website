@@ -12,7 +12,7 @@ const sk=w=>w.replace(/ph/g,'f').replace(/ck/g,'k').replace(/ch+/g,'\u0001').rep
 const norm=s=>String(s).toLowerCase().replace(/[०-९]/g,d=>'०१२३४५६७८९'.indexOf(d)).replace(/½/g,' 1/2').replace(/¾/g,' 3/4').replace(/(\d)\s*(mm|cm|kg|gm|ml|inch|watt|w|amp|a|m|ltr)\b/g,'$1 $2')
 const split=s=>norm(s).split(/[^\p{L}\p{M}\p{N}./]+/u).map(w=>w.replace(/^[./]+|[./]+$/g,'')).filter(Boolean)
 const lev=(a,b,m)=>{if(Math.abs(a.length-b.length)>m)return 9;let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const r=[i];for(let j=1;j<=b.length;j++)r[j]=Math.min(p[j]+1,r[j-1]+1,p[j-1]+(a[i-1]!=b[j-1]));p=r}return p[b.length]}
-const index=p=>{const t=split(p.code+' '+p.name+' '+p.category);return{p,t,k:t.map(sk),c:norm(p.code).replace(/[^\p{L}\p{N}]/gu,''),a:norm(p.name+' '+p.category)}}
+const index=p=>{const w=split([p.code,p.name,p.category,p.company,p.mcode].filter(Boolean).join(' ')),t=[...new Set([...w,...w.filter(x=>/[\u0900-\u097f]/.test(x)).map(latin)])];return{p,t,k:t.map(sk),c:norm(p.code).replace(/[^\p{L}\p{N}]/gu,''),a:norm(p.name+' '+p.category)}}
 const forms=w=>{if(!/[\u0900-\u097f]/.test(w))return[w];const o=[];if(W[w])o.push(W[w]);const l=letters(w);if(l)o.push(l);o.push(latin(w),w);return o}
 const one=(f,x,fz)=>{let b=0;for(const q of f){const s=sk(q),d=/^[\d./]+$/.test(q),n=q.length;for(let i=0;i<x.t.length;i++){const t=x.t[i];let v=0
  if(t==q)v=10;else if(d)v=t.startsWith(q)&&n>1&&!/^\d+$/.test(t)?4:0;else if(n>1&&t.startsWith(q))v=7;else if(n>2&&t.includes(q))v=5;else if(!/\d/.test(t)){if(s.length>1&&x.k[i]==s)v=5;else if(s.length>2&&x.k[i].startsWith(s))v=3;else if(fz&&n>3&&lev(q,t,n>6?2:1)<=(n>6?2:1))v=3;else if(fz&&s.length>2&&lev(s,x.k[i],1)<=1)v=2}

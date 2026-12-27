@@ -1,5 +1,6 @@
 // Admin पन्ना: दुकान बनाना, code देना, बंद/चालू. ताले database में हैं; यहाँ सिर्फ स्क्रीन है.
 (() => {
+const DOOR = 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/owner-door';
 const URL_ = CFG.url, KEY = CFG.key, $ = i => document.getElementById(i);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const ERR = {
@@ -17,6 +18,8 @@ const ERR = {
   NO_NAME: 'दुकान का नाम भरिए, फिर दोबारा दबाइए।',
   NAME_EXISTS: 'इस नाम की दुकान पहले से है। दूसरा नाम लिखिए।',
   NOT_FOUND: 'यह दुकान नहीं मिली। पन्ना दोबारा खोलिए।',
+  NO_OWNER: 'दुकान में Owner का खाता नहीं मिला। नीचे "password से खोलें" दबाकर login कीजिए।',
+  BLOCKED: 'इस फोन पर दुकान का login रोका हुआ है। अपने दूसरे फोन या कंप्यूटर से दुकान खोलकर "जुड़े फ़ोन" में इसे मंज़ूर कीजिए, फिर यहाँ दोबारा दबाइए।',
   SLOW: 'बहुत बार कोशिश हो गई। थोड़ी देर रुककर दोबारा कीजिए।'
 };
 let s = null, view = 'login', err = '', data = null, form = null, factor = null, setup = null, ask = '', codes = {}, busy = false, last = Date.now();
@@ -78,13 +81,13 @@ const V = {
   first: () => `<h2>Admin खाता बनाएँ</h2><p class="mut">यह सिर्फ एक बार करना है। Password आप खुद बनाइए और किसी को मत बताइए।</p>${E()}${inp('li', 'Admin ID (मोबाइल नंबर या नाम)', 'autocomplete="username" autocapitalize="none"')}${inp('lp', 'नया password (कम से कम 10 अक्षर)', 'type="password" autocomplete="new-password"')}${inp('lp2', 'वही password दोबारा', 'type="password" autocomplete="new-password"')}${inp('lc', 'Admin का code', 'autocomplete="off" autocapitalize="characters"')}<button class="p" data-a="signup">खाता बनाएँ</button><button data-a="back">वापस</button>`,
   setup: () => `<h2>दूसरा ताला लगाइए</h2><p>इससे password किसी को पता चल जाए, तो भी वह अंदर नहीं आ पाएगा।</p>${E()}<div class="card"><p><b>1.</b> फोन में Google Authenticator app लगाइए (फ्री है)।</p><p><b>2.</b> इसी फोन में app हो तो यह बटन दबाइए:</p><a class="b" href="${h(setup.totp.uri)}">Authenticator में जोड़ें</a><p class="mut">दूसरे फोन में app हो तो वहाँ से यह निशान scan कीजिए:</p><img class="qr" alt="Authenticator के लिए QR" src="${h(setup.totp.qr_code.startsWith('data:') ? setup.totp.qr_code : 'data:image/svg+xml;utf-8,' + encodeURIComponent(setup.totp.qr_code))}"><p><b>3.</b> App में दिख रहा 6 अंक का code यहाँ डालिए:</p>${inp('otp', '6 अंक का code', 'inputmode="numeric" autocomplete="one-time-code" maxlength="7"')}<button class="p" data-a="otp">ताला लगाएँ</button></div>`,
   otp: () => `<h2>6 अंक का code</h2><p>Authenticator app खोलिए और “TSC Admin” के सामने वाला code डालिए।</p>${E()}${inp('otp', '6 अंक का code', 'inputmode="numeric" autocomplete="one-time-code" maxlength="7"')}<button class="p" data-a="otp">अंदर जाएँ</button>`,
-  list: () => { const mbs = Math.round(data.total / 1048576), hot = mbs >= 400; return `<a class="my" href="../shop/"><div><span>मेरी दुकान</span><b>TIRUPATI SALES</b></div>खोलें →</a><div class="row" style="align-items:baseline"><h2>दूसरी दुकानें</h2><b>${data.shops.length}</b></div>${E()}
+  list: () => { const mbs = Math.round(data.total / 1048576), hot = mbs >= 400; return `<button class="my" data-a="shop"><div><span>मेरी दुकान · सीधे Owner बनकर</span><b>TIRUPATI SALES</b></div>खोलें →</button><a class="alt" href="../shop/">password से खोलें</a><div class="row" style="align-items:baseline"><h2>दूसरी दुकानें</h2><b>${data.shops.length}</b></div>${E()}
   ${form ? `<div class="card">${inp('sn', 'नई दुकान का नाम', 'placeholder="जैसे: ABC Granite" maxlength="120" autocomplete="off"', form.name)}<div class="two"><button class="p" data-a="create">दुकान बनाएँ</button><button data-a="noform">छोड़ दें</button></div></div>` : `<button data-a="form">+ नई दुकान बनाएँ</button>`}
   ${data.shops.map(card).join('') || '<p>अभी कोई दुकान नहीं है।</p>'}
   <section class="card"><div class="row"><b>फ्री जगह कितनी भरी</b><b>${mbs} MB / 500 MB</b></div><div class="bar ${hot ? 'hot' : ''}"><i style="width:${Math.min(100, Math.max(1, mbs / 5))}%"></i></div>${hot ? '<p class="err">जगह भरने वाली है। नई दुकान बनाने से पहले पुराना डेटा हटाना या बड़ा प्लान लेना होगा।</p>' : '<p class="mut">सिर्फ दूसरी दुकानों की जगह। 400 MB होने पर यहाँ लाल चेतावनी आएगी।</p>'}</section><p class="mut" style="text-align:center">दुकानों का stock, बिक्री और ग्राहक यहाँ नहीं दिखते।</p>`; }
 };
 const draw = () => { $('m').innerHTML = V[view](); $('out').hidden = !s; };
-const run = async f => { if (busy) return; busy = true; err = ''; document.querySelectorAll('main button').forEach(b => b.disabled = true); try { await f(); } catch (e) { err = ERR[e.message] || ERR.NET; if (e.message == 'LOGIN') { data = null; view = 'login'; } if (e.message == 'NEED_2FA') { keep(null); view = 'login'; } } busy = false; const keepv = {}; document.querySelectorAll(err ? 'main input' : 'main input:not([type=password])').forEach(i => keepv[i.id] = i.value); draw(); for (const k in keepv) if ($(k) && k != 'otp') $(k).value = keepv[k]; if (err) document.querySelector('.err')?.scrollIntoView({ block: 'center' }); };
+const run = async f => { if (busy) return; busy = true; err = ''; document.querySelectorAll('main button').forEach(b => b.disabled = true); const mb_ = document.querySelector('.my'); if (mb_ && document.activeElement == mb_) mb_.lastChild.textContent = 'खुल रही है…'; try { await f(); } catch (e) { err = ERR[e.message] || ERR.NET; if (e.message == 'LOGIN') { data = null; view = 'login'; } if (e.message == 'NEED_2FA') { keep(null); view = 'login'; } } busy = false; const keepv = {}; document.querySelectorAll(err ? 'main input' : 'main input:not([type=password])').forEach(i => keepv[i.id] = i.value); draw(); for (const k in keepv) if ($(k) && k != 'otp') $(k).value = keepv[k]; if (err) document.querySelector('.err')?.scrollIntoView({ block: 'center' }); };
 const sure = (k, f) => { if (ask != k) { ask = k; err = ''; draw(); setTimeout(() => { if (ask == k && !busy) { ask = ''; if (view == 'list') draw(); } }, 6000); return; } ask = ''; run(f); };
 const A = {
   login: () => run(async () => { const i = $('li').value, p = $('lp').value; await signin(i, p); await boot(); }),
@@ -102,6 +105,18 @@ const A = {
     const ch = await call('POST', `/auth/v1/factors/${factor}/challenge`, {}); let t;
     try { t = await call('POST', `/auth/v1/factors/${factor}/verify`, { challenge_id: ch.id, code: c }); } catch (e) { throw Error(e.code?.startsWith('mfa') ? 'BAD_OTP' : e.message); }
     keep(t); setup = null; await load(); view = 'list';
+  }),
+  // अपनी दुकान: Admin का चालू login + 6 अंक का ताला जाँचकर अलग server Owner का login देता है; यह उसी फोन में रखकर दुकान खोलता है
+  shop: () => run(async () => {
+    if (s && s.e < Date.now() + 6e4) await fresh(); if (!s) throw Error('LOGIN');
+    let d = localStorage.getItem('tsc-device-id') || '';
+    if (!/^[A-Za-z0-9_-]{16,64}$/.test(d)) { const b = new Uint8Array(18); crypto.getRandomValues(b); d = btoa(String.fromCharCode(...b)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); localStorage.setItem('tsc-device-id', d); }
+    const ua = navigator.userAgent, label = /Android/i.test(ua) ? 'Android फ़ोन' : /iPhone|iPad/i.test(ua) ? 'iPhone' : /Windows/i.test(ua) ? 'Windows कंप्यूटर' : 'कंप्यूटर';
+    let r; try { r = await fetch(DOOR, { method: 'POST', headers: { authorization: 'Bearer ' + s.a, 'content-type': 'application/json' }, body: JSON.stringify({ device: d, label }) }); } catch { throw Error('NET'); }
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j?.token) throw Error(ERR[j?.msg] ? j.msg : 'NET');
+    localStorage.setItem('tsc-last-active', String(Date.now())); localStorage.setItem('tsc-local-desktop-jwt', j.token);
+    location.href = '../shop/';
   }),
   logout: () => run(logout),
   form() { form = { name: '' }; err = ''; draw(); $('sn').focus(); }, noform() { form = null; err = ''; draw(); },

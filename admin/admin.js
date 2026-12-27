@@ -1,6 +1,7 @@
 // Admin पन्ना: दुकान बनाना, code देना, बंद/चालू. ताले database में हैं; यहाँ सिर्फ स्क्रीन है.
 (() => {
 const DOOR = 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/owner-door';
+const DUKAN = CFG.url + '/functions/v1/dukan-door';
 const URL_ = CFG.url, KEY = CFG.key, $ = i => document.getElementById(i);
 const h = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt() + ';');
 const ERR = {
@@ -20,6 +21,8 @@ const ERR = {
   NOT_FOUND: 'यह दुकान नहीं मिली। पन्ना दोबारा खोलिए।',
   NO_OWNER: 'दुकान में Owner का खाता नहीं मिला। नीचे "password से खोलें" दबाकर login कीजिए।',
   BLOCKED: 'इस फोन पर दुकान का login रोका हुआ है। अपने दूसरे फोन या कंप्यूटर से दुकान खोलकर "जुड़े फ़ोन" में इसे मंज़ूर कीजिए, फिर यहाँ दोबारा दबाइए।',
+  OWNER_NO: 'इस दुकान के मालिक ने Admin का रास्ता बंद रखा है। पहले “मालिक से पूछें” दबाइए, फिर मालिक अपनी ऐप में हाँ करेंगे।',
+  SHOP_OFF: 'यह दुकान बंद है। पहले “चालू करें” दबाइए, फिर खोलिए।',
   SLOW: 'बहुत बार कोशिश हो गई। थोड़ी देर रुककर दोबारा कीजिए।'
 };
 let s = null, view = 'login', err = '', data = null, form = null, factor = null, setup = null, ask = '', codes = {}, busy = false, last = Date.now();
@@ -73,6 +76,7 @@ const card = x => {
   return `<section class="card"><div class="row"><h3>${h(x.name)}</h3><span class="tag ${st[0]}">${st[1]}</span></div>
   <p class="mut">${x.owner_id ? `मालिक: ${h(x.owner)} · ${h(x.owner_id)}<br>${x.people} लोग · ${mb(x.bytes)}` : 'मालिक: अभी नहीं जुड़ा<br>code डालते ही जुड़ जाएगा'}</p>
   ${c ? `<div class="code"><b>${x.owner_id ? 'नया password बनाने का code' : 'मालिक को यह code दीजिए'}</b><div class="big">${h(c)}</div><p class="mut">${x.owner_id ? '24 घंटे चलेगा। मालिक “Password भूल गए?” दबाकर नया password खुद बनाएगा।' : 'एक ही बार चलेगा। मालिक tirupatisc.com/dukan पर “नया खाता” दबाकर code डालेगा और password खुद बनाएगा।'}</p><a class="b g" href="${h(wa(x, c))}" target="_blank" rel="noopener">WhatsApp से भेजें</a></div>` : ''}
+  ${!x.active || !x.owner_id ? '' : x.door == 'ON' ? `<button class="p" data-a="open" data-v="${x.id}">दुकान खोलें →</button>` : x.door == 'ASKED' ? `<div class="code"><b>मालिक की हाँ बाकी है</b><p class="mut">मालिक tirupatisc.com/dukan खोलें और “देखें और जवाब दें” दबाकर हाँ करें। फिर यहाँ “दुकान खोलें” बटन आ जाएगा।</p><button data-a="again">दोबारा देखें</button></div>` : `<button data-a="askdoor" data-v="${x.id}">दुकान खोलने के लिए मालिक से पूछें</button>`}
   <div class="two"><button data-a="code" data-v="${x.id}" ${x.active ? '' : 'disabled'}>${ask == 'c' + x.id ? 'पक्का? दोबारा दबाएँ' : x.owner_id ? 'मालिक password भूल गया' : 'नया code बनाएँ'}</button><button class="${x.active ? 'r' : 'ok'}" data-a="toggle" data-v="${x.id}">${!x.active ? 'चालू करें' : ask == 't' + x.id ? 'हाँ, बंद करें' : 'बंद करें'}</button></div>
   ${ask == 't' + x.id ? '<p class="err" role="alert">बंद करने पर इस दुकान में कोई काम नहीं कर पाएगा। डेटा नहीं मिटेगा। पक्का हो तो दोबारा दबाएँ।</p>' : ''}</section>`;
 };
@@ -84,7 +88,7 @@ const V = {
   list: () => { const mbs = Math.round(data.total / 1048576), hot = mbs >= 400; return `<button class="my" data-a="shop"><div><span>मेरी दुकान · सीधे Owner बनकर</span><b>TIRUPATI SALES</b></div>खोलें →</button><a class="alt" href="../shop/">password से खोलें</a><div class="row" style="align-items:baseline"><h2>दूसरी दुकानें</h2><b>${data.shops.length}</b></div>${E()}
   ${form ? `<div class="card">${inp('sn', 'नई दुकान का नाम', 'placeholder="जैसे: ABC Granite" maxlength="120" autocomplete="off"', form.name)}<div class="two"><button class="p" data-a="create">दुकान बनाएँ</button><button data-a="noform">छोड़ दें</button></div></div>` : `<button data-a="form">+ नई दुकान बनाएँ</button>`}
   ${data.shops.map(card).join('') || '<p>अभी कोई दुकान नहीं है।</p>'}
-  <section class="card"><div class="row"><b>फ्री जगह कितनी भरी</b><b>${mbs} MB / 500 MB</b></div><div class="bar ${hot ? 'hot' : ''}"><i style="width:${Math.min(100, Math.max(1, mbs / 5))}%"></i></div>${hot ? '<p class="err">जगह भरने वाली है। नई दुकान बनाने से पहले पुराना डेटा हटाना या बड़ा प्लान लेना होगा।</p>' : '<p class="mut">सिर्फ दूसरी दुकानों की जगह। 400 MB होने पर यहाँ लाल चेतावनी आएगी।</p>'}</section><p class="mut" style="text-align:center">दुकानों का stock, बिक्री और ग्राहक यहाँ नहीं दिखते।</p>`; }
+  <section class="card"><div class="row"><b>फ्री जगह कितनी भरी</b><b>${mbs} MB / 500 MB</b></div><div class="bar ${hot ? 'hot' : ''}"><i style="width:${Math.min(100, Math.max(1, mbs / 5))}%"></i></div>${hot ? '<p class="err">जगह भरने वाली है। नई दुकान बनाने से पहले पुराना डेटा हटाना या बड़ा प्लान लेना होगा।</p>' : '<p class="mut">सिर्फ दूसरी दुकानों की जगह। 400 MB होने पर यहाँ लाल चेतावनी आएगी।</p>'}</section><p class="mut" style="text-align:center">किसी दूसरी दुकान का हिसाब मालिक की हाँ के बाद ही खुलता है।</p>`; }
 };
 const draw = () => { $('m').innerHTML = V[view](); $('out').hidden = !s; };
 const run = async f => { if (busy) return; busy = true; err = ''; document.querySelectorAll('main button').forEach(b => b.disabled = true); const mb_ = document.querySelector('.my'); if (mb_ && document.activeElement == mb_) mb_.lastChild.textContent = 'खुल रही है…'; try { await f(); } catch (e) { err = ERR[e.message] || ERR.NET; if (e.message == 'LOGIN') { data = null; view = 'login'; } if (e.message == 'NEED_2FA') { keep(null); view = 'login'; } } busy = false; const keepv = {}; document.querySelectorAll(err ? 'main input' : 'main input:not([type=password])').forEach(i => keepv[i.id] = i.value); draw(); for (const k in keepv) if ($(k) && k != 'otp') $(k).value = keepv[k]; if (err) document.querySelector('.err')?.scrollIntoView({ block: 'center' }); };
@@ -117,6 +121,16 @@ const A = {
     if (!r.ok || !j?.token) throw Error(ERR[j?.msg] ? j.msg : 'NET');
     localStorage.setItem('tsc-last-active', String(Date.now())); localStorage.setItem('tsc-local-desktop-jwt', j.token);
     location.href = '../shop/';
+  }),
+  // दूसरी दुकान: मालिक की हाँ हो तभी server अलग login देता है; फोन में पहले से खुली दुकान की जगह यह दुकान खुलती है
+  askdoor: x => run(async () => { await rpc('admin_ask_door', { p_shop: x }); await load(); }), again: () => run(load),
+  open: x => run(async () => {
+    if (s && s.e < Date.now() + 6e4) await fresh(); if (!s) throw Error('LOGIN');
+    let r; try { r = await fetch(DUKAN, { method: 'POST', headers: { authorization: 'Bearer ' + s.a, 'content-type': 'application/json' }, body: JSON.stringify({ shop: x }) }); } catch { throw Error('NET'); }
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j?.access_token) { if (j?.msg == 'OWNER_NO') await load(); throw Error(ERR[j?.msg] ? j.msg : 'NET'); }
+    localStorage.setItem('lite.s', JSON.stringify({ a: j.access_token, r: j.refresh_token, e: Date.now() + j.expires_in * 1e3 }));
+    location.href = '../dukan/';
   }),
   logout: () => run(logout),
   form() { form = { name: '' }; err = ''; draw(); $('sn').focus(); }, noform() { form = null; err = ''; draw(); },

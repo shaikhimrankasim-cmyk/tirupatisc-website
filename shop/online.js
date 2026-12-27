@@ -3,6 +3,7 @@
   var SERVER = window.TSC_TEST_SERVER || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/shop';
   var PBILLS = window.TSC_TEST_PBILLS || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/pbills';
   var MILAN = window.TSC_TEST_MILAN || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/milan';
+  var KHATA = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/khata';
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -30,6 +31,7 @@
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
+    if (input.indexOf('/api/khata') === 0) return realFetch(KHATA + input, init); // Update73: 📒 अकाउंट का अलग server
     if (input.indexOf('/api/milan') === 0) return realFetch(MILAN + input, init); // Update44: Tally + GST मिलान का अलग server
     return realFetch(SERVER + input, init);
   };
@@ -113,4 +115,28 @@
   }
   setInterval(tick, 1500);
   document.addEventListener('DOMContentLoaded', tick);
+})();
+
+// Update73: मुख्य स्क्रीन पर "📒 अकाउंट" बटन — सिर्फ़ Owner को (server पूछकर). मुख्य screen का code नहीं बदला.
+(function () {
+  if (/(bill|accounts)\.html$/.test(location.pathname)) return;
+  var KEY = 'tsc-local-desktop-jwt', btn = null, asked = '', ok = '';
+  function show(on) {
+    var home = on && document.querySelector('section.dashboard-welcome > div');
+    if (!home) { if (btn) btn.style.display = 'none'; return; }
+    if (!btn) {
+      btn = document.createElement('a'); btn.href = './accounts.html'; btn.id = 'tsc-khata-btn'; btn.textContent = '📒 अकाउंट';
+      btn.setAttribute('style', 'display:inline-flex;align-items:center;margin-top:10px;min-height:44px;background:#fff;color:#0F2A4A;padding:4px 18px;border-radius:12px;font:700 17px system-ui,sans-serif;text-decoration:none');
+    }
+    if (btn.parentNode !== home) home.appendChild(btn);
+    btn.style.display = 'inline-flex';
+  }
+  setInterval(function () {
+    var t = ''; try { t = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ }
+    var who = ''; try { who = t ? JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub : ''; } catch (e) { /* */ }
+    if (!who || !document.querySelector('nav.bottom-nav')) { show(false); if (!who) { asked = ''; ok = ''; } return; }
+    if (asked === who) { show(ok === who); return; }
+    asked = who; show(false);
+    window.fetch('/api/khata/me', { headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (r.ok) ok = who; else if (r.status !== 403) setTimeout(function () { asked = ''; }, 20000); }).catch(function () { setTimeout(function () { asked = ''; }, 20000); });
+  }, 1500);
 })();

@@ -161,3 +161,53 @@
     if (n && n.textContent && !document.getElementById('gstm-role')) r.appendChild(tile('gstm-role', './gst.html', '📥 फाइल डालें और अपना काम देखें', n.textContent === 'CA' ? 'GST पोर्टल की फाइलें यहाँ डालिए।' : 'Tally की फाइलें यहाँ डालिए।'));
   }, 700);
 })();
+
+// Update75: साफ "← पीछे" और computer पर "▲ ऊपर / ▼ नीचे" बटन; माउस का पहिया अटके तो भी पन्ना चले. मुख्य screen का code नहीं बदला.
+(function () {
+  var page = (/(bill|accounts|gst)\.html$/.exec(location.pathname) || [])[1] || '';
+  var st = document.createElement('style');
+  st.textContent = '#tsc-move{position:fixed;right:18px;bottom:18px;z-index:2900;display:none;flex-direction:column;gap:8px}' +
+    '#tsc-move button,.tsc-back{min-height:48px;padding:4px 16px;border-radius:12px;border:2px solid #fff;background:#0F2A4A;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}' +
+    '#tsc-move button{box-shadow:0 2px 8px rgba(0,0,0,.35)}#tsc-move button:disabled{background:#CBD5E1;color:#475569;cursor:default}#tsc-move button[hidden]{display:none}#tsc-move.side{right:auto;left:12px;bottom:10px;width:193px;flex-flow:row wrap;gap:6px}#tsc-move.side button{flex:1 1 40%;min-height:42px;padding:2px 6px;font-size:16px;border-width:1px;box-shadow:none}#tsc-move.side button:first-child{flex-basis:100%}@media(max-height:690px){#tsc-move.side{gap:4px;bottom:8px}#tsc-move.side button,#tsc-move.side button:first-child{flex:1 1 0;min-height:38px;padding:0 2px;font-size:14px;white-space:nowrap}}' +
+    'header.top .tsc-back{flex:none;min-height:44px;width:auto;padding:4px 12px;font-size:16px;white-space:nowrap}' +
+    '@media (min-width:900px) and (hover:hover) and (pointer:fine){#tsc-move{display:flex}[data-testid="nav-back"]{visibility:hidden}}@media print{#tsc-move{display:none}}';
+  document.head.appendChild(st);
+  function own() { return document.querySelector('[data-testid="nav-back"]'); }
+  function tabs() { return document.querySelectorAll('nav.bottom-nav button'); }
+  function back() {
+    var b = own(); if (b) return b.click();
+    if (page) { if (page === 'gst') try { sessionStorage.setItem('tsc-go', 'GST'); } catch (e) { /* */ } location.href = './'; return; }
+    var t = tabs(); if (t[0]) t[0].click();
+  }
+  // जिस हिस्से को पढ़ रहे हैं वही चले: खुली खिड़की (popup) हो तो वह, वरना पूरा पन्ना
+  function box() {
+    var e = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+    for (; e && e !== document.body && e !== document.documentElement; e = e.parentElement) if (e.scrollHeight > e.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(e).overflowY)) return e;
+    return document.scrollingElement || document.documentElement;
+  }
+  function mk(text, fn) { var b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.onclick = fn; return b; }
+  var wrap = document.createElement('div'); wrap.id = 'tsc-move'; if (!page) wrap.className = 'side';
+  var bk = mk('← पीछे', back), up = mk('▲ ऊपर', function () { var e = box(); e.scrollBy({ top: -e.clientHeight * 0.8, behavior: 'smooth' }); }), dn = mk('▼ नीचे', function () { var e = box(); e.scrollBy({ top: e.clientHeight * 0.8, behavior: 'smooth' }); });
+  wrap.appendChild(bk); wrap.appendChild(up); wrap.appendChild(dn);
+  function tick() {
+    if (!wrap.parentNode && document.body) document.body.appendChild(wrap);
+    var t = tabs(), home = t[0] && (t[0].getAttribute('aria-current') || /active/.test(t[0].className));
+    bk.hidden = !(own() || page || (t.length && !home));
+    var e = box(), room = e.scrollHeight - e.clientHeight; up.hidden = dn.hidden = room < 12;
+    up.disabled = e.scrollTop < 4; dn.disabled = e.scrollTop > room - 4;
+    var h = page && document.querySelector('header.top > div');
+    if (h && !h.querySelector('.tsc-back')) { var b = mk('← पीछे', back); b.className = 'tsc-back'; h.insertBefore(b, h.firstChild); }
+    var go = ''; try { go = !page && sessionStorage.getItem('tsc-go'); } catch (x) { /* */ }
+    if (go && t.length) { try { sessionStorage.removeItem('tsc-go'); } catch (x) { /* */ } for (var i = 0; i < t.length; i++) if (t[i].textContent.indexOf(go) >= 0) { t[i].click(); break; } }
+  }
+  setInterval(tick, 400); addEventListener('scroll', tick, { passive: true, capture: true });
+  var moved = 0, stuck = false; addEventListener('scroll', function () { moved++; }, { passive: true, capture: true });
+  // पहिया घुमाया पर पन्ना नहीं हिला (browser या माउस की अड़चन): खुद चला दो
+  addEventListener('wheel', function (ev) {
+    if (ev.ctrlKey || ev.shiftKey || !ev.deltaY || ev.defaultPrevented) return;
+    var a = document.activeElement; if (a && a === ev.target && /^(SELECT|INPUT|TEXTAREA)$/.test(a.tagName)) return;
+    var e = box(), y = e.scrollTop, d = ev.deltaY * (ev.deltaMode === 1 ? 33 : ev.deltaMode === 2 ? e.clientHeight : 1);
+    for (var x = ev.target; x && x !== e && x.parentElement; x = x.parentElement) if (x !== document.body && x !== document.documentElement && x.scrollHeight > x.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return;
+    var n = moved; setTimeout(function () { if (moved === n && e.scrollTop === y) { stuck = true; e.scrollTop = y + d; } else stuck = false; }, stuck ? 60 : 600);
+  }, { passive: true });
+})();

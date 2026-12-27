@@ -145,7 +145,7 @@
 
 // Update74: "GST हिसाब" के अंदर दो बटन: पोर्टल ↔ Tally और पोर्टल ↔ ऐप (Owner); CA / अकाउंटेंट को अपने पन्ने में "फाइल डालें". मुख्य screen का code नहीं बदला.
 (function () {
-  if (/(bill|accounts|gst)\.html$/.test(location.pathname)) return;
+  if (/(bill|accounts|gst|hisab)\.html$/.test(location.pathname)) return;
   function tile(id, href, title, text) {
     var a = document.createElement('a'); a.id = id; a.href = href; a.setAttribute('data-testid', id);
     a.setAttribute('style', 'display:block;box-sizing:border-box;text-align:left;min-height:86px;padding:12px 14px;border-radius:12px;border:2px solid #1D4ED8;background:#EFF6FF;color:#0F2A4A;text-decoration:none;font:600 15px/22px system-ui,sans-serif');
@@ -164,7 +164,7 @@
 
 // Update75: साफ "← पीछे" और computer पर "▲ ऊपर / ▼ नीचे" बटन; माउस का पहिया अटके तो भी पन्ना चले. मुख्य screen का code नहीं बदला.
 (function () {
-  var page = (/(bill|accounts|gst)\.html$/.exec(location.pathname) || [])[1] || '';
+  var page = (/(bill|accounts|gst|hisab)\.html$/.exec(location.pathname) || [])[1] || '';
   var st = document.createElement('style');
   st.textContent = '#tsc-move{position:fixed;right:18px;bottom:18px;z-index:2900;display:none;flex-direction:column;gap:8px}' +
     '#tsc-move button,.tsc-back{min-height:48px;padding:4px 16px;border-radius:12px;border:2px solid #fff;background:#0F2A4A;color:#fff;font:700 17px system-ui,sans-serif;cursor:pointer}' +
@@ -210,4 +210,13 @@
     for (var x = ev.target; x && x !== e && x.parentElement; x = x.parentElement) if (x !== document.body && x !== document.documentElement && x.scrollHeight > x.clientHeight + 8 && /auto|scroll/.test(getComputedStyle(x).overflowY)) return;
     var n = moved; setTimeout(function () { if (moved === n && e.scrollTop === y) { stuck = true; e.scrollTop = y + d; } else stuck = false; }, stuck ? 60 : 600);
   }, { passive: true });
+})();
+
+// Update77: "Tally / हिसाब" का नाम "Tally ↔ Application हिसाब", और बटन सीधे नए मिलान वाले पन्ने पर. मुख्य screen का code नहीं बदला.
+(function () {
+  if (/\.html$/.test(location.pathname) && !/index\.html$/.test(location.pathname)) return;
+  var OLD = 'Tally / हिसाब', NEW = 'Tally ↔ Application हिसाब';
+  function btn(e) { var b = e && e.closest && e.closest('button'); return b && (b.textContent.indexOf(OLD) >= 0 || b.textContent.indexOf(NEW) >= 0) ? b : null; }
+  setInterval(function () { var l = document.querySelectorAll('nav button span, aside button span'); for (var i = 0; i < l.length; i++) if (!l[i].children.length && l[i].textContent === OLD) l[i].firstChild.nodeValue = NEW; }, 400);
+  document.addEventListener('click', function (e) { if (btn(e.target)) { e.preventDefault(); e.stopPropagation(); location.href = './hisab.html'; } }, true);
 })();

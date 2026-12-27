@@ -1,0 +1,5 @@
+// इस दुकान की पहचान: अपना server, और फोन में अपनी अलग याद (दूसरी दुकान का login इसमें नहीं मिलता)
+window.TSC_SHOP={"name": "Tirupati Enterprises", "granite": true};
+window.TSC_TEST_SERVER="https://juvmwicrcrncgvpdrlqu.supabase.co/functions/v1/te-shop";window.TSC_TEST_PBILLS="https://juvmwicrcrncgvpdrlqu.supabase.co/functions/v1/te-pbills";window.TSC_TEST_MILAN="https://juvmwicrcrncgvpdrlqu.supabase.co/functions/v1/te-milan";window.TSC_TEST_KHATA="https://juvmwicrcrncgvpdrlqu.supabase.co/functions/v1/te-khata";window.TSC_TEST_GSTM="https://juvmwicrcrncgvpdrlqu.supabase.co/functions/v1/te-gstm";
+(function(){var P=Storage.prototype,k='te:',G=P.getItem,D=P.removeItem,L=null;try{L=window.localStorage}catch(e){}window.TSC_RAW={get:function(n){return G.call(L,n)},del:function(n){D.call(L,n)}};['getItem','setItem','removeItem'].forEach(function(n){var f=P[n];P[n]=function(){var a=[].slice.call(arguments);a[0]=k+a[0];return f.apply(this,a)}});
+ if(window.BroadcastChannel){var C=window.BroadcastChannel;window.BroadcastChannel=function(n){return new C(k+n)}}})();

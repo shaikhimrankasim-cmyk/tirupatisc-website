@@ -4,6 +4,7 @@
   var PBILLS = window.TSC_TEST_PBILLS || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/pbills';
   var MILAN = window.TSC_TEST_MILAN || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/milan';
   var KHATA = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/khata';
+  var GSTM = window.TSC_TEST_GSTM || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/gstm';
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -32,6 +33,7 @@
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
     if (input.indexOf('/api/khata') === 0) return realFetch(KHATA + input, init); // Update73: 📒 अकाउंट का अलग server
+    if (input.indexOf('/api/gstm') === 0) return realFetch(GSTM + input, init); // Update74: GST मिलान का अलग server
     if (input.indexOf('/api/milan') === 0) return realFetch(MILAN + input, init); // Update44: Tally + GST मिलान का अलग server
     return realFetch(SERVER + input, init);
   };
@@ -139,4 +141,23 @@
     asked = who; show(false);
     window.fetch('/api/khata/me', { headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (r.ok) ok = who; else if (r.status !== 403) setTimeout(function () { asked = ''; }, 20000); }).catch(function () { setTimeout(function () { asked = ''; }, 20000); });
   }, 1500);
+})();
+
+// Update74: "GST हिसाब" के अंदर दो बटन: पोर्टल ↔ Tally और पोर्टल ↔ ऐप (Owner); CA / अकाउंटेंट को अपने पन्ने में "फाइल डालें". मुख्य screen का code नहीं बदला.
+(function () {
+  if (/(bill|accounts|gst)\.html$/.test(location.pathname)) return;
+  function tile(id, href, title, text) {
+    var a = document.createElement('a'); a.id = id; a.href = href; a.setAttribute('data-testid', id);
+    a.setAttribute('style', 'display:block;box-sizing:border-box;text-align:left;min-height:86px;padding:12px 14px;border-radius:12px;border:2px solid #1D4ED8;background:#EFF6FF;color:#0F2A4A;text-decoration:none;font:600 15px/22px system-ui,sans-serif');
+    var b = document.createElement('b'); b.style.cssText = 'display:block;font-size:18px;line-height:26px'; b.textContent = title; a.appendChild(b); a.appendChild(document.createTextNode(text)); return a;
+  }
+  setInterval(function () {
+    var own = document.querySelector('[data-testid="gst-tile-reminders"]'), g = own && own.parentNode;
+    if (g && !document.getElementById('gstm-tally')) {
+      g.insertBefore(tile('gstm-app', './gst.html?vs=app', '🔁 GST पोर्टल ↔ ऐप', 'पोर्टल की फाइल और ऐप में चढ़े बिल का मिलान। ऐप का डेटा अपने आप आता है।'), g.firstChild);
+      g.insertBefore(tile('gstm-tally', './gst.html?vs=tally', '🔁 GST पोर्टल ↔ Tally', 'पोर्टल की हर फाइल और Tally की फाइल डालें, और देखें कि कहाँ क्या छूट रहा है।'), g.firstChild);
+    }
+    var r = document.querySelector('[data-testid="gst-role-home"]'), n = r && r.querySelector('[data-testid="gst-role-name"]');
+    if (n && n.textContent && !document.getElementById('gstm-role')) r.appendChild(tile('gstm-role', './gst.html', '📥 फाइल डालें और अपना काम देखें', n.textContent === 'CA' ? 'GST पोर्टल की फाइलें यहाँ डालिए।' : 'Tally की फाइलें यहाँ डालिए।'));
+  }, 700);
 })();

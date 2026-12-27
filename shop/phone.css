@@ -1,0 +1,27 @@
+/* Update78: फ़ोन पर कोटेशन की लिस्ट पूरी चौड़ाई में, और "✏️ सुधार" वाली खिड़की स्क्रीन के अंदर. मुख्य screen का code नहीं बदला. */
+
+/* सुधार वाली खिड़कियाँ (item, ग्राहक का नाम): फ़ोन, "Desktop site" और computer, तीनों में स्क्रीन के अंदर */
+.modal-backdrop:has(>.modal.card),div[style*="fixed"]:has(>.modal.card){grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);padding:12px;box-sizing:border-box}
+.modal.card{box-sizing:border-box;width:100%!important;max-width:560px;max-height:100%!important;overflow:hidden auto!important;color:#0f2a4a;font-size:16px;line-height:1.4;white-space:normal}
+.modal.card *{box-sizing:border-box}
+.modal.card h3{color:#0f2a4a;font-size:19px}
+.modal.card small{font-size:14px;color:#334155}
+.modal.card strong,.modal.card b{white-space:normal;overflow-wrap:anywhere}
+.modal.card .field{display:block;margin:10px 0 0;min-width:0}
+.modal.card .field>span{display:block;margin-bottom:4px;font-size:14px;font-weight:600;color:#334155}
+.modal.card input.input,.modal.card select.input{display:block;width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1.5px solid #94a3b8;border-radius:10px;background:#fff;color:#0f172a;font-size:16px}
+.modal.card input.input:focus,.modal.card select.input:focus{border-color:#1d4ed8;outline:2px solid #bfdbfe}
+.modal.card input[type=radio]{width:20px;height:20px;margin:0;vertical-align:middle}
+.modal.card .button{min-height:44px;white-space:normal}
+
+@media(max-width:700px){
+  /* हर कोटेशन: ऊपर पूरी जानकारी, उसके नीचे बटन (पहले बटन जगह खा जाते थे और लिखा हुआ पतली पट्टी में टूटता था) */
+  .product-list>article.product-row:has(>.chip-row){grid-template-columns:minmax(0,1fr);gap:10px}
+  .product-row:has(>.chip-row) .product-name{gap:6px}
+  .product-row:has(>.chip-row) .product-name strong{white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.35}
+  .product-row:has(>.chip-row) .product-name span{font-size:14px;line-height:1.45;color:#475569}
+  .product-row:has(>.chip-row) summary{padding:10px 0;font-size:15px;font-weight:700;color:#1d4ed8}
+  .line-rows .line-row{flex-wrap:nowrap!important;justify-content:space-between;padding:10px 0}
+  .line-rows .line-row>span{flex:1 1 0;min-width:0;overflow-wrap:anywhere;color:#0f172a!important}
+  .line-rows .line-row>.button{flex:none}
+}

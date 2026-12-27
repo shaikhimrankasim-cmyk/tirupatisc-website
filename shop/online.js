@@ -4,6 +4,7 @@
   var PBILLS = window.TSC_TEST_PBILLS || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/pbills';
   var MILAN = window.TSC_TEST_MILAN || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/milan';
   var KHATA = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/khata';
+  var HISAB = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/hisab';
   var GSTM = window.TSC_TEST_GSTM || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/gstm';
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
@@ -32,6 +33,7 @@
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
+    if (input.indexOf('/api/khata/tm/') === 0) return realFetch(HISAB + input, init); // Update77: Tally ↔ Application हिसाब का अलग server
     if (input.indexOf('/api/khata') === 0) return realFetch(KHATA + input, init); // Update73: 📒 अकाउंट का अलग server
     if (input.indexOf('/api/gstm') === 0) return realFetch(GSTM + input, init); // Update74: GST मिलान का अलग server
     if (input.indexOf('/api/milan') === 0) return realFetch(MILAN + input, init); // Update44: Tally + GST मिलान का अलग server

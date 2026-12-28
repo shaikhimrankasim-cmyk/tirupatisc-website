@@ -151,18 +151,26 @@ window.TSC_NEECHE = function (id, icon, text, fn, aakhir) {
 // Update73: मुख्य स्क्रीन पर "📒 अकाउंट" बटन — सिर्फ़ Owner को (server पूछकर). मुख्य screen का code नहीं बदला.
 (function () {
   if (/(bill|accounts)\.html$/.test(location.pathname)) return;
-  var KEY = 'tsc-local-desktop-jwt', btn = null, asked = '', ok = '';
+  // Update93: सर्वर ने एक बार Owner मान लिया तो इसी फोन में याद रहता है, इसलिए नेटवर्क जाने पर बटन गायब नहीं होता. data की रोक पहले जैसी सर्वर पर ही है.
+  var KEY = 'tsc-local-desktop-jwt', YAAD = 'tsc-khata-owner', btn = null, asked = '', ok = '';
+  try { ok = localStorage.getItem(YAAD) || ''; } catch (e) { /* */ }
+  function yaad(v) { ok = v; try { if (v) localStorage.setItem(YAAD, v); else localStorage.removeItem(YAAD); } catch (e) { /* */ } }
+  function kholo() {
+    if (navigator.onLine === false) { alert('अभी इंटरनेट नहीं है, इसलिए अकाउंट नहीं खुल सकता।\n\nक्या करें: Wi-Fi या मोबाइल data चालू करके 📒 अकाउंट फिर दबाइए।\n\nआपका हिसाब सर्वर पर सुरक्षित है।'); return; }
+    location.href = './accounts.html';
+  }
+  window.addEventListener('online', function () { asked = ''; });
   function show(on) {
     if (!on) { if (btn) btn.style.display = 'none'; return; }
-    btn = window.TSC_NEECHE('tsc-khata-btn', '📒', 'अकाउंट', function () { location.href = './accounts.html'; }) || btn;
+    btn = window.TSC_NEECHE('tsc-khata-btn', '📒', 'अकाउंट', kholo) || btn;
   }
   setInterval(function () {
     var t = ''; try { t = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ }
     var who = ''; try { who = t ? JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).sub : ''; } catch (e) { /* */ }
-    if (!who || !document.querySelector('nav.bottom-nav')) { show(false); if (!who) { asked = ''; ok = ''; } return; }
-    if (asked === who) { show(ok === who); return; }
-    asked = who; show(false);
-    window.fetch('/api/khata/me', { headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (r.ok) ok = who; else if (r.status !== 403) setTimeout(function () { asked = ''; }, 20000); }).catch(function () { setTimeout(function () { asked = ''; }, 20000); });
+    if (!who || !document.querySelector('nav.bottom-nav')) { show(false); if (!who) asked = ''; return; }
+    show(ok === who); if (asked === who) return;
+    asked = who;
+    window.fetch('/api/khata/me', { headers: { Authorization: 'Bearer ' + t } }).then(function (r) { if (r.ok) yaad(who); else if (r.status === 403) { if (ok === who) yaad(''); } else setTimeout(function () { asked = ''; }, 6000); }).catch(function () { setTimeout(function () { asked = ''; }, 6000); });
   }, 1500);
 })();
 

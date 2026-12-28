@@ -43,6 +43,25 @@
           cap: 'नमस्ते 🙏 ' + (up ? 'Please upload / correct these bills in your GSTR-1.' : 'Please send the copy of these bills.') + ' Thank you, ' + ME.name };
       }
     }
+    // Update88: पार्टी का खाता, पेमेंट की सूचना, एंट्री, लेजर मँगाना
+    if (/^Dear /.test(t) && /\n(Account Statement|Payment Details|Entry Details|Ledger Required): ?/.test(t)) {
+      var to = ['To', find(/^Dear (.+),/)], us = ['Our GSTIN', ME.gstin], thx = ' Thank you, ' + ME.name;
+      if (/\nLedger Required: /.test(t)) return { title: 'Ledger Required', meta: [to, us], cols: [C('Details', { b: 1 }), C('Required', { w: 1 })], rows: [{ c: ['Ledger', 'Our ledger from your Tally (PDF)'] }, { c: ['Period', find(/\nLedger Required: (.+)/)] }], note: 'Please send the ledger for this period, so that we can match it with our books.', cap: 'नमस्ते 🙏 Please send our ledger from your Tally (PDF) for ' + find(/\nLedger Required: (.+)/) + '.' + thx };
+      if (/\nPayment Details: /.test(t)) {
+        var ps = 0; r = all(items, /^\d+\. (.+?) · Mode (.+?) · Ref (.+) · Amount Rs ([\d,.]+)$/, function (x, i) { ps += num(x[4]); return { c: [i + 1, x[1], x[2], x[3], rs(num(x[4]))] }; });
+        if (r) return { title: 'Payment Details', meta: [to], cols: [C('No.', { a: 'c' }), C('Date'), C('Mode'), C('UTR / Cheque No.', { w: 1 }), C('Amount', { a: 'r', b: 1 })], rows: r, foot: r.length > 1 ? [['Total paid', rs(ps)]] : [], note: 'We have made this payment to you. Please check and confirm the receipt.', cap: 'नमस्ते 🙏 हमने यह पेमेंट की है, कृपया देखकर बताइए। Please confirm the receipt.' + thx };
+      }
+      if (/\nEntry Details: /.test(t)) {
+        r = all(items, /^\d+\. (.+?) · (.+) · Amount Rs ([\d,.]+)$/, function (x, i) { return { c: [i + 1, x[1], x[2], rs(num(x[3]))] }; });
+        if (r) return { title: 'Entry Details', meta: [to, us], cols: [C('No.', { a: 'c' }), C('Date'), C('Details', { w: 1, b: 1 }), C('Amount', { a: 'r', b: 1 })], rows: r, note: 'This entry is in our books for your account. Please check and confirm.', cap: 'नमस्ते 🙏 यह एंट्री हमारे खाते में है, कृपया मिलाकर बताइए। Please check and confirm.' + thx };
+      }
+      var sb = 0, sp = 0;
+      r = all(items, /^\d+\. (.+?) · (.+) · (Bill|Paid) Rs ([\d,.]+)$/, function (x, i) { var v = num(x[4]), b = x[3] === 'Bill'; if (b) sb += v; else sp += v; return { c: [i + 1, x[1], x[2], b ? rs(v) : '-', b ? '-' : rs(v)] }; });
+      if (r) {
+        var bl = /\n(Balance payable to you|Advance with you): Rs ([\d,.]+)/.exec(t), ft = [[/· Opening balance /.test(t) ? 'Total bills + opening' : 'Total bills', rs(sb)], ['Total paid', rs(sp)]]; if (bl) ft.push([bl[1] + ' (Total)', rs(num(bl[2]))]);
+        return { title: 'Account Statement', meta: [to, ['Period', find(/\nAccount Statement: (.+)/)], us], cols: [C('No.', { a: 'c' }), C('Date'), C('Details', { w: 1, b: 1 }), C('Bill', { a: 'r' }), C('Paid', { a: 'r' })], rows: r, foot: ft, note: (bl ? '' : 'Opening balance of 1 April 2026 is not included in this statement. ') + 'This is as per our books. Please check and confirm.', cap: 'नमस्ते 🙏 आपके खाते की टेबल भेज रहे हैं, कृपया मिलाकर बताइए। Please check and confirm.' + thx };
+      }
+    }
     // कंपनी को ऑर्डर
     if (/^PURCHASE ORDER/.test(t)) {
       r = all(items, /^\d+\. (.+?) - (.+) — ([\d.,]+) (.+)$/, function (x, i) { return { c: [i + 1, x[1], x[2], x[3] + ' ' + x[4]] }; });

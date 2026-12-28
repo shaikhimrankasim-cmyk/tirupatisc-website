@@ -39,7 +39,16 @@
     }
     return true;
   }
+  // Update88: नीचे की पट्टी जितनी ऊँची हो, पन्ने के अंत में उतनी जगह, ताकि आख़िरी लाइन पट्टी के पीछे न छिपे
+  var navH = -1;
+  function navRoom() {
+    var n = document.querySelector('nav.bottom-nav'), sh = document.querySelector('.app-shell'); if (!sh) return;
+    var on = n && phone() && getComputedStyle(n).position === 'fixed', h = on ? Math.ceil(n.getBoundingClientRect().height / zoom()) + 16 : 0;
+    if (h === navH && (!h || sh.style.paddingBottom)) return; navH = h;
+    sh.style.paddingBottom = h ? h + 'px' : ''; document.documentElement.style.scrollPaddingBottom = h ? h + 'px' : '';
+  }
   function run() {
+    navRoom();
     var l = document.querySelectorAll('table'), ok = phone();
     for (var i = 0; i < l.length; i++) {
       var t = l[i], on = t.classList.contains('tsc-cards');

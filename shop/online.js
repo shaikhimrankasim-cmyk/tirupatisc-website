@@ -6,6 +6,7 @@
   var KHATA = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/khata';
   var HISAB = window.TSC_TEST_KHATA || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/hisab';
   var GSTM = window.TSC_TEST_GSTM || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/gstm';
+  var SUCHI = PBILLS.replace(/(te-|d-)?pbills/, function (a, b) { return 'suchi/' + (b ? b.slice(0, -1) : 'p'); });
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -32,6 +33,7 @@
   window.fetch = function (input, init) {
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
     if (input === '/api/snapshot?lite=1') return snapshot(init);
+    if (input.indexOf('/api/suchi') === 0) return realFetch(SUCHI + input, init); // Update82: बिल और पुरानी एंट्रियों की लिस्ट (सिर्फ़ पढ़ना)
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
     if (input.indexOf('/api/khata/tm/') === 0) return realFetch(HISAB + input, init); // Update77: Tally ↔ Application हिसाब का अलग server
     if (input.indexOf('/api/khata') === 0) return realFetch(KHATA + input, init); // Update73: 📒 अकाउंट का अलग server

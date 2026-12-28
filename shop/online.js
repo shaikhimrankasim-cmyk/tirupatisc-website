@@ -30,8 +30,21 @@
       });
     });
   }
+  // Update83: server अभी जागा हो और एक साथ दो जगह से तैयारी चले तो "tuple concurrently updated" आता है. सिर्फ़ पढ़ने वाले काम (GET) अपने-आप दोबारा; सेव वाला काम कभी दोबारा नहीं
+  function again(input, init, left) {
+    return route(input, init).then(function (res) {
+      if (res.status !== 500 || !left || !res.clone) return res;
+      return res.clone().text().then(function (t) {
+        if (!/concurrently updated|deadlock detected/i.test(t)) return res;
+        return new Promise(function (ok) { setTimeout(ok, 500); }).then(function () { return again(input, init, left - 1); });
+      }, function () { return res; });
+    });
+  }
   window.fetch = function (input, init) {
     if (typeof input !== 'string' || !OURS.test(input)) return realFetch(input, init);
+    return again(input, init, /^get$/i.test((init && init.method) || 'GET') ? 3 : 0);
+  };
+  function route(input, init) {
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input.indexOf('/api/suchi') === 0) return realFetch(SUCHI + input, init); // Update82: बिल और पुरानी एंट्रियों की लिस्ट (सिर्फ़ पढ़ना)
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
@@ -40,7 +53,7 @@
     if (input.indexOf('/api/gstm') === 0) return realFetch(GSTM + input, init); // Update74: GST मिलान का अलग server
     if (input.indexOf('/api/milan') === 0) return realFetch(MILAN + input, init); // Update44: Tally + GST मिलान का अलग server
     return realFetch(SERVER + input, init);
-  };
+  }
 
   // photo और logo का सही पता; data में लिखा पता नहीं बदलता
   function fix(u) {

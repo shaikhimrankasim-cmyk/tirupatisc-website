@@ -17,26 +17,18 @@
       });
     }
   }
-  var el = null, forT = '';
+  var forT = '', st = '', busy = false;
   setInterval(function () {
     var t = ''; try { t = localStorage.getItem(KEY) || ''; } catch (e) { /* */ }
-    var home = document.querySelector('section.dashboard-welcome > div'); if (!t || !home) return;
-    var c = {}; try { c = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { /* */ }
-    if (c.role !== 'ADMIN' && c.role !== 'owner') { if (el) el.remove(); return; }
-    if (forT !== c.sub) {
-      forT = c.sub; if (el) el.remove(); el = document.createElement('div'); el.setAttribute('style', 'margin-top:10px');
-      var b = document.createElement('button'); b.id = 'te-door'; b.setAttribute('style', 'min-height:44px;padding:4px 14px;border:1px solid rgba(255,255,255,.55);border-radius:12px;background:transparent;color:inherit;font:600 15px system-ui,sans-serif'); el.appendChild(b);
-      if (/^admin-/.test(c.email || '')) { b.textContent = '← Admin पन्ना'; b.onclick = function () { location.href = '../admin/'; }; }
-      else {
-        var st = ''; var put = function (d) { st = d; b.disabled = false; b.textContent = d === 'ASKED' ? '🔑 Admin आपकी दुकान खोलना चाहते हैं: जवाब दें' : '🔑 Admin का रास्ता: ' + (d === 'ON' ? 'चालू' : 'बंद'); };
-        b.textContent = '🔑 Admin का रास्ता'; b.disabled = true;
-        call('GET', '/auth/admin-door', t).then(function (j) { put(j.door); }).catch(function () { forT = ''; });
-        b.onclick = function () {
-          var on = st !== 'ON'; if (!confirm(on ? 'Admin (Imran Kasim) को यह दुकान खोलने दें? आप कभी भी बंद कर सकते हैं।' : 'Admin का रास्ता बंद करें? वे तुरंत बाहर हो जाएँगे।')) return;
-          b.disabled = true; call('POST', '/auth/admin-door', localStorage.getItem(KEY), { on: on }).then(function (j) { put(j.door); }).catch(function (e) { put(st); alert(e.message); });
-        };
-      }
-    }
-    if (el && el.parentNode !== home) home.appendChild(el);
+    var c = {}, el = document.getElementById('te-door'); try { c = JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { /* */ }
+    if (!window.TSC_NEECHE || (c.role !== 'ADMIN' && c.role !== 'owner')) { if (el) el.style.display = 'none'; return; }
+    if (/^admin-/.test(c.email || '')) { window.TSC_NEECHE('te-door', '⬅️', 'Admin पन्ना', function () { location.href = '../admin/'; }, true); return; }
+    if (forT !== c.sub) { forT = c.sub; st = ''; call('GET', '/auth/admin-door', t).then(function (j) { st = j.door; }).catch(function () { forT = ''; }); }
+    var name = function (d) { return d === 'ASKED' ? 'Admin: जवाब दें' : 'Admin का रास्ता' + (d ? ': ' + (d === 'ON' ? 'चालू' : 'बंद') : ''); };
+    window.TSC_NEECHE('te-door', '🔑', name(st), function () {
+      if (!st || busy) return;
+      var on = st !== 'ON'; if (!confirm(on ? 'Admin (Imran Kasim) को यह दुकान खोलने दें? आप कभी भी बंद कर सकते हैं।' : 'Admin का रास्ता बंद करें? वे तुरंत बाहर हो जाएँगे।')) return;
+      busy = true; call('POST', '/auth/admin-door', localStorage.getItem(KEY), { on: on }).then(function (j) { st = j.door; }).catch(function (e) { alert(e.message); }).then(function () { busy = false; });
+    }, true);
   }, 1200);
 })();

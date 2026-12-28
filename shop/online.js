@@ -136,19 +136,23 @@
   document.addEventListener('DOMContentLoaded', tick);
 })();
 
+// सबसे नीचे वाले बटनों (Tally, GST हिसाब) की कतार में नया बटन. 📒 अकाउंट GST हिसाब के ठीक बाद; aakhir = true हो तो सबसे आखिर में (ताकि पहले 10 बटन हर दुकान में एक जैसे रहें)
+window.TSC_NEECHE = function (id, icon, text, fn, aakhir) {
+  var nav = document.querySelector('nav.bottom-nav'), g = nav && nav.querySelector('[data-testid="nav-gst"]'); if (!g) return null;
+  var b = document.getElementById(id);
+  if (!b) { b = document.createElement('button'); b.type = 'button'; b.id = id; b.innerHTML = '<span style="font-size:18px"></span><span></span>'; }
+  b.firstChild.textContent = icon; if (b.lastChild.textContent !== text) b.lastChild.textContent = text; b.onclick = fn;
+  if (b.parentNode !== nav) nav.insertBefore(b, aakhir ? null : g.nextSibling);
+  b.style.display = ''; return b;
+};
+
 // Update73: मुख्य स्क्रीन पर "📒 अकाउंट" बटन — सिर्फ़ Owner को (server पूछकर). मुख्य screen का code नहीं बदला.
 (function () {
   if (/(bill|accounts)\.html$/.test(location.pathname)) return;
   var KEY = 'tsc-local-desktop-jwt', btn = null, asked = '', ok = '';
   function show(on) {
-    var home = on && document.querySelector('section.dashboard-welcome > div');
-    if (!home) { if (btn) btn.style.display = 'none'; return; }
-    if (!btn) {
-      btn = document.createElement('a'); btn.href = './accounts.html'; btn.id = 'tsc-khata-btn'; btn.textContent = '📒 अकाउंट';
-      btn.setAttribute('style', 'display:inline-flex;align-items:center;margin-top:10px;min-height:44px;background:#fff;color:#0F2A4A;padding:4px 18px;border-radius:12px;font:700 17px system-ui,sans-serif;text-decoration:none');
-    }
-    if (btn.parentNode !== home) home.appendChild(btn);
-    btn.style.display = 'inline-flex';
+    if (!on) { if (btn) btn.style.display = 'none'; return; }
+    btn = window.TSC_NEECHE('tsc-khata-btn', '📒', 'अकाउंट', function () { location.href = './accounts.html'; }) || btn;
   }
   setInterval(function () {
     var t = ''; try { t = localStorage.getItem(KEY) || sessionStorage.getItem(KEY) || ''; } catch (e) { /* */ }

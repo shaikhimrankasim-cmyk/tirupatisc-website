@@ -58,7 +58,7 @@
       var sb = 0, sp = 0;
       r = all(items, /^\d+\. (.+?) · (.+) · (Bill|Paid) Rs ([\d,.]+)$/, function (x, i) { var v = num(x[4]), b = x[3] === 'Bill'; if (b) sb += v; else sp += v; return { c: [i + 1, x[1], x[2], b ? rs(v) : '-', b ? '-' : rs(v)] }; });
       if (r) {
-        var bl = /\n(Balance payable to you|Advance with you): Rs ([\d,.]+)/.exec(t), ft = [[/· Opening balance /.test(t) ? 'Total bills + opening' : 'Total bills', rs(sb)], ['Total paid', rs(sp)]]; if (bl) ft.push([bl[1] + ' (Total)', rs(num(bl[2]))]);
+        var bl = /\n(Balance payable to you|Advance with you|Balance due from you|Your advance with us): Rs ([\d,.]+)/.exec(t), ft = [[/· Opening balance /.test(t) ? 'Total bills + opening' : 'Total bills', rs(sb)], ['Total paid', rs(sp)]]; if (bl) ft.push([bl[1] + ' (Total)', rs(num(bl[2]))]);
         return { title: 'Account Statement', meta: [to, ['Period', find(/\nAccount Statement: (.+)/)], us], cols: [C('No.', { a: 'c' }), C('Date'), C('Details', { w: 1, b: 1 }), C('Amount', { a: 'r' }), C('Paid', { a: 'r' })], rows: r, foot: ft, note: (bl ? '' : 'Opening balance of 1 April 2026 is not included in this statement. ') + 'This is as per our books. Please check and confirm.', cap: 'नमस्ते 🙏 आपके खाते की टेबल भेज रहे हैं, कृपया मिलाकर बताइए। Please check and confirm.' + thx };
       }
     }

@@ -46,12 +46,12 @@
   const unsaved = () => Object.keys(A).some((id) => JSON.stringify(A[id]) !== (sent[id] || '{"choice":"","note":"","boli":""}'));
   const save = (id) => {
     clearTimeout(timer[id]);
-    chain[id] = (chain[id] || Promise.resolve()).then(async () => {
-      const now = JSON.stringify(a(id)); if (sent[id] === now) return;
+    return (chain[id] = (chain[id] || Promise.resolve()).then(async () => {
+      const now = JSON.stringify(a(id)); if (sent[id] === now) return true;
       say(id, 'सेव हो रहा है…', true);
-      try { await call({ id, title: String(title[id] || '').slice(0, 200), ...JSON.parse(now) }); sent[id] = now; say(id, 'सेव हो गया', true); }
-      catch (e) { say(id, e.status === 401 ? 'सेव नहीं हुआ। login का समय पूरा हो गया। ← पीछे दबाकर दोबारा login करें, फिर यह जवाब दोबारा दें।' : 'सेव नहीं हुआ। ' + (e.status ? e.message : 'इंटरनेट देखें।') + ' यही जवाब दोबारा दबाएँ या लिखें, तब सेव होगा।', false); }
-    });
+      try { await call({ id, title: String(title[id] || '').slice(0, 200), ...JSON.parse(now) }); sent[id] = now; say(id, 'सेव हो गया', true); return true; }
+      catch (e) { say(id, e.status === 401 ? 'सेव नहीं हुआ। login का समय पूरा हो गया। ← पीछे दबाकर दोबारा login करें, फिर यह जवाब दोबारा दें।' : 'सेव नहीं हुआ। ' + (e.status ? e.message : 'इंटरनेट देखें।') + ' यही जवाब दोबारा दबाएँ या लिखें, तब सेव होगा।', false); return false; }
+    }));
   };
   const later = (id) => { clearTimeout(timer[id]); timer[id] = setTimeout(() => save(id), 1200); };
   addEventListener('beforeunload', (e) => { if (unsaved()) e.preventDefault(); });
@@ -64,7 +64,17 @@
     const full = open.has(c.id) || c.it.length <= 7, l = full ? c.it : c.it.slice(0, 5);
     return l.map((x) => { const q = x[5] ? Q[x[5]] || 0 : null; return `<div class="r"><b>${esc(x[0])}</b><small>${x[4] ? `<em>${esc(x[4])}</em> ` : ''}${esc(x[1])}</small><span>${q === null ? '' : 'स्टॉक ' + q}${x[3] ? '<br>' + rs(x[3]) : ''}</span></div>`; }).join('') + (full ? '' : `<button type="button" class="more" data-o="${c.id}">सारे ${c.it.length} देखो</button>`);
   };
-  const card = (c) => `<section class="card" id="x-${c.id}"><h3>${esc(c.t)}</h3><p class="w">${esc(c.w)}</p>${rows(c)}<div class="opts">${c.o.map((o, i) => `<button type="button" data-k="${c.id}" data-i="${i}" aria-pressed="${a(c.id).choice === o}">${esc(o)}</button>`).join('')}</div><textarea id="n-${c.id}" data-n="${c.id}" maxlength="1000" aria-label="अपनी बात लिखें" placeholder="कुछ और कहना हो तो यहाँ लिखें">${esc(a(c.id).note)}</textarea><p class="st" id="s-${c.id}" aria-live="polite"></p></section>`;
+  const card = (c) => `<section class="card" id="x-${c.id}"><h3>${esc(c.t)}</h3><p class="w">${esc(c.w)}</p>${rows(c)}<div class="opts">${c.o.map((o, i) => `<button type="button" data-k="${c.id}" data-i="${i}" aria-pressed="${a(c.id).choice === o}">${esc(o)}</button>`).join('')}</div><textarea id="n-${c.id}" data-n="${c.id}" maxlength="1000" aria-label="अपनी बात लिखें" placeholder="कुछ और कहना हो तो यहाँ लिखें">${esc(a(c.id).note)}</textarea><button type="button" class="next" data-x="${c.id}"${done(c) && g !== 'done' ? '' : ' hidden'}>आगे बढ़ो →</button><p class="st" id="s-${c.id}" aria-live="polite"></p></section>`;
+  // Update102: जवाब सेव होते ही वह डिब्बा छोटी हरी पट्टी बन जाता है और अगली गड़बड़ी सामने आती है
+  const strip = (c) => `<div class="okbar" id="x-${c.id}"><span>✅ <b>${esc(c.t)}</b><br>${esc(a(c.id).choice || a(c.id).note)} · सेव हो गया</span><button type="button" data-u="${c.id}">बदलो</button></div>`;
+  const show = (e) => e && e.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
+  const ahead = (c) => {
+    const e = $('x-' + c.id); if (!e || !done(c) || g === 'done') return;
+    e.outerHTML = strip(c); head();
+    let n = $('x-' + c.id); while (n && !n.classList.contains('card')) n = n.nextElementSibling;
+    if (!n) { draw(); n = document.querySelector('#cards .card') || $('cards'); }
+    show(n);
+  };
   const head = () => {
     const d = C.filter(done).length; $('cnt').textContent = `${C.length} में से ${d} हो गए`; $('left').textContent = `${C.length - d} बाकी`; $('prog').style.width = (100 * d) / C.length + '%';
     $('chips').innerHTML = Object.entries(G).map(([k, v]) => `<button type="button" data-g="${k}" aria-pressed="${g === k}">${v} (${k === 'done' ? d : C.filter((c) => !done(c) && (k === 'all' || c.g === k)).length})</button>`).join('');
@@ -73,13 +83,20 @@
   $('chips').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { g = b.dataset.g; lim = 12; draw(); } };
   $('moreC').onclick = () => { lim += 12; draw(); };
   $('cards').onclick = (e) => {
-    let b = e.target.closest('[data-o]');
+    let b = e.target.closest('[data-u]');
+    if (b) { const c = C.find((x) => x.id === b.dataset.u); $('x-' + c.id).outerHTML = card(c); show($('x-' + c.id)); return; }
+    b = e.target.closest('[data-x]');
+    if (b) { const c = C.find((x) => x.id === b.dataset.x); save(c.id).then((ok) => { if (ok) ahead(c); }); return; }
+    b = e.target.closest('[data-o]');
     if (b) { const c = C.find((x) => x.id === b.dataset.o); open.add(c.id); $('x-' + c.id).outerHTML = card(c); return; }
     b = e.target.closest('[data-k]'); if (!b) return;
     const c = C.find((x) => x.id === b.dataset.k), o = c.o[b.dataset.i], v = a(c.id); v.choice = v.choice === o ? '' : o;
-    b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', c.o[x.dataset.i] === v.choice)); head(); save(c.id);
+    b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', c.o[x.dataset.i] === v.choice)); head();
+    const box = $('x-' + c.id), write = /नीचे लिखूंगा/.test(v.choice); box.querySelector('.next').hidden = !done(c) || g === 'done';
+    if (write) $('n-' + c.id).focus();
+    save(c.id).then((ok) => { if (ok && v.choice === o && !write) setTimeout(() => { if (v.choice === o) ahead(c); }, 450); else if (ok && write) say(c.id, 'सेव हो गया। अब ऊपर के खाने में लिखिए, फिर "आगे बढ़ो" दबाइए।', true); });
   };
-  $('cards').addEventListener('input', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value; later(id); } });
+  $('cards').addEventListener('input', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value; const x = e.target.parentNode.querySelector('.next'); x.hidden = !(a(id).choice || a(id).note.trim()) || g === 'done'; later(id); } });
   $('cards').addEventListener('change', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value.trim(); head(); save(id); } });
 
   // ---- बोली ----

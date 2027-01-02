@@ -10,19 +10,20 @@
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/png" href="./favicon-64.png?v=45" />
     <title>Discrepancy</title>
-    <link rel="stylesheet" href="./discrepancy.css?v=101" />
+    <link rel="stylesheet" href="./discrepancy.css?v=103" />
   </head>
   <body>
     <header class="top"><div><button type="button" id="back">← पीछे</button><h1>⚠️ Discrepancy</h1></div></header>
     <p class="idle" id="idle" hidden>9 मिनट से कोई काम नहीं हुआ। चालू रखना हो तो स्क्रीन पर कहीं भी दबाइए, वरना 1 मिनट में logout हो जाएगा।</p>
     <main>
       <div class="tabs" role="tablist"><button type="button" role="tab" id="t1" aria-selected="true">गड़बड़ी</button><button type="button" role="tab" id="t2" aria-selected="false">मेरी बोली</button><button type="button" role="tab" id="t3" aria-selected="false">एक-एक आइटम</button></div>
-      <p class="info">यहाँ आपका जवाब और बोली सिर्फ़ सेव होती है। नाम, रेट और स्टॉक अपने आप नहीं बदलते।</p>
+      <p class="info">यहाँ आपका जवाब और बोली सिर्फ़ सेव होती है। आइटम जोड़ना, नाम, रेट और स्टॉक अभी अपने आप नहीं बदलते।</p>
       <p class="msg" id="load">लिस्ट खुल रही है…</p>
       <section id="p1" hidden><div class="bar"><span id="cnt"></span><span id="left"></span></div><div class="track"><i id="prog"></i></div><div class="chips" id="chips"></div><div id="cards"></div><button type="button" class="more" id="moreC" hidden>और दिखाओ</button></section>
       <section id="p2" hidden><p><b>दुकान में जो बोलते हैं, वही लिखिए।</b> कीबोर्ड का माइक दबाकर बोल भी सकते हैं। दो बोली हों तो बीच में कॉमा लगाइए। एक बार लिखी बोली उस माल के हर साइज के लिए है।</p><div class="bar"><span id="bc"></span><span id="bl"></span></div><div class="track"><i id="bp"></i></div><div class="chips" id="bg"></div><div id="types"></div><button type="button" class="more" id="moreT" hidden>और दिखाओ</button></section>
       <section id="p3" hidden><label for="q"><b>आइटम ढूंढिए और सिर्फ़ उसी की बोली लिखिए</b></label><input type="search" id="q" autocomplete="off" placeholder="नाम, कोड या बोली" /><p id="nc"></p><div id="names"></div><button type="button" class="more" id="moreN" hidden>और दिखाओ</button></section>
     </main>
-    <script src="./discrepancy.js?v=101"></script>
+    <div id="toast" role="status" hidden></div>
+    <script src="./discrepancy.js?v=103"></script>
   </body>
 </html>

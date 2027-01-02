@@ -1,4 +1,4 @@
-// Help बटन (Update97 से 102): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
+// Help बटन (Update97 से 105): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
 // दो ताले: (1) server से सिर्फ़ GET (पढ़ना); POST सिर्फ़ दो: saveScreen() (किस स्क्रीन पर कौन सा बटन) और smart() (सवाल के शब्द समझना). दोनों किसी आंकड़े को नहीं छूते,
 //          (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं (पूरी खाली रो छोड़कर, वह भी मालिक-स्टाफ के दबाने पर).
 // नया बटन बने तो यहीं G में एक लाइन जोड़ें, या उस बटन की फ़ाइल से: window.TSC_HELP_ADD({ id, k, t, s, go, el, tip, own })
@@ -98,7 +98,7 @@
   var css = document.createElement('style');
   css.textContent = '#tsch-fab{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 11px);z-index:30;min-height:44px;padding:0 12px;border:2px solid #fff;border-radius:22px;background:#1D4ED8;color:#fff;font:700 16px system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(15,42,74,.4);cursor:pointer}' +
     // ऊपर की पट्टी में Help की जगह खाली रखना, ताकि दुकान का नाम, भाषा, Logout और "पीछे / आगे" न ढकें
-    'body.tsch-on header.top{padding-right:116px}@media(max-width:700px){body.tsch-on .app-header .brand-copy{padding-right:98px}body.tsch-on header.top{padding-right:102px}body.tsch-on header.top h1{font-size:17px;line-height:1.25}body.tsch-on header.top small{font-size:12px;line-height:1.3}body.tsch-on [data-testid=backfwd-bar]{padding-right:116px!important}}@media(min-width:701px){body.tsch-on .app-header{padding-right:124px}body.tsch-on:has(.app-header) #tsch-fab{top:20px}body.tsch-on [data-testid=backfwd-bar]{right:124px!important}}body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{z-index:3001}@media(max-width:700px){body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{top:calc(env(safe-area-inset-top,0px) + 2px)}}' +
+    'body.tsch-on header.top{padding-right:116px}@media(max-width:700px){body.tsch-on .app-header .brand-copy{padding-right:98px}body.tsch-on header.top{padding-right:102px}body.tsch-on header.top h1{font-size:17px;line-height:1.25}body.tsch-on header.top small{font-size:12px;line-height:1.3}body.tsch-on [data-testid=backfwd-bar]{padding-right:116px!important}}body.tsch-on:has(.app-header) #tsch-fab{position:absolute}@media(min-width:701px) and (max-width:1099px){body.tsch-on .app-header .brand-copy{padding-right:108px}}@media(max-width:700px){body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{position:fixed;z-index:3001}body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{top:calc(env(safe-area-inset-top,0px) + 2px)}}' +
     '#tsch{position:fixed;inset:0;z-index:8000;display:none;justify-content:flex-end;align-items:flex-end;pointer-events:none;font:400 16px/1.5 system-ui,sans-serif;color:#0F2A4A}#tsch.on{display:flex}#tsch *{box-sizing:border-box}' +
     '#tsch>div{pointer-events:auto;display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;background:#F1F5FB;box-shadow:0 -4px 20px rgba(15,42,74,.35)}#tsch-grab{display:none}' +
     '@media(max-width:700px){#tsch>div{max-width:none;height:var(--tsch-h,50vh);border-radius:18px 18px 0 0;overflow:hidden}#tsch-grab{display:flex;justify-content:center;align-items:center;height:26px;background:#1D4ED8;cursor:grab;touch-action:none}#tsch-grab i{width:56px;height:6px;border-radius:4px;background:#fff}#tsch header{padding:0 12px 8px!important}#tsch header b,#tsch header small{display:none!important}#tsch header button{min-height:40px}#tsch.ask #tsch-ch{display:none}body.tsch-half{padding-bottom:var(--tsch-h,50vh)!important}#tsch .tsch-lg{margin-top:4px}#tsch-log{padding:10px 12px}}' +
@@ -117,7 +117,7 @@
   var LK = 'tsc-help-lang', pickL = 'hi', ansL = 'hi', lp = null;
   try { pickL = localStorage.getItem(LK) || (localStorage.getItem('tsc-language') === 'mr' ? 'mr' : 'hi'); } catch (e) { /* */ }
   if (!/^(hi|mr|en)$/.test(pickL)) pickL = 'hi'; ansL = pickL;
-  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=102'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
+  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=105'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
   function tr(t) { var F = window.TSC_HELP_LANG; return ansL === 'hi' || !F ? t : F(String(t), ansL); }
   function langOf(t) { // सवाल की भाषा पहचानना; पक्का न हो तो ऊपर चुनी हुई
     var s = ' ' + t.toLowerCase().replace(/[?!.,।"]/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -641,12 +641,21 @@
   function place() {
     var nav = $('nav.bottom-nav'), ready = token() && (PAGE ? $('header.top') : nav && nav.children.length);
     document.body.classList.toggle('tsch-on', !!ready); if (!ready) { if (fab) fab.style.display = 'none'; return; }
-    if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.setAttribute('data-help-text', 'पूछें कि कौन सा काम कहाँ होगा'); fab.onclick = open; document.body.appendChild(fab); }
-    drawBar(); fab.style.display = '';
+    if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.title = 'पूछें कि कौन सा काम कहाँ होगा'; fab.onclick = open; document.body.appendChild(fab); }
+    drawBar(); fab.style.display = ''; seat();
+  }
+  // Update104: मुख्य पन्ने पर (चौड़ी screen) Help ऊपर की पट्टी के बीच में, नाम और दाएँ बटनों के बीच की खाली जगह में. कुछ न ढके.
+  function seat() {
+    if (!fab) return; var h = $('.app-header'), t = h && $('.brand-copy', h), r = h && $('.header-right', h);
+    if (!t || !r || innerWidth < 701) { fab.style.left = fab.style.right = fab.style.top = ''; return; }
+    var g = document.createRange(), a = 0;
+    all('*', t).forEach(function (e) { [].forEach.call(e.childNodes, function (n) { if (n.nodeType !== 3) return; g.selectNodeContents(n); [].forEach.call(g.getClientRects(), function (x) { a = Math.max(a, x.right); }); }); });
+    var b = h.getBoundingClientRect(), z = r.getBoundingClientRect().left, w = fab.offsetWidth;
+    fab.style.right = 'auto'; fab.style.left = Math.round((a + z - w) / 2 + scrollX) + 'px'; fab.style.top = Math.round(b.top + scrollY + (b.height - fab.offsetHeight) / 2) + 'px';
   }
   function start() {
     if (token()) { loadCfg(); who(); }
-    place(); setInterval(place, 800); document.addEventListener('click', function () { setTimeout(drawBar, 120); });
+    place(); setInterval(place, 800); addEventListener('resize', seat); document.addEventListener('click', function () { setTimeout(function () { drawBar(); seat(); }, 120); });
     var p = null; try { p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); sessionStorage.removeItem(PEND); } catch (e) { /* */ }
     if (!p || Date.now() - p.t > 60000) return;
     if (/^(mr|en)$/.test(p.l)) ansL = p.l;

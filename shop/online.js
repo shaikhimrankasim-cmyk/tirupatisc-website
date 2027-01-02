@@ -8,6 +8,7 @@
   var GSTM = window.TSC_TEST_GSTM || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/gstm';
   var SUCHI = PBILLS.replace(/(te-|d-)?pbills/, function (a, b) { return 'suchi/' + (b ? b.slice(0, -1) : 'p'); });
   var LEJAR = SUCHI.replace('/suchi/', '/lejar/'); // Update89: पार्टी के लेजर का सेव मिलान
+  var RADD = SUCHI.replace('/suchi/', '/radd/'); // Update105: बिल डिलीट / अंडू
   var HELP = SUCHI.replace('/suchi/', '/help/'); // Update98: Help के बटनों की सूची
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
@@ -50,6 +51,7 @@
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (input === '/api/help') return realFetch(HELP + input, init); // Update98
     if (input.indexOf('/api/suchi') === 0) return realFetch(SUCHI + input, init); // Update82: बिल और पुरानी एंट्रियों की लिस्ट (सिर्फ़ पढ़ना)
+    if (input.indexOf('/api/radd') === 0) return realFetch(RADD + input, init); // Update105
     if (input.indexOf('/api/lejar') === 0) return realFetch(LEJAR + input, init); // Update89
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server
     if (input.indexOf('/api/khata/tm/') === 0) return realFetch(HISAB + input, init); // Update77: Tally ↔ Application हिसाब का अलग server

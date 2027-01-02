@@ -1,5 +1,6 @@
-// Help बटन (Update97): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
-// दो ताले: (1) server से सिर्फ़ GET (पढ़ना), (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं.
+// Help बटन (Update97, 98): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
+// दो ताले: (1) server से सिर्फ़ GET (पढ़ना); अकेला POST saveScreen() है, जो सिर्फ़ "किस स्क्रीन पर कौन सा बटन" की सूची रखता है,
+//          (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं (पूरी खाली रो छोड़कर, वह भी मालिक-स्टाफ के दबाने पर).
 // नया बटन बने तो यहीं G में एक लाइन जोड़ें, या उस बटन की फ़ाइल से: window.TSC_HELP_ADD({ id, k, t, s, go, el, tip, own })
 (function () {
   'use strict';
@@ -23,12 +24,13 @@
     });
   }
   // ताला 2: सिर्फ़ ये बटन (स्क्रीन खोलने वाले)
-  var SAFE = 'nav.bottom-nav button:not(.voice-nav),[data-testid=flow-in],[data-testid=flow-out],[data-testid=flow-add],.flow-tile,.flow-head button,[data-testid^=gst-tile-],[data-testid=party-row],[data-testid^=party-tab-],[data-testid=view-khata],nav.tabs [data-testid^=tab-],.tabs>button';
+  var SAFE = 'nav.bottom-nav button:not(.voice-nav),[data-testid=flow-in],[data-testid=flow-out],[data-testid=flow-add],.flow-tile,.flow-head button,[data-testid^=gst-tile-],[data-testid=party-row],[data-testid^=party-tab-],[data-testid=view-khata],[data-testid=led-row],[data-testid=t-S],nav.tabs [data-testid^=tab-],.tabs>button';
   function press(e) { if (!e || !e.matches(SAFE) || e.disabled) return false; e.click(); return true; }
 
   function navs() { return all('nav.bottom-nav button').filter(function (b) { return b.style.display !== 'none'; }); }
+  function icon(n) { return function () { return navs().filter(function (b) { return b.querySelector('svg[class*=' + n + ']'); })[0]; }; }
   var NAV = {
-    home: function () { return navs()[0]; }, business: function () { return navs()[1]; }, reports: function () { return navs()[3]; }, history: function () { return navs()[4]; },
+    home: function () { return navs()[0]; }, business: function () { return navs()[1]; }, reports: icon('chart'), history: icon('boxes'),
     party: function () { return navs().filter(function (b) { return /पार्टी/.test(txt(b)); })[0]; }, gst: function () { return $('[data-testid=nav-gst]'); },
     staff: function () { return navs().filter(function (b) { return /Staff|कर्मचारी|More/.test(txt(b)); })[0]; }
   };
@@ -82,11 +84,11 @@
     '#tsch header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1D4ED8;color:#fff}#tsch header b{font-size:19px;display:block}#tsch header small{font-size:14px;color:#fff}' +
     '#tsch button{min-height:46px;border:0;border-radius:12px;padding:6px 14px;font:700 16px system-ui,sans-serif;cursor:pointer;color:#0F2A4A;background:#DBEAFE}#tsch header button{background:#fff}' +
     '#tsch-log{flex:1;overflow:auto;padding:14px}.tsch-m{background:#fff;border:1px solid #CBD5E1;border-radius:4px 14px 14px 14px;padding:10px 14px;margin:0 0 12px;overflow-wrap:anywhere}.tsch-m.me{margin-left:48px;background:#DBEAFE;border-radius:14px 4px 14px 14px}.tsch-m.bad{border:2px solid #991B1B;background:#FEF2F2;color:#991B1B;font-weight:600}' +
-    '.tsch-m ol,.tsch-m ul{margin:6px 0;padding-left:22px}.tsch-m p{margin:6px 0}.tsch-m .n{font-size:14px;color:#475569}#tsch .go{display:block;width:100%;margin-top:10px;background:#15803D;color:#fff}#tsch .al{display:block;width:100%;margin-top:8px;text-align:left}' +
+    '.tsch-m ol,.tsch-m ul{margin:6px 0;padding-left:22px}.tsch-m ul{list-style:disc outside}.tsch-m ol{list-style:decimal outside}.tsch-m li{display:list-item;margin:4px 0}.tsch-m p{margin:6px 0}.tsch-m .n{font-size:14px;color:#475569}#tsch .go{display:block;width:100%;margin-top:10px;background:#15803D;color:#fff}#tsch .al{display:block;width:100%;margin-top:8px;text-align:left}' +
     '#tsch-ch{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}#tsch-ch button{flex:none;background:#fff;border:1px solid #1D4ED8;color:#1D4ED8;font-weight:600;font-size:15px}' +
     '#tsch form{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #CBD5E1}#tsch input{flex:1;min-width:0;height:48px;border:1.5px solid #94A3B8;border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:#0F172A}#tsch #tsch-mic{background:#B91C1C;color:#fff;padding:6px 12px}#tsch #tsch-mic.on{background:#15803D}#tsch form [type=submit]{background:#1D4ED8;color:#fff;padding:6px 12px}' +
     '#tsch-tip{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:7900;max-width:560px;margin:auto;display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #B45309;border-radius:14px;padding:10px 12px;color:#451A03;font:600 16px/1.45 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}#tsch-tip span{flex:1}#tsch-tip button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#B45309;color:#fff;font:700 15px system-ui,sans-serif}' +
-    '.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
+    '.tsch-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#tsch-bar{padding:8px 0}.tsch-b{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1.5px solid #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font:700 15px system-ui,sans-serif;cursor:pointer}.tsch-b.new{border:3px dashed #15803D;background:#F0FDF4;color:#14532D}.tsch-mini{border:1px solid #94A3B8;border-radius:12px;padding:12px;background:#F8FAFC;margin:8px 0}.tsch-mini b{display:block;margin-bottom:8px}.tsch-mini i{display:block;height:11px;border-radius:6px;background:#CBD5E1;margin:8px 0}#tsch button:disabled{opacity:.6}@media print{#tsch-bar,body.tsch-pr nav.bottom-nav,body.tsch-pr header,body.tsch-pr #tsc-move,body.tsch-pr .flow-head button{display:none!important}}.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
   document.head.appendChild(css);
   var fab, box, log, inp, mic, last = 0;
   function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; }
@@ -119,7 +121,7 @@
   function open() {
     build(); box.classList.add('on'); clearTip();
     who().then(function () {
-      var list = me.own ? ['पार्टी के लेजर में फर्क कहाँ है?', 'Tally से मिलान कहाँ होगा?', '3B कहाँ बनेगा?', 'GST में क्या अटका है?', 'एंट्री कहाँ गई?', 'MRP कहाँ बदलेगी?', 'Purchase बिल कहाँ डालूँ?'] : ['चालान कहाँ डालूँ?', 'कोटेशन कैसे बनेगा?', 'सेल बिल कहाँ बनेगा?', 'टूटा हुआ माल कहाँ लिखूँ?', 'गोदाम से गोदाम माल कैसे भेजूँ?', 'पर्ची की फोटो कहाँ डालूँ?'];
+      var list = me.own ? ['पार्टी के लेजर में फर्क कहाँ है?', 'Tally से मिलान में फर्क कहाँ है?', 'GST में क्या अटका है?', '3B जनरेट करना है', 'कौन सी एंट्री गलत हेड में है?', '5000 की एंट्री कहाँ गई?', 'कोटेशन स्क्रीन पर प्रिंट बटन लगाओ', 'MRP कहाँ बदलेगी?'] : ['चालान कहाँ डालूँ?', 'कोटेशन कैसे बनेगा?', 'सेल बिल कहाँ बनेगा?', 'टूटा हुआ माल कहाँ लिखूँ?', 'गोदाम से गोदाम माल कैसे भेजूँ?', 'पर्ची की फोटो कहाँ डालूँ?'];
       var ch = $('#tsch-ch'); ch.textContent = ''; list.forEach(function (x) { var b = mk('button', '', x); b.onclick = function () { ask(x); }; ch.appendChild(b); });
       if (!log.children.length) say([{ b: 'नमस्ते! क्या मदद करूँ?' }, me.own ? 'दिक्कत बताइए या पूछिए कि काम कहाँ होगा। मैं वहाँ तक ले जाऊँगा।' : 'पूछिए कि कौन सी एंट्री कहाँ होगी। किसी आइटम का स्टॉक या MRP भी पूछ सकते हैं।']);
     });
@@ -143,7 +145,7 @@
   }
 
   // ---- सवाल समझना (फोन में ही, AI को कुछ नहीं जाता) ----
-  function norm(s) { return ' ' + String(s).toLowerCase().normalize('NFC').replace(/़/g, '').replace(/[?!।,"“”]/g, ' ').replace(/\s+/g, ' ') + ' '; }
+  function norm(s) { return ' ' + String(s).toLowerCase().normalize('NFC').replace(/(\d),(?=\d)/g, '$1').replace(/़/g, '').replace(/[?!।,"“”]/g, ' ').replace(/\s+/g, ' ') + ' '; }
   function hit(g, s) { var n = 0; g.k.forEach(function (w) { var x = norm(w).trim(); if (/^[a-z0-9 &-]+$/.test(x) ? s.indexOf(' ' + x) >= 0 : s.indexOf(x) >= 0) n = Math.max(n, x.length); }); return n; }
   function allowed(g) { return g.own ? me.own : g.mgr ? me.own || me.mgr : true; }
   var FILL = /^(का|की|के|को|में|मे|से|पर|है|हैं|हे|क्या|कितना|कितनी|कितने|कितन|और|मुझे|बताओ|बताइए|बता|दो|दिखाओ|दिखा|चाहिए|स्टॉक|स्टाक|stock|mrp|एमआरपी|रेट|rate|price|भाव|कीमत|नग|पीस|piece|अभी|कहाँ|कहां|कैसे|करना|करनी|करो|कर|बदलना|बदलनी|बदलेगी|बदलेगा|बदल|बदलो|बदलूँ|बदलू|update|आहे|किती|सांगा|कुठे|the|of|is|what|how|much|show|me|रुपये|रुपए|rs|नया|नई|गोदाम|available|बचा|कुल|हमारे|पास|खाली|edit|item|आइटम|\d{2,}|₹\d+)$/;
@@ -156,7 +158,12 @@
   function answer(s) {
     var has = function (re) { return re.test(s); };
     if (has(/खरीद(ी)? ?(का )?(रेट|भाव|कीमत)|purchase rate|cost|लागत|मार्जिन|margin/) && !me.own) return no('खरीद का रेट');
-    if (me.own && has(/(बटन|button).*(लगा|जोड|हटा|चाहिए)|(लगाओ|जोडो).*(बटन|button)/)) return say('स्क्रीन पर नया बटन लगाने की सुविधा अभी बन रही है। क्या करें: तब तक बटन की बात Claude की चैट में लिखें।', 'bad');
+    if (has(/पुरानी स्क्रीन|स्क्रीन वापस|पहले जैसी स्क्रीन/) || has(/(बटन|button).*(लगा|जोड|हटा|निकाल|चाहिए|दो )|(लगाओ|जोडो).*(बटन|button)/)) return me.own ? screenAsk(s) : no('स्क्रीन पर बटन लगाना');
+    var dikkat = has(/फर्क|फरक|अटक|दिक्कत|गलत|गडबड|क्यों|नहीं मिल|मिलान|बाकी|क्या है|problem|mismatch/);
+    if (has(/tally|टैली|टेली|टॅली/)) return !me.own ? no('Tally का हिसाब') : dikkat ? tally(s) : guide(G.filter(function (g) { return g.id === 'tally'; })[0]);
+    if (me.own && (has(/3b|3 b|3बी|थ्री बी/) || (has(/gst|जीएसटी|itc|इनपुट| 2b|2बी/) && dikkat))) return gst(s);
+    if (me.own && has(/गलत (हेड|खाते|जगह|एंट्री)|(हेड|खाते) में गलत|हेड गलत/)) return heads();
+    if (has(/(एंट्री|entry|रकम|पेमेंट|payment|पैसा|पैसे).*(कहाँ|कहां|ढूंढ|ढूँढ|खोज|नहीं मिल|किस (हेड|खाते))/) && !has(/कहाँ (करूँ|करू|डाल|होगी|लिख)|कहां (करू|डाल|होगी|लिख)/)) return me.own ? entry(s) : no('अकाउंट की एंट्री');
     if (has(/पार्टी|लेजर|लेजऱ|ledger|party|बाकी कितना|कितना देना|उधार/) && !has(/नई पार्टी/)) return me.own ? party(s) : no('पार्टी का हिसाब');
     var rate = has(/ (mrp|एमआरपी|रेट|rate|भाव|कीमत|price)/), change = has(/बदल|कर दो|करो|update|edit|सुधार/), w = itemWords(s);
     if (rate && change) { if (!me.own) return no('MRP या रेट बदलना'); return item(w, true); }
@@ -164,10 +171,10 @@
       var pick = function (id, t) { var b = mk('button', 'al', t); b.onclick = function () { guide(G.filter(function (g) { return g.id === id; })[0]); }; return b; };
       return say([{ b: 'माल कब टूटा?' }, pick('short', 'खरीद में ही टूटा या कम आया'), pick('damaged', 'बाद में गोदाम में टूटा')]);
     }
-    var best = null, top = 0; G.forEach(function (g) { var n = hit(g, s); if (!n) return; if (allowed(g)) n += 0.5; if (n > top) { top = n; best = g; } });
-    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा/)) && w && !(best && top > 6)) return item(w, false);
-    if (best && allowed(best)) return guide(best);
-    if (best) return best.own ? no(best.t) : say(best.t + ' आपके login में नहीं है। क्या करें: यह काम मैनेजर या मालिक से करवाएँ।', 'bad');
+    var bg = null, top = 0; G.forEach(function (g) { var n = hit(g, s); if (!n) return; if (allowed(g)) n += 0.5; if (n > top) { top = n; bg = g; } });
+    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा/)) && w && !(bg && top > 6)) return item(w, false);
+    if (bg && allowed(bg)) return guide(bg);
+    if (bg) return bg.own ? no(bg.t) : say(bg.t + ' आपके login में नहीं है। क्या करें: यह काम मैनेजर या मालिक से करवाएँ।', 'bad');
     var nb = navs().filter(function (b) { return !b.classList.contains('voice-nav') && txt(b).toLowerCase().split(/[\s↔&/]+/).some(function (p) { return p.length > 2 && s.indexOf(norm(p).trim()) >= 0; }); })[0]; // आगे जुड़े नए बटन
     if (nb) return guide({ id: 'nav', t: txt(nb), s: ['नीचे "' + txt(nb) + '" दबाएँ'], go: [function () { return nb; }], tip: '"' + txt(nb) + '" खुल गया।' });
     say(['यह सवाल मैं समझ नहीं पाया। अंदाज़े से गलत रास्ता नहीं बताऊँगा।', 'क्या करें: काम का नाम बोलें, जैसे "चालान", "कोटेशन", "सेल बिल" या "ट्रांसफर"।'], 'bad');
@@ -214,6 +221,178 @@
     });
   }
 
+
+  // ---- Tally: सिर्फ़ स्टॉक का मिलान पढ़ता है ----
+  function wordsOf(s, skip) { return s.trim().split(' ').filter(function (w) { return w && !skip.test(w) && !FILL.test(w) && !PFILL.test(w) && bone(w).length > 1; }).map(bone); }
+  function match(q, text) { var b = String(text).split(/[\s.,&()\/-]+/).map(bone).filter(Boolean), n = 0; q.forEach(function (x) { if (b.indexOf(x) >= 0) n += 2; else if (x.length > 2 && b.some(function (y) { return y.length > 2 && (y.indexOf(x) === 0 || x.indexOf(y) === 0); })) n++; }); return n; }
+  function best(q, list, f) { var sc = list.map(function (x) { return { x: x, n: match(q, f(x)) }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; }); return sc.filter(function (x) { return x.n === sc[0].n; }).map(function (x) { return x.x; }); }
+  function nag(n) { return Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 }); }
+  function wait1(t) { var m = say('⏳ ' + t); return function () { m.remove(); }; }
+  function goSay(text, g) { return goBtn(text, function () { leave(function () { run(g); }); }); }
+  var PADHA = { n: 'Help ने कुछ नहीं बदला। आंकड़े सीधे आपके ऐप से पढ़े, AI को नहीं भेजे।' };
+  function tally(s) {
+    var done = wait1('Tally और ऐप का स्टॉक मिला रहा हूँ…'), go = { id: 'tallyS', page: 'hisab', go: [q1('[data-testid=t-S]')] };
+    return read('/api/khata/tm/home').then(function (h) {
+      var f = (h.files || []).filter(function (x) { return x.kind === 'STOCK'; })[0];
+      return read('/api/khata/tm/stock' + (f ? '?to=' + f.d_to : ''));
+    }).then(function (r) {
+      done(); var all = r.rows || [], n = r.n || {}, q = wordsOf(s, /^(tally|टैली|टेली|टॅली|ऐप|app|application|मिलान|स्टॉक|फर्क|है)$/);
+      if (!all.length) return say([{ b: 'Tally की स्टॉक फाइल अभी नहीं डली है' }, 'क्या करें: Tally से स्टॉक की फाइल निकालकर इस पन्ने पर डालें। उसके बाद मैं बता पाऊँगा कि फर्क कहाँ है।', goSay('वहाँ ले चलो', Object.assign({ tip: 'यहाँ Tally की स्टॉक फाइल डालें।' }, go)), PADHA]);
+      if (!r.cmp) return say([{ b: 'इस फाइल से फर्क नहीं निकल सकता' }, 'Tally की फाइल ' + (ago(r.to) || 'पुरानी तारीख') + ' की है। ऐप में स्टॉक ' + (ago(r.stockFrom) || 'बाद') + ' से चालू हुआ, इसलिए उस तारीख का ऐप का स्टॉक है ही नहीं।', 'क्या करें: Tally से आज की तारीख की स्टॉक फाइल निकालकर इसी पन्ने पर डालें, फिर मुझसे दोबारा पूछें।', goSay('वहाँ ले चलो', Object.assign({ tip: 'यहाँ Tally की नई स्टॉक फाइल डालें।' }, go)), PADHA]);
+      var bad = all.filter(function (x) { return x.s === 'MORE' || x.s === 'LESS' || x.s === 'MINUS'; }), pick = q.length ? best(q, all.filter(function (x) { return x.s !== 'OK' || x.p; }), function (x) { return x.name + ' ' + (x.p ? x.p.name + ' ' + x.p.code : ''); }) : [];
+      var line = function (x) { return x.name + ': Tally में ' + nag(x.qty) + (x.app === null ? '' : ', ऐप में ' + nag(x.app)) + (x.s === 'OK' ? '। बराबर है।' : x.s === 'MINUS' ? '। Tally में स्टॉक माइनस में है।' : x.d === null ? '। ऐप के किसी आइटम से जुड़ा नहीं है।' : '। Tally में ' + nag(Math.abs(x.d)) + (x.d > 0 ? ' ज़्यादा' : ' कम') + (x.worth ? ' (' + inr(Math.abs(x.worth)) + ')' : '') + '।'); };
+      var show = pick.length ? pick.slice(0, 5) : bad.slice(0, 5);
+      return say([{ b: pick.length ? 'इस आइटम का मिलान (' + ago(r.to) + ')' : bad.length ? bad.length + ' आइटम में फर्क है (' + ago(r.to) + ')' : 'जुड़े हुए आइटम में फर्क नहीं मिला' }, q.length && !pick.length ? 'आपका बताया आइटम Tally की फाइल में नहीं मिला। सबसे बड़े फर्क ये हैं:' : null, show.length ? { ul: show.map(line) } : null,
+        n.LINK ? n.LINK + ' आइटम ऐप से जुड़े नहीं हैं, इसलिए उनका फर्क अभी पता नहीं चलता।' : null,
+        bad.length ? 'क्या करने से क्या होगा: पहले गोदाम में माल गिनें। गिनती ऐप से मिले तो Tally सुधारें, Tally से मिले तो ऐप में छूटी एंट्री करें। सही जगह सुधारने पर फर्क 0 हो जाएगा।' : null,
+        goSay('वहाँ ले चलो', Object.assign({ mark: show[0] && show[0].name, tip: show[0] ? '"' + show[0].name + '" यहाँ देखें। सुधार आप खुद करें।' : 'यहाँ पूरी लिस्ट है।' }, go)), PADHA]);
+    }).catch(function (e) { done(); throw e; });
+  }
+
+  // ---- GST: पोर्टल और ऐप के बिल ----
+  function quarter(s) {
+    var d = new Date(Date.now() - 45 * 864e5), m = d.getMonth() + 1, y = m >= 4 ? d.getFullYear() : d.getFullYear() - 1, q = m <= 3 ? 4 : m <= 6 ? 1 : m <= 9 ? 2 : 3; // तिमाही खत्म होने के 45 दिन बाद तक पिछली तिमाही का काम चलता है
+    var w = / q([1-4]) /.exec(s); if (w) q = Number(w[1]);
+    [[/अप्रैल|मई|जून|april|june/, 1], [/जुलाई|अगस्त|सितंबर|july|august|september/, 2], [/अक्टूबर|नवंबर|दिसंबर|october|november|december/, 3], [/जनवरी|फरवरी|मार्च|january|february|march/, 4]].forEach(function (x) { if (x[0].test(s)) q = x[1]; });
+    return { fy: y + '-' + String((y + 1) % 100).padStart(2, '0'), q: 'Q' + q, name: ['अप्रैल से जून', 'जुलाई से सितंबर', 'अक्टूबर से दिसंबर', 'जनवरी से मार्च'][q - 1] + ' (' + y + '-' + String((y + 1) % 100).padStart(2, '0') + ')' };
+  }
+  function gst(s) {
+    var k = quarter(s), b3 = /3b|3 b|3बी|थ्री बी/.test(s), done = wait1('GST के बिल मिला रहा हूँ…');
+    return read('/api/billmatch/v2?fy=' + k.fy + '&q=' + k.q).then(function (r) {
+      done(); var N = Number, sum = function (x, p) { return N(x[p + 'cgst'] || 0) + N(x[p + 'sgst'] || 0) + N(x[p + 'igst'] || 0); }, rows = r.rows || [], tot = function (a) { return a.reduce(function (t, x) { return t + x.g; }, 0); };
+      var wait_ = rows.filter(function (x) { return !x.portal_id; }).map(function (x) { return { p: x.party_name, no: x.bill_no, d: x.bill_date, g: sum(x, 'a_') }; });
+      var diff = rows.filter(function (x) { return x.portal_id && ['cgst', 'sgst', 'igst'].some(function (t) { return Math.abs(N(x['a_' + t] || 0) - N(x['p_' + t] || 0)) > 1; }); }).map(function (x) { return { p: x.party_name, no: x.bill_no, d: x.bill_date, g: Math.abs(sum(x, 'a_') - sum(x, 'p_')), a: sum(x, 'a_'), b: sum(x, 'p_') }; });
+      var miss = (r.only_portal || []).map(function (x) { return { p: x.party_name, no: x.bill_no, d: x.bill_date, g: sum(x, ''), c: x.kind === 'Credit Note' }; }), noitc = rows.filter(function (x) { return x.portal_id && x.p_itc_ok === 'N'; }).length;
+      var q = wordsOf(s, /^(gst|जीएसटी|itc|इनपुट|2b|3b|3बी|2बी|जनरेट|generate|बनाना|बनाओ|तैयार|पोर्टल|portal|मिलान|अप्रैल|मई|जून|जुलाई|अगस्त|सितंबर|अक्टूबर|नवंबर|दिसंबर|जनवरी|फरवरी|मार्च|q\d)$/), mine = q.length ? best(q, miss.concat(wait_, diff), function (x) { return x.p; }).map(function (x) { return x.p; }) : [];
+      var only = function (a) { return (mine.length ? a.filter(function (x) { return mine.indexOf(x.p) >= 0; }) : a).sort(function (x, y) { return y.g - x.g; }); }; miss = only(miss); wait_ = only(wait_); diff = only(diff);
+      var top = function (a) { return a.slice(0, 2).map(function (x) { return x.p + ', ' + (x.c ? 'क्रेडिट नोट ' : 'बिल ') + x.no + ' (GST ' + inr(x.g) + ')'; }).join('; ') + (a.length > 2 ? ' और ' + (a.length - 2) + ' और' : ''); }, L = [];
+      if (miss.length) L.push('पोर्टल पर हैं, ऐप में नहीं: ' + miss.length + ' (GST ' + inr(tot(miss)) + ')। ' + top(miss));
+      if (wait_.length) L.push('ऐप में हैं, पोर्टल पर नहीं: ' + wait_.length + ' (GST ' + inr(tot(wait_)) + ')। ' + top(wait_));
+      if (diff.length) L.push('दोनों जगह हैं पर टैक्स अलग: ' + diff.length + '। ' + top(diff));
+      if (noitc && !mine.length) L.push(noitc + ' बिल पर पोर्टल इनपुट नहीं दे रहा। इनके लिए CA से पूछें।');
+      var nothing = !rows.length && !(r.only_portal || []).length;
+      return say([{ b: (mine.length ? mine[0] + ', ' : '') + k.name + (nothing ? ': अभी कोई बिल नहीं है' : L.length ? ': ये बाकी हैं' : ': सब मिल रहा है') }, nothing ? 'क्या करें: GST हिसाब में इस तिमाही की 2B फाइल डालें और Purchase बिल चढ़ाएँ।' : L.length ? { ul: L } : 'ऐप और पोर्टल के बिल बराबर हैं।',
+        miss.length ? 'पोर्टल वाले बिल पार्टी से मँगाकर ऐप में चढ़ाएँगे, तो खरीद का हिसाब पूरा होगा।' : null, wait_.length ? 'जो पोर्टल पर नहीं हैं, उनका इनपुट तभी मिलेगा जब पार्टी अपने R1 में बिल डालेगी। अभी 3B बनाने पर यह इनपुट रुका रहेगा।' : null,
+        L.length ? goSay('बाकी बिल दिखाओ', { id: 'gstpend', go: [NAV.gst, q1('[data-testid=gst-tile-tasks]')], gq: { fy: k.fy, q: k.q }, tip: 'यह ' + k.name + ' की लिस्ट है। जो करना है, आप खुद करें।' }) : null,
+        b3 || !L.length ? goSay('3B की शीट खोलो', { id: 'gst3b', go: [NAV.gst, q1('[data-testid=gst-tile-sheet3b]')], gq: { fy: k.fy, q: k.q }, tip: 'आंकड़े देखें, फिर Excel या प्रिंट आप खुद निकालें।' }) : null, b3 ? 'शीट सिर्फ़ हिसाब दिखाती है। पोर्टल पर अपने आप कुछ जमा नहीं होता।' : null, PADHA]);
+    }).catch(function (e) { done(); throw e; });
+  }
+
+  // ---- अकाउंट: एंट्री ढूँढना और गलत हेड पकड़ना ----
+  var H = { CASH: 'नकद', BANK: 'बैंक', DEBTORS: 'ग्राहकों से लेना', STOCK: 'स्टॉक', ASSET: 'दुकान की संपत्ति', DEPOSIT: 'डिपॉज़िट', ADVANCE: 'एडवांस दिया', GST_IN: 'खरीद पर मिला GST', TDS: 'कटा हुआ TDS', TRANSIT: 'नकद-बैंक के बीच का पैसा', SUSP: 'सस्पेंस', CREDITORS: 'सप्लायर को देना', GST_OUT: 'GST देना', LOAN: 'लोन', PAYABLE: 'बाकी खर्च देना', IT_PAY: 'इनकम टैक्स', CAPITAL: 'पार्टनर का पैसा', SALES: 'बिक्री', DISC_IN: 'मिला डिस्काउंट', INT_IN: 'ब्याज मिला', COMM_IN: 'कमीशन मिला', OTHER_INC: 'दूसरी इनकम', SALE_RET: 'सेल वापसी', COGS: 'बिके माल की खरीद कीमत', X_SALARY: 'तनख्वाह / मजदूरी', X_RENT: 'दुकान किराया', X_OTHER: 'दूसरा खर्च', X_ELEC: 'लाइट बिल', X_WATER: 'पानी बिल', X_TRANS: 'भाड़ा / ट्रांसपोर्ट', X_DEP: 'घिसाई', X_BANK: 'बैंक चार्ज', X_SHOP: 'दुकान खर्च', X_ACCT: 'अकाउंटिंग फीस', X_LOAD: 'लोडिंग / फॉरवर्डिंग', X_GSTFEE: 'GST रिटर्न फीस', X_INS: 'बीमा', X_AUDIT: 'ऑडिट फीस', X_DISC: 'दी हुई छूट', X_COMM: 'कमीशन दिया', X_ITR: 'ITR फीस', X_PROF: 'प्रोफेशनल फीस', X_TAX: 'सरकारी टैक्स / लाइसेंस', X_INT: 'ब्याज दिया', X_REP: 'मरम्मत', X_BINT: 'बैंक ब्याज', X_DIFF: 'कैश कम-ज़्यादा' };
+  // server (khata/words.ts) वाली ही पहचान
+  var W = [['X_REP', 'मरम्मत|रिपेयर|रिपेयरिंग|repair|repairing|servicing|सर्विसिंग'], ['X_AUDIT', 'audit|audit fees|ऑडिट'], ['X_ACCT', 'accounting|accountant|अकाउंटिंग|अकाउंटेंट'], ['X_ELEC', 'light bill|electric|electricity|msedcl|mahavitaran|bijli|लाइट बिल|लाईट बिल|बिजली|महावितरण'], ['X_WATER', 'water bill|pani bill|पानी बिल|पानी का बिल'], ['X_RENT', 'rent|kiraya|किराया|किराए'], ['X_SALARY', 'salary|pagar|wages|तनख्वाह|तनखा|पगार|वेतन|मजदूरी'], ['X_LOAD', 'loading|unloading|hamali|लोडिंग|अनलोडिंग'], ['X_TRANS', 'transport|transportation|tempo|rickshaw|freight|bhada|ट्रांसपोर्ट|टेम्पो|टेंपो|रिक्शा|भाडा|petrol|diesel|पेट्रोल|डीजल'], ['X_INS', 'insurance|bima|बीमा|इंश्योरेंस'], ['X_BANK', 'bank charge|bank charges|बैंक चार्ज|चेक बुक'], ['X_TAX', 'license|licence|property tax|professional tax|लाइसेंस|घरपट्टी'], ['X_SHOP', 'chai|nashta|stationery|चाय|नाश्ता|स्टेशनरी|रिचार्ज|recharge|internet|wifi']].map(function (x) { return [x[0], new RegExp('(^|[^a-z\\u0900-\\u097f])(' + x[1] + ')(?![a-z\\u0900-\\u097f])')]; });
+  var book = null;
+  function books(tell) { // इस साल की सब एंट्री, महीने-महीने (सिर्फ़ पढ़ना)
+    if (book && Date.now() - book.t < 120000) return Promise.resolve(book);
+    var now = new Date(Date.now() + 198e5).toISOString().slice(0, 7), y = Number(now.slice(0, 4)) - (now.slice(5) < '04' ? 1 : 0), ms = [], m = y + '-04'; while (m <= now) { ms.push(m); var a = m.split('-').map(Number); m = a[1] === 12 ? a[0] + 1 + '-01' : a[0] + '-' + String(a[1] + 1).padStart(2, '0'); }
+    var map = new Map(), cut = [], i = 0;
+    return (function go() {
+      if (i >= ms.length) { book = { t: Date.now(), v: Array.from(map.values()), cut: cut, from: ms[0] + '-01' }; return book; }
+      var x = ms[i++], e = new Date(Date.UTC(Number(x.slice(0, 4)), Number(x.slice(5)), 0)).getUTCDate(); tell(i + ' / ' + ms.length);
+      return read('/api/khata/ledger?acc=&from=' + x + '-01&to=' + x + '-' + e).then(function (r) { if ((r.rows || []).length >= 3000) cut.push(x); (r.rows || []).forEach(function (l) { var v = map.get(l.id); if (!v) map.set(l.id, v = { id: l.id, d: l.d, t: l.narration || l.kind || '', sk: l.sk, L: [] }); v.L.push(l); }); return go(); });
+    })();
+  }
+  function amt(v) { return v.L.reduce(function (a, l) { return a + Number(l.dr || 0); }, 0); }
+  function side(v) { return v.L.filter(function (l) { return !/^(BANK|CASH|GST_IN|GST_OUT)$/.test(l.acc); })[0] || v.L[0]; }
+  function where(l) { return (l.party ? l.party + ', ' : '') + (H[l.acc] || l.acc); }
+  function fix(v) { return v.sk === 'BANK' ? 'सुधारने की जगह: अकाउंट में "🏦 बैंक", उसी महीने की चढ़ी हुई एंट्री।' : v.sk === 'QUICK' ? 'सुधारने की जगह: अकाउंट में "✍️ एंट्री", उसी महीने में वह एंट्री खोलकर वापस लें और सही हेड में फिर डालें।' : v.sk === 'PBILL' ? 'यह Purchase बिल से अपने आप आई है, इसलिए बिल में ही सुधरेगी।' : ''; }
+  function ledGo(text, v) { var l = side(v); return goSay(text, { id: 'led', page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: { n: l.party || H[l.acc] || l.acc, d: v.d, a: Number(l.dr || l.cr) }, tip: 'यह रही वह एंट्री। ' + fix(v) }); }
+  function withBooks(fn) { var m = say('⏳ इस साल की एंट्री पढ़ रहा हूँ…'); return books(function (t) { m.textContent = '⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना ' + t; }).then(function (b) { m.remove(); return fn(b); }, function (e) { m.remove(); throw e; }); }
+  function entry(s) {
+    var nums = (s.match(/\d+(\.\d+)?/g) || []).map(Number).filter(function (n) { return n >= 10; }), q = wordsOf(s, /^(एंट्री|entry|रकम|पेमेंट|payment|पैसा|पैसे|वाली|वाला|ढूंढो|ढूँढो|खोजो|हेड|खाते|₹.*|रु)$/);
+    if (!nums.length && !q.length) return say([{ b: 'कौन सी एंट्री ढूँढूँ?' }, 'रकम या नाम बोलें, जैसे "5000 की एंट्री कहाँ गई" या "लाइट बिल की एंट्री कहाँ है"।', goSay('सस्पेंस देखो', G.filter(function (g) { return g.id === 'susp'; })[0])]);
+    return withBooks(function (b) {
+      var l = b.v.filter(function (v) { return !nums.length || v.L.some(function (x) { return nums.indexOf(Math.round(Number(x.dr || x.cr))) >= 0 || nums.indexOf(Number(x.dr || x.cr)) >= 0; }); });
+      if (q.length) l = l.length ? best(q, l, function (v) { return v.t + ' ' + v.L.map(function (x) { return x.party + ' ' + (H[x.acc] || ''); }).join(' '); }) : l;
+      l.sort(function (x, y) { return x.d < y.d ? 1 : -1; });
+      if (!l.length) return say(['ऐसी एंट्री इस साल के अकाउंट में नहीं मिली।' + (b.cut.length ? ' कुछ महीनों में एंट्री बहुत ज़्यादा हैं, इसलिए सब नहीं देख पाया।' : ''), 'क्या करें: सिर्फ़ रकम बोलकर देखें। बैंक की एंट्री पर अभी "हाँ" बाकी हो, तो वह भी यहाँ नहीं दिखेगी। उसे "🏦 बैंक" में देखें।'], 'bad');
+      return say([{ b: l.length + ' एंट्री मिली' }].concat(l.slice(0, 4).reduce(function (a, v) { return a.concat([ago(v.d) + ', ' + inr(amt(v)) + ': ' + v.t.slice(0, 70) + '। अभी यहाँ है: ' + where(side(v)) + '।', ledGo('यह एंट्री खोलो', v)]); }, []), l.length > 4 ? ['और ' + (l.length - 4) + ' हैं। नाम या सही रकम भी बोलें, तो कम दिखेंगी।'] : [], [PADHA]));
+    });
+  }
+  function heads() {
+    return withBooks(function (b) {
+      var bad = [], quick = b.v.filter(function (v) { return v.sk === 'QUICK'; }), dup = [];
+      b.v.forEach(function (v) { if (v.sk !== 'BANK' && v.sk !== 'QUICK') return; var l = side(v); if (!/^X_|^SUSP$|^OTHER_INC$/.test(l.acc)) return; var t = norm(v.t), k = W.filter(function (w) { return w[1].test(t); })[0]; if (k && k[0] !== l.acc && !(/^X_(LOAD|TRANS)$/.test(k[0]) && /^X_(LOAD|TRANS)$/.test(l.acc))) bad.push([v, l, k[0]]); });
+      quick.forEach(function (v) { var l = side(v); b.v.some(function (u) { if (u.sk !== 'BANK' || Math.abs(amt(u) - amt(v)) > 0.5 || Math.abs(Date.parse(u.d) - Date.parse(v.d)) > 3 * 864e5) return false; var o = side(u); if (o.acc !== l.acc || o.party !== l.party) return false; dup.push([v, u]); return true; }); });
+      var susp = b.v.filter(function (v) { return v.L.some(function (l) { return l.acc === 'SUSP'; }); }).length, out = [];
+      bad.slice(0, 4).forEach(function (x) { out.push(ago(x[0].d) + ', ' + inr(amt(x[0])) + ': ' + x[0].t.slice(0, 60) + '। अभी "' + H[x[1].acc] + '" में है, "' + H[x[2]] + '" की लगती है।', ledGo('यह एंट्री खोलो', x[0])); });
+      dup.slice(0, 2).forEach(function (x) { out.push(ago(x[0].d) + ', ' + inr(amt(x[0])) + ': एक बार हाथ से और एक बार बैंक से, दो बार चढ़ी लगती है।', ledGo('यह एंट्री खोलो', x[0])); });
+      if (!out.length) return say([{ b: 'गलत हेड वाली एंट्री नहीं मिली' }, b.v.length + ' एंट्री देखीं। मैं सिर्फ़ उन्हीं को पकड़ पाता हूँ जिनके नाम में काम लिखा हो, जैसे "light bill" या "salary"।', 'किसी एक एंट्री पर शक हो तो रकम बोलें, जैसे "5000 की एंट्री कहाँ गई"।', susp ? goSay('सस्पेंस देखो', G.filter(function (g) { return g.id === 'susp'; })[0]) : null, PADHA]);
+      return say([{ b: bad.length + dup.length + ' एंट्री पर शक है' }].concat(out, bad.length + dup.length > 6 ? ['बाकी इन्हें सुधारने के बाद फिर पूछें।'] : [], [bad.length ? 'क्या करने से क्या होगा: खर्चे के एक हेड से दूसरे में डालने पर मुनाफ़ा वही रहता है, सिर्फ़ हेड की रकम बदलती है। सस्पेंस या इनकम से खर्चे में डालने पर मुनाफ़ा बदलेगा।' : 'क्या करने से क्या होगा: दोहरी एंट्री वापस लेने पर खर्च उतना कम हो जाएगा।', 'यह मेरा अंदाज़ा है। पक्का आप करें, या CA से पूछ लें।', PADHA]));
+    });
+  }
+  function openLed(g) {
+    return wait(function () { return $('[data-testid=led-q]') || $('[data-testid=led-one]'); }).then(function () { if (!$('[data-testid=led-q]')) { var b = btn(/^← सब खाते/)(); if (b) b.click(); } return wait(q1('[data-testid=led-q]')); }).then(function (e) {
+      if (!e) return tip('लेजर नहीं खुला। क्या करें: "📚 लेजर" दबाकर देखें।'); type(e, g.led.n);
+      return wait(function () { return all('[data-testid=led-row]').filter(function (r) { var t = txt(r); return t.indexOf(g.led.n + ' (') === 0 || t.indexOf(g.led.n + ' ₹') === 0 || t.indexOf(g.led.n) === 0; })[0]; }, 5000).then(function (r) {
+        if (!press(r)) return tip('खाता नहीं मिला। क्या करें: ऊपर "' + g.led.n + '" लिखकर ढूँढें।');
+        return wait(q1('[data-testid=led-line]'), 9000).then(function () { var d = g.led.d.split('-').reverse().join('-'), a = Number(g.led.a).toLocaleString('en-IN'); tip(g.tip, all('[data-testid=led-line]').filter(function (x) { var t = txt(x); return t.indexOf(d) >= 0 && t.indexOf('₹' + a) >= 0; }).slice(0, 1)); });
+      });
+    });
+  }
+
+  // ---- मालिक के कहने पर स्क्रीन पर बटन ----
+  var KIND = { print: ['🖨️ प्रिंट', /प्रिंट|print|छाप/], back: ['← Back', /back|बैक|पीछे/], undo: ['↩️ Undo', /undo|अंडू|अनडू|अंडो/], empty: ['🧹 खाली रो हटाएँ', /खाली (रो|row|लाइन|पंक्ति)|blank|empty row/] };
+  var SCR = { quote: ['कोटेशन / नया सेल बिल', /कोटेशन|quotation|नया सेल|सेल बिल बना/, 'quote', 1], sale: ['सेल और वापसी की लिस्ट', /सेल|sale|बिक्री/, 'return'], customer: ['ग्राहक', /ग्राहक|customer/, 'customer'], challan: ['चालान', /चालान|challan/, 'challan', 1], slip: ['कैश स्लिप', /कैश स्लिप|cash slip/, 'slipin', 1], pbill: ['Purchase बिल', /purchase (बिल|bill)|परचेस बिल|परचेज बिल|खरीद बिल/, 'pbill', 1], reg: ['Purchase रजिस्टर', /रजिस्टर|register/, 'register'], hand: ['बोलें / लिखें / हाथ से', /हाथ से|बोलें लिखें/, '', 1], history: ['History', /history|हिस्ट्री|इतिहास/, 'history'], reports: ['Reports', /report|रिपोर्ट/, 'reports'], party: ['पार्टी', /पार्टी|party|लेजर/, 'plist'], gst: ['GST हिसाब', /gst|जीएसटी/, 'gst'], staff: ['Staff & godowns', /staff|स्टाफ/, 'staff'], acc: ['अकाउंट', /अकाउंट|account/, 'expense'], tally: ['Tally ↔ Application हिसाब', /tally|टैली/, 'tally'], home: ['Home', /home|होम|मुख्य/, ''] };
+  var cfg = { screens: {}, last: null, n: 0 }, bar, barKey = '', undo = [], before = null;
+  function curScr() {
+    if (PAGE) return { accounts: 'acc', hisab: 'tally', gst: 'gst' }[PAGE] || '';
+    var h = $('.flow-head h2'); if (h) { var t = txt(h); return /चालान/.test(t) ? 'challan' : /कैश स्लिप/.test(t) ? 'slip' : /रजिस्टर/.test(t) ? 'reg' : /Purchase बिल/.test(t) ? 'pbill' : /हाथ से/.test(t) ? 'hand' : ''; }
+    if ($('[data-testid=flow-in]')) return 'home'; var on = function (f) { var b = f(); return b && /active/.test(b.className); };
+    if (on(NAV.business)) { var i = all('main .tabs>button').findIndex(function (b) { return /active/.test(b.className); }); return ['quote', 'sale', 'customer'][i] || ''; }
+    return on(NAV.history) ? 'history' : on(NAV.reports) ? 'reports' : on(NAV.party) ? 'party' : on(NAV.gst) ? 'gst' : on(NAV.staff) && me.own ? 'staff' : '';
+  }
+  function loadCfg(now) {
+    var K = 'tsc-help-scr'; try { var c = JSON.parse(localStorage.getItem(K) || 'null'); if (c && c.screens) { cfg = c; if (!now && Date.now() - c.t < 600000) return Promise.resolve(); } } catch (e) { /* */ }
+    return read('/api/help').then(function (j) { cfg = { screens: j.screens || {}, last: j.last || null, n: j.n || 0, t: Date.now() }; try { localStorage.setItem(K, JSON.stringify(cfg)); } catch (e) { /* */ } }, function () { /* सूची न आए तो ऐप पहले जैसा चलता रहे */ });
+  }
+  function saveScreen(screen, buttons) { // Help का अकेला लिखने वाला काम: सिर्फ़ बटनों की सूची. server भी मालिक की जाँच करता है
+    return window.fetch('/api/help', { method: 'POST', headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ screen: screen, buttons: buttons, n: cfg.n }) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.error || 'बटन सेव नहीं हुआ।'); cfg = { screens: j.screens || {}, last: j.last || null, n: j.n, t: Date.now() }; try { localStorage.setItem('tsc-help-scr', JSON.stringify(cfg)); } catch (e) { /* */ } barKey = ''; drawBar(); }); });
+  }
+  function screenAsk(s) {
+    return loadCfg(true).then(function () {
+      if (/पुरानी स्क्रीन|स्क्रीन वापस|पहले जैसी/.test(s)) return cfg.last ? preview(cfg.last.screen, cfg.last.buttons, '') : say('अभी स्क्रीन में कोई बदलाव नहीं हुआ है।');
+      var k = Object.keys(KIND).filter(function (x) { return KIND[x][1].test(s); }); k = k.indexOf('empty') >= 0 ? 'empty' : k[0];
+      if (!k) return say(['यह बटन तैयार लिस्ट में नहीं है, इसलिए अभी नहीं लग सकता।', 'अभी ये लग सकते हैं: प्रिंट, Back, Undo, खाली रो हटाएँ।', 'क्या करें: नया बटन चाहिए तो Claude की चैट में लिखें। बनकर और जाँच के बाद वह इस लिस्ट में जुड़ जाएगा।'], 'bad');
+      var t = s.replace(KIND[k][1], ' '), at = Object.keys(SCR).filter(function (x) { return SCR[x][1].test(t); })[0] || curScr();
+      if (!at) return say('कौन सी स्क्रीन पर? क्या करें: स्क्रीन का नाम भी बोलें, जैसे "कोटेशन स्क्रीन पर प्रिंट बटन लगाओ"।', 'bad');
+      var have = cfg.screens[at] || [], off = /(बटन|button) *(को )?(हटा|निकाल)/.test(s);
+      if ((k === 'undo' || k === 'empty') && !SCR[at][3]) return say('"' + SCR[at][0] + '" स्क्रीन पर भरने वाली लाइनें नहीं हैं, इसलिए यह बटन वहाँ काम नहीं करेगा।', 'bad');
+      if (k === 'back' && at === 'home') return say('Home सबसे पहली स्क्रीन है, वहाँ Back बटन का काम नहीं है।', 'bad');
+      if ((have.indexOf(k) >= 0) !== off) return say(off ? 'यह बटन उस स्क्रीन पर है ही नहीं।' : 'यह बटन "' + SCR[at][0] + '" पर पहले से लगा है।');
+      return preview(at, off ? have.filter(function (x) { return x !== k; }) : have.concat(k), off ? '' : k);
+    });
+  }
+  var TELL = { print: 'यह स्क्रीन जैसी दिख रही है, वैसी छपेगी। कुछ सेव नहीं होगा।', back: 'एक कदम पीछे ले जाएगा।', undo: 'सेव से पहले की आखिरी लिखाई वापस लाएगा। सेव हो चुकी एंट्री नहीं बदलेगी।', empty: 'सिर्फ़ पूरी खाली रो हटेगी। जिसमें कुछ भी भरा है, वह रहेगी।' };
+  function chipRow(list, nk) { var r = mk('div', 'tsch-bar'); list.forEach(function (k) { var b = mk('span', 'tsch-b' + (k === nk ? ' new' : ''), KIND[k][0]); r.appendChild(b); }); if (!list.length) r.appendChild(mk('span', '', 'कोई अतिरिक्त बटन नहीं')); return r; }
+  function preview(at, next, nk) {
+    var mini = mk('div', 'tsch-mini'); mini.appendChild(mk('b', '', SCR[at][0])); mini.appendChild(chipRow(next, nk)); [100, 80, 60].forEach(function (w) { var i = mk('i'); i.style.width = w + '%'; mini.appendChild(i); });
+    var yes = goBtn('Confirm (पक्का करें)', function () {
+      yes.disabled = no_.disabled = true; yes.textContent = 'लग रहा है…';
+      saveScreen(at, next).then(function () { yes.remove(); no_.remove(); m.appendChild(mk('p', 'n', 'Confirm दबाया गया।')); var id = SCR[at][2], g = G.filter(function (x) { return x.id === id; })[0]; say([{ b: 'स्क्रीन बदल गई' }, 'दूसरे फोन में 10 मिनट के अंदर या Refresh करने पर दिखेगी।', g && at !== 'sale' ? goSay('स्क्रीन खोलकर देखो', { id: g.id, page: g.page, go: g.go, tip: 'बटन ऊपर लगे हैं।' }) : null]); }, function (e) { yes.disabled = no_.disabled = false; yes.textContent = 'Confirm (पक्का करें)'; say(e.message + ' क्या करें: इंटरनेट देखकर फिर Confirm दबाएँ।', 'bad'); });
+    }), no_ = mk('button', 'al', 'रद्द करें'); no_.onclick = function () { yes.remove(); no_.remove(); say('ठीक है, कुछ नहीं बदला।'); };
+    var m = say([{ b: 'प्रीव्यू: "' + SCR[at][0] + '" ऐसी दिखेगी' }, mini, { ul: [nk ? TELL[nk] : 'बाकी बटन वैसे ही रहेंगे।', 'सिर्फ़ स्क्रीन बदलेगी, कोई आंकड़ा नहीं।', 'जिसके login में यह स्क्रीन खुलती है, उसे दिखेगा।'] }, yes, no_]);
+  }
+  function drawBar() {
+    var at = curScr(), list = (cfg.screens[at] || []).filter(function (k) { return KIND[k]; }), key = at + ':' + list.join(), host = $('main'); if (!host || $('.login-card')) return;
+    if (bar && bar.isConnected && key === barKey) return; if (bar) bar.remove(); barKey = key; if (!list.length) return;
+    bar = mk('div', 'tsch-bar'); bar.id = 'tsch-bar'; list.forEach(function (k) { var b = mk('button', 'tsch-b', KIND[k][0]); b.setAttribute('data-help-text', TELL[k]); b.onclick = function () { ACT[k](); }; b.onmousedown = function (e) { e.preventDefault(); }; bar.appendChild(b); }); host.insertBefore(bar, host.firstChild);
+  }
+  function rowEmpty(r) { // पूरी खाली हो तभी: कोई आइटम नहीं, और GST / गोदाम की पहले से चुनी चीज़ छोड़कर कोई खाना भरा नहीं
+    if (r.matches('[data-testid=pb-desk-row]')) return !$('td:nth-child(3) b', r) && !/➕/.test(txt(r.cells[2])) && all('input', r).every(function (i) { return !i.value.trim() || (i.type === 'number' && Number(i.value) === 0) || (i.getAttribute('aria-label') === 'मात्रा' && i.value === '1'); }); // नई रो में मात्रा 1 पहले से लिखी आती है
+    return /आइटम चुनें/.test(txt(r.firstElementChild || r)) && all('input', r).every(function (i) { return !i.value.trim() || Number(i.value) === 0; });
+  }
+  var ACT = {
+    print: function () { document.body.classList.add('tsch-pr'); window.print(); setTimeout(function () { document.body.classList.remove('tsch-pr'); }, 1500); },
+    back: function () { var b = $('[data-testid=nav-back]'); if (b) return b.click(); if (PAGE) { location.href = './'; return; } press(NAV.home()); },
+    undo: function () { var x; while ((x = undo.pop())) if (x.e.isConnected && x.e.value !== x.v) { type(x.e, x.v); before = { e: x.e, v: x.v, done: false }; return tip('पिछली लिखाई वापस आ गई।', [x.e]); } tip('वापस लाने को कुछ नहीं है। सेव हो चुकी एंट्री इससे नहीं बदलती।'); },
+    empty: function () { var n = 0; (function go() { var r = all('[data-testid=pb-desk-row],[data-testid=pb-line]').filter(rowEmpty)[0], b = r && $('button[title="लाइन हटाएँ"]', r); if (!b || n > 60) return tip(n ? n + ' खाली रो हटीं। भरी हुई रो वैसी ही हैं।' : 'कोई पूरी खाली रो नहीं है।'); n++; b.click(); sleep(80).then(go); })(); }
+  };
+  function typable(e) { return e && e.matches && e.matches('main input:not([type=file]):not([type=checkbox]):not([type=radio]):not([type=search]):not([readonly]),main textarea'); }
+  document.addEventListener('focusin', function (e) { if (typable(e.target)) before = { e: e.target, v: e.target.value, done: false }; }, true);
+  document.addEventListener('input', function (e) { if (!e.isTrusted || !typable(e.target) || !before || before.e !== e.target || before.done) return; before.done = true; undo.push({ e: before.e, v: before.v }); if (undo.length > 50) undo.shift(); }, true);
+
   // ---- वहाँ ले जाना ----
   document.addEventListener('input', function (e) { if (e.isTrusted && e.target.closest && e.target.closest('main') && !e.target.closest('#tsch') && e.target.type !== 'search' && !/search|खोज/i.test((e.target.getAttribute('aria-label') || '') + (e.target.placeholder || ''))) typed = true; }, true);
   document.addEventListener('click', function (e) { if (e.isTrusted && e.target.closest && e.target.closest('nav.bottom-nav,.flow-head button')) typed = false; }, true);
@@ -226,12 +405,11 @@
     clearTip(); var t = mk('div'), b = mk('button', '', 'ठीक है'); t.id = 'tsch-tip'; t.setAttribute('role', 'status'); t.appendChild(mk('span', '', text)); t.appendChild(b); b.onclick = clearTip; document.body.appendChild(t);
     els = (els || []).filter(Boolean); els.forEach(function (e) { e.classList.add('tsch-glow'); }); if (els[0]) els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, t: Date.now() })); } catch (e) { /* */ } }
+  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, led: g.led, gq: g.gq, mark: g.mark, page: g.page, t: Date.now() })); } catch (e) { /* */ } }
   function run(g) {
     if (box) box.classList.remove('on'); clearTip();
     var want = g.page || '';
     if (want !== PAGE) { keep(g); location.href = want ? './' + want + '.html' : './'; return Promise.resolve(); }
-    all('.modal-backdrop').length; // खुली खिड़की हो तो उसे नहीं छेड़ते
     var i = 0, back = function () { var b = $('.flow-head button'); return b && !$('[data-testid=flow-in]'); };
     function step() {
       if (i >= (g.go || []).length) return Promise.resolve(true);
@@ -249,10 +427,14 @@
         return sleep(900).then(function () { var ed = btn(/^(Edit|सुधार|बदल)/)(), p = $('.product-row') || $('.product-card'); if (!p && !ed) return tip('"' + g.find + '" नाम का आइटम नहीं मिला। क्या करें: ऊपर खोज में छोटा नाम या कोड लिखें।', [e.closest('label') || e]); tip(g.tip, [g.edit ? ed || p : p]); });
       });
       if (g.party) return openParty(g);
+      if (g.led) return openLed(g);
+      if (g.gq) return wait(function () { return $('main select[aria-label="तिमाही"]'); }, 4000).then(function (q) { var y = $('main select[aria-label="साल"]'); if (y) pickSel(y, g.gq.fy); return sleep(150).then(function () { if (q) pickSel($('main select[aria-label="तिमाही"]') || q, g.gq.q); tip(g.tip, [q]); }); });
+      if (g.mark) return wait(function () { return all('[data-testid=item],main tr,main article,main .card button').filter(function (x) { return txt(x).indexOf(g.mark) >= 0; }).pop(); }, 7000).then(function (e) { tip(g.tip, [e]); });
       return (g.el ? wait(g.el, 2500) : sleep(300)).then(function (e) { tip(g.tip, e && e.nodeType ? [e] : []); });
     });
   }
-  function type(e, v) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); }
+  function pickSel(e, v) { if (e.value === v || !Array.prototype.some.call(e.options, function (o) { return o.value === v; })) return; Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('change', { bubbles: true })); } // सिर्फ़ देखने की तिमाही चुनना
+  function type(e, v) { Object.getOwnPropertyDescriptor(e.tagName === 'TEXTAREA' ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype, 'value').set.call(e, v); e.dispatchEvent(new Event('input', { bubbles: true })); }
   function openParty(g) {
     return wait(function () { return $('input[aria-label="Search party"]') || $('[data-testid=view-khata]'); }).then(function () {
       var inside = $('[data-testid=party-ledger]'); if (inside) { var b = btn(/^← सभी पार्टी/)(); if (b) b.click(); }
@@ -275,13 +457,14 @@
     if (!ready) { if (fab) fab.style.display = 'none'; return; }
     if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.setAttribute('data-help-text', 'पूछें कि कौन सा काम कहाँ होगा'); fab.onclick = open; document.body.appendChild(fab); }
     var r = nav && nav.getBoundingClientRect(), low = r && r.width > innerWidth * 0.7 && r.bottom > innerHeight - 30;
-    fab.style.display = ''; fab.style.bottom = (low ? innerHeight - r.top + 12 : 90 * (innerWidth >= 900 && PAGE ? 2 : 0.2) + 0) + 'px';
+    drawBar(); fab.style.display = ''; fab.style.bottom = (low ? innerHeight - r.top + 12 : 90 * (innerWidth >= 900 && PAGE ? 2 : 0.2) + 0) + 'px';
   }
   function start() {
-    place(); setInterval(place, 800);
+    if (token()) { loadCfg(); who(); }
+    place(); setInterval(place, 800); document.addEventListener('click', function () { setTimeout(drawBar, 120); });
     var p = null; try { p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); sessionStorage.removeItem(PEND); } catch (e) { /* */ }
     if (!p || Date.now() - p.t > 60000) return;
-    var g = G.filter(function (x) { return x.id === p.id; })[0] || { id: p.id, go: [p.party || p.id === 'plist' ? NAV.party : NAV.home], find: p.find, edit: p.edit, party: p.party, refs: p.refs, tip: p.tip };
+    var kg = G.filter(function (x) { return x.id === p.id; })[0], g = kg ? Object.assign({}, kg, { tip: p.tip || kg.tip, gq: p.gq }) : p.id === 'led' ? { id: 'led', own: 1, page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: p.led, tip: p.tip } : p.id === 'tallyS' ? { id: 'tallyS', own: 1, page: 'hisab', go: [q1('[data-testid=t-S]')], mark: p.mark, tip: p.tip } : { id: p.id, go: [p.party || p.id === 'plist' ? NAV.party : NAV.home], find: p.find, edit: p.edit, party: p.party, refs: p.refs, tip: p.tip };
     wait(function () { return PAGE === 'accounts' ? $('nav.tabs') : PAGE ? $('header.top') : navs().length > 2; }, 15000).then(function (ok) { if (ok) who().then(function () { if (allowed(g) && (!p.party || me.own)) run(g); }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

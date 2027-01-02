@@ -1,4 +1,4 @@
-// Help के जवाब मराठी और English में (Update100). हर लाइन: हिंदी ¦ मराठी ¦ English. {} = नाम या आंकड़ा, वैसा ही रहता है.
+// Help के जवाब मराठी और English में (Update100, 101). हर लाइन: हिंदी ¦ मराठी ¦ English. {} = नाम या आंकड़ा, वैसा ही रहता है.
 // ऐप के बटनों के नाम "..." में वैसे ही रखे हैं, जैसे स्क्रीन पर लिखे हैं. नया जवाब बने तो यहाँ एक लाइन जोड़ें; न जोड़ें तो हिंदी दिखेगी.
 (function () {
   'use strict';
@@ -426,7 +426,102 @@ Confirm दबाया गया।¦Confirm दाबले.¦Confirm pressed.
 पार्टी की लिस्ट नहीं खुली। क्या करें: नीचे "पार्टी" दबाकर देखें।¦पार्टीची यादी उघडली नाही. काय करावे: खाली "पार्टी" दाबून पाहा.¦The party list did not open. What to do: try pressing "पार्टी" at the bottom.
 पार्टी नहीं मिली। क्या करें: ऊपर नाम लिखकर ढूँढें।¦पार्टी मिळाली नाही. काय करावे: वर नाव लिहून शोधा.¦The party was not found. What to do: type the name at the top to search.
 क्या करने से क्या होगा: खर्चे के एक हेड से दूसरे में डालने पर मुनाफ़ा वही रहता है, सिर्फ़ हेड की रकम बदलती है। सस्पेंस या इनकम से खर्चे में डालने पर मुनाफ़ा बदलेगा।¦काय केल्याने काय होईल: खर्चाच्या एका हेडमधून दुसऱ्यात टाकल्यास नफा तोच राहतो, फक्त हेडची रक्कम बदलते. सस्पेन्स किंवा उत्पन्नातून खर्चात टाकल्यास नफा बदलेल.¦What happens: moving an entry between expense heads keeps the profit the same; only the head's amount changes. Moving it from suspense or income to an expense will change the profit.
-⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना {}¦⏳ या वर्षाच्या एंट्री वाचतो आहे: महिना {=1}¦⏳ Reading this year's entries: month {=1}`.trim().split('\n').filter(Boolean).map(function (l) { return l.split('¦').map(function (x) { return x.trim(); }); });
+⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना {}¦⏳ या वर्षाच्या एंट्री वाचतो आहे: महिना {=1}¦⏳ Reading this year's entries: month {=1}
+Help को बड़ा या छोटा करें¦Help मोठे किंवा लहान करा¦Make Help taller or shorter
+बैंक की कितनी एंट्री बाकी हैं?¦बँकेच्या किती एंट्री बाकी आहेत?¦How many bank entries are pending?
+क्या आप इनमें से कुछ पूछ रहे हैं?¦तुम्ही यांपैकी काही विचारत आहात का?¦Are you asking about one of these?
+कोई भी न हो, तो दूसरे शब्दों में पूछें।¦यांपैकी काही नसेल, तर वेगळ्या शब्दांत विचारा.¦If not, ask in different words.
+⏳ सवाल समझ रहा हूँ…¦⏳ प्रश्न समजून घेतो आहे…¦⏳ Understanding your question…
+AI की आज की लिमिट पूरी हो गई है। क्या करें: काम का सीधा नाम बोलें। बाकी Help पहले जैसा चलता रहेगा।¦AI ची आजची मर्यादा संपली आहे. काय करावे: कामाचे थेट नाव बोला. बाकी Help आधीसारखेच चालेल.¦Today's AI limit is used up. What to do: say the exact name of the job. The rest of Help keeps working as before.
+एक मिनट में बहुत सवाल हो गए। क्या करें: एक मिनट रुककर पूछें।¦एका मिनिटात खूप प्रश्न झाले. काय करावे: एक मिनिट थांबून विचारा.¦Too many questions in one minute. What to do: wait a minute and ask again.
+मैंने समझा: {}¦मला समजले: {1}¦I understood: {1}
+बैंक की बाकी एंट्री देखना, जिन पर मालिक की हाँ बाकी है¦मालकाची हो बाकी असलेल्या बँकेच्या एंट्री पाहणे¦Seeing bank entries that wait for the owner's yes
+सामने खुली बैंक एंट्री का पैसा किसका है या कहाँ से आया¦समोर उघडलेल्या बँक एंट्रीचे पैसे कोणाचे किंवा कुठून आले¦Whose money the open bank entry is, or where it came from
+किसी पार्टी के लेजर में फर्क या दोहरी एंट्री ढूँढना¦पार्टीच्या लेजरमध्ये फरक किंवा दुहेरी एंट्री शोधणे¦Finding a difference or duplicate in a party ledger
+Tally और ऐप के स्टॉक में फर्क ढूँढना¦Tally आणि ॲपच्या स्टॉकमधील फरक शोधणे¦Finding differences between Tally and app stock
+GST में कौन से बिल अटके हैं¦GST मध्ये कोणती बिले अडकली आहेत¦Which bills are pending in GST
+कौन सी एंट्री गलत हेड में चढ़ी है¦कोणती एंट्री चुकीच्या हेडमध्ये चढली आहे¦Which entry is under the wrong head
+अकाउंट की कोई एंट्री रकम या नाम से ढूँढना¦अकाउंटची एंट्री रक्कम किंवा नावाने शोधणे¦Finding an account entry by amount or name
+इस रकम की {} एंट्री हैं¦या रकमेच्या {=1} एंट्री आहेत¦There are {=1} entries for this amount
+⏳ बैंक की बाकी एंट्री देख रहा हूँ…¦⏳ बँकेच्या बाकी एंट्री पाहतो आहे…¦⏳ Checking pending bank entries…
+किसी बैंक में एंट्री बाकी नहीं है¦कोणत्याही बँकेत एंट्री बाकी नाही¦No bank entries are pending
+सब पर आपकी हाँ हो चुकी है।¦सगळ्यांवर तुमची हो झाली आहे.¦You have said yes to all of them.
+बैंक की {} एंट्री आपकी हाँ के इंतज़ार में हैं¦बँकेच्या {=1} एंट्री तुमच्या होची वाट पाहत आहेत¦{=1} bank entries are waiting for your yes
+{}: {} बाकी¦{=1}: {=2} बाकी¦{=1}: {=2} pending
+{}: {} एंट्री बाकी¦{=1}: {=2} एंट्री बाकी¦{=1}: {=2} entries pending
+पैसा आया: {} एंट्री, {}¦पैसे आले: {=1} एंट्री, {=2}¦Money in: {=1} entries, {=2}
+पैसा गया: {} एंट्री, {}¦पैसे गेले: {=1} एंट्री, {=2}¦Money out: {=1} entries, {=2}
+सबसे पुरानी से शुरू करो¦सगळ्यात जुन्यापासून सुरू करा¦Start from the oldest
+या महीना चुनें:¦किंवा महिना निवडा:¦Or choose a month:
+फरवरी¦फेब्रुवारी¦February
+मार्च¦मार्च¦March
+मई¦मे¦May
+जून¦जून¦June
+अगस्त¦ऑगस्ट¦August
+सितंबर¦सप्टेंबर¦September
+नवंबर¦नोव्हेंबर¦November
+दिसंबर¦डिसेंबर¦December
+आया¦आले¦received
+गया¦गेले¦paid
+और {} हैं।¦आणखी {=1} आहेत.¦There are {=1} more.
+⏳ एंट्री खोल रहा हूँ…¦⏳ एंट्री उघडतो आहे…¦⏳ Opening the entry…
+यह एंट्री स्क्रीन पर नहीं मिली। हो सकता है, इस पर हाँ हो चुकी हो। क्या करें: "अगली दिखाओ" बोलें या "बैंक की बाकी एंट्री" फिर पूछें।¦ही एंट्री स्क्रीनवर मिळाली नाही. कदाचित यावर हो झाली असेल. काय करावे: "पुढची दाखवा" बोला किंवा "बँकेच्या बाकी एंट्री" पुन्हा विचारा.¦This entry is not on the screen. It may already be approved. What to do: say "show next", or ask for "pending bank entries" again.
+इस बैंक में इसके बाद कोई एंट्री बाकी नहीं है।¦या बँकेत यानंतर एकही एंट्री बाकी नाही.¦No pending entries after this one in this bank.
+इस बैंक में इससे पहले कोई एंट्री बाकी नहीं है।¦या बँकेत याआधी एकही एंट्री बाकी नाही.¦No pending entries before this one in this bank.
+इस बैंक की सब एंट्री पूरी हो गईं।¦या बँकेच्या सगळ्या एंट्री पूर्ण झाल्या.¦All entries for this bank are done.
+किस एंट्री की बात है? क्या करें: ऊपर स्क्रीन में उस एंट्री पर दबाएँ, फिर पूछें।¦कोणत्या एंट्रीबद्दल विचारता? काय करावे: वर स्क्रीनवर त्या एंट्रीवर दाबा, मग विचारा.¦Which entry do you mean? What to do: press that entry on the screen above, then ask.
+आपने यह एंट्री चुनी: {}, {}¦तुम्ही ही एंट्री निवडली: {=1}, {=2}¦You chose this entry: {=1}, {=2}
+यह किसका पैसा है?¦हे कोणाचे पैसे आहेत?¦Whose money is this?
+बैंक ने लिखा है: {}¦बँकेने लिहिले आहे: {=1}¦The bank wrote: {=1}
+यह अंदाज़ा है। पक्का आप देख लें।¦हा अंदाज आहे. पक्के तुम्ही पाहा.¦This is a guess. Please check it yourself.
+किसका पैसा है, यह पक्का नहीं पता।¦पैसे कोणाचे आहेत, हे नक्की माहीत नाही.¦It is not certain whose money this is.
+क्या करें: {} बिल्कुल पता न चले, तो "⏳ सस्पेंस" में रख सकते हैं।¦काय करावे: {1} अजिबात कळले नाही, तर "⏳ सस्पेंस" मध्ये ठेवू शकता.¦What to do: {1} If you cannot find out, you can keep it in "⏳ सस्पेंस" (suspense).
+क्या करें: {}¦काय करावे: {1}¦What to do: {1}
+अगली दिखाओ¦पुढची दाखवा¦Show next
+पिछली दिखाओ¦मागची दाखवा¦Show previous
+बाकी {} में से {} नंबर।¦बाकी {=1} पैकी {=2} क्रमांक.¦Number {=2} of {=1} pending.
+Help ने कुछ नहीं बदला। चुनना और "हाँ" दबाना आपको है।¦Help ने काहीही बदललेले नाही. निवडणे आणि "हाँ" दाबणे तुम्हालाच आहे.¦Help has not changed anything. Choosing and pressing "हाँ" (yes) are up to you.
+ऐप का सुझाव: {}। वजह: {}¦ॲपची सूचना: {=1}. कारण: {=2}¦App's suggestion: {=1}. Reason: {=2}
+ऐप का सुझाव: {}¦ॲपची सूचना: {=1}¦App's suggestion: {=1}
+सही लगे, तो ऊपर टिक रखकर हरा "✅ हाँ" बटन आप खुद दबाएँ। गलत हो, तो "बदलें" दबाएँ।¦बरोबर वाटले, तर वर टिक ठेवून हिरवे "✅ हाँ" बटण तुम्ही स्वतः दाबा. चुकीचे असेल, तर "बदलें" दाबा.¦If it looks right, keep the tick and press the green "✅ हाँ" button yourself. If not, press "बदलें" (change).
+ऐप को खुद पक्का नहीं है। पहले जाँचें, सही हो तभी टिक करें।¦ॲपला स्वतःला खात्री नाही. आधी तपासा, बरोबर असेल तरच टिक करा.¦The app is not sure. Check first, and tick only if it is right.
+यही रकम आप {} को हाथ से डाल चुके हैं: {}¦हीच रक्कम तुम्ही {=1} ला हाताने टाकली आहे: {=2}¦You already entered this amount by hand on {=1}: {=2}
+यह वही एंट्री हो सकती है। दो बार न चढ़े, यह देख लें।¦ही तीच एंट्री असू शकते. दोनदा चढणार नाही, हे पाहा.¦This may be the same entry. Make sure it is not entered twice.
+{} में {} को यही रकम उल्टी तरफ है। अपने ही एक बैंक से दूसरे में गया पैसा लगता है।¦{=1} मध्ये {=2} ला हीच रक्कम उलट बाजूला आहे. आपल्याच एका बँकेतून दुसऱ्या बँकेत गेलेले पैसे वाटतात.¦{=1} has the same amount on the opposite side on {=2}. This looks like money moved between your own banks.
+"यह पैसा किसका है?" में "🏦 अपना दूसरा बैंक" चुनें।¦"यह पैसा किसका है?" मध्ये "🏦 अपना दूसरा बैंक" निवडा.¦In "यह पैसा किसका है?", choose "🏦 अपना दूसरा बैंक" (own other bank).
+पहले ऐसी एंट्री यहाँ डाली गई थी: {}¦आधी अशी एंट्री इथे टाकली होती: {1}¦A similar entry was put here before: {1}
+वही सही हो, तो "यह पैसा किसका है?" में वही चुनें।¦तेच बरोबर असेल, तर "यह पैसा किसका है?" मध्ये तेच निवडा.¦If that is right, choose the same in "यह पैसा किसका है?".
+एंट्री में इस पार्टी का नाम मिलता है: {}¦एंट्रीत या पार्टीचे नाव आहे: {=1}¦The entry contains this party's name: {=1}
+"यह पैसा किसका है?" में "👤 पार्टी" दबाकर यह नाम चुनें।¦"यह पैसा किसका है?" मध्ये "👤 पार्टी" दाबून हे नाव निवडा.¦In "यह पैसा किसका है?", press "👤 पार्टी" (party) and choose this name.
+यह नंबर इस ग्राहक का है: {}¦हा नंबर या ग्राहकाचा आहे: {=1}¦This number belongs to customer: {=1}
+इतनी ही रकम का खरीद बिल है: {}, बिल {}, {}¦इतक्याच रकमेचे खरेदी बिल आहे: {=1}, बिल {=2}, {=3}¦A purchase bill has the same amount: {=1}, bill {=2}, {=3}
+उसी बिल का पैसा हो, तो "यह पैसा किसका है?" में "👤 पार्टी" में वह नाम चुनें।¦त्याच बिलाचे पैसे असतील, तर "यह पैसा किसका है?" मध्ये "👤 पार्टी" मध्ये ते नाव निवडा.¦If it was paid for that bill, choose that name under "👤 पार्टी" (party) in "यह पैसा किसका है?".
+इतनी ही रकम का सेल बिल है: {}, बिल {}, {}¦इतक्याच रकमेचे सेल बिल आहे: {=1}, बिल {=2}, {=3}¦A sale bill has the same amount: {=1}, bill {=2}, {=3}
+इसमें पार्टनर का नाम है: {}¦यात पार्टनरचे नाव आहे: {=1}¦It contains a partner's name: {=1}
+निजी पैसा हो, तो "यह पैसा किसका है?" में "🤝 पार्टनर" चुनें। दुकान का खर्च हो, तो "🧾 खर्चा" चुनें। यह आप ही बता सकते हैं।¦वैयक्तिक पैसे असतील, तर "यह पैसा किसका है?" मध्ये "🤝 पार्टनर" निवडा. दुकानाचा खर्च असेल, तर "🧾 खर्चा" निवडा. हे तुम्हीच सांगू शकता.¦If it is personal money, choose "🤝 पार्टनर" (partner) in "यह पैसा किसका है?". If it is a shop expense, choose "🧾 खर्चा" (expense). Only you can tell.
+यह बैंक का अपना चार्ज लगता है।¦हा बँकेचा स्वतःचा चार्ज वाटतो.¦This looks like the bank's own charge.
+"यह पैसा किसका है?" में "🧾 खर्चा" में "बैंक चार्ज" चुनें।¦"यह पैसा किसका है?" मध्ये "🧾 खर्चा" मध्ये "बैंक चार्ज" निवडा.¦In "यह पैसा किसका है?", choose "बैंक चार्ज" (bank charges) under "🧾 खर्चा" (expense).
+यह इनकम टैक्स जैसे सीधे टैक्स का पेमेंट लगता है।¦हे इन्कम टॅक्ससारख्या थेट कराचे पेमेंट वाटते.¦This looks like a direct tax payment, such as income tax.
+"यह पैसा किसका है?" में "⋯ बाकी" में "इनकम टैक्स" देखें। पक्का करने के लिए CA से पूछें।¦"यह पैसा किसका है?" मध्ये "⋯ बाकी" मध्ये "इनकम टैक्स" पाहा. पक्के करण्यासाठी CA ला विचारा.¦Look at "इनकम टैक्स" (income tax) under "⋯ बाकी" (other) in "यह पैसा किसका है?". Ask your CA to confirm.
+यह GST भरने का पेमेंट लगता है।¦हे GST भरण्याचे पेमेंट वाटते.¦This looks like a GST payment.
+"यह पैसा किसका है?" में "⋯ बाकी" में "GST भरा" चुनें।¦"यह पैसा किसका है?" मध्ये "⋯ बाकी" मध्ये "GST भरा" निवडा.¦In "यह पैसा किसका है?", choose "GST भरा" (GST paid) under "⋯ बाकी" (other).
+यह चेक जमा हुआ है। चेक पर नाम: {}¦हा चेक जमा झाला आहे. चेकवरील नाव: {=1}¦This is a cheque deposit. Name on the cheque: {=1}
+यह चेक जमा हुआ है। चेक नंबर: {}¦हा चेक जमा झाला आहे. चेक नंबर: {=1}¦This is a cheque deposit. Cheque number: {=1}
+यह चेक जमा हुआ है।¦हा चेक जमा झाला आहे.¦This is a cheque deposit.
+चेक जिसने दिया, "यह पैसा किसका है?" में "👤 पार्टी" में उसका नाम चुनें।¦चेक ज्याने दिला, "यह पैसा किसका है?" मध्ये "👤 पार्टी" मध्ये त्याचे नाव निवडा.¦Choose the name of whoever gave the cheque under "👤 पार्टी" (party) in "यह पैसा किसका है?".
+यह Google Pay की तरफ से आया पैसा है। किस ग्राहक ने दिया, यह बैंक ने नहीं लिखा।¦हे Google Pay कडून आलेले पैसे आहेत. कोणत्या ग्राहकाने दिले, ते बँकेने लिहिलेले नाही.¦This money came through Google Pay. The bank does not say which customer paid.
+दुकान की बिक्री हो, तो "यह पैसा किसका है?" में "💰 इनकम" में "छुटकर नकद सेल" चुनें।¦दुकानाची विक्री असेल, तर "यह पैसा किसका है?" मध्ये "💰 इनकम" मध्ये "छुटकर नकद सेल" निवडा.¦If it is a shop sale, choose "छुटकर नकद सेल" (cash sale) under "💰 इनकम" (income) in "यह पैसा किसका है?".
+यह UPI (PhonePe या Google Pay जैसे ऐप) से आया पैसा है।¦हे UPI (PhonePe किंवा Google Pay सारख्या ॲप) मधून आलेले पैसे आहेत.¦This money came by UPI (an app such as PhonePe or Google Pay).
+दुकान की बिक्री हो, तो "यह पैसा किसका है?" में "💰 इनकम" में "छुटकर नकद सेल" चुनें। उधार वाले ग्राहक का हो, तो "👤 पार्टी" चुनें।¦दुकानाची विक्री असेल, तर "यह पैसा किसका है?" मध्ये "💰 इनकम" मध्ये "छुटकर नकद सेल" निवडा. उधारीच्या ग्राहकाचे असतील, तर "👤 पार्टी" निवडा.¦If it is a shop sale, choose "छुटकर नकद सेल" (cash sale) under "💰 इनकम" (income) in "यह पैसा किसका है?". If it is from a credit customer, choose "👤 पार्टी" (party).
+भेजने या लेने वाले का नंबर: {}। इसी की {} और एंट्री हैं।¦पाठवणाऱ्याचा किंवा घेणाऱ्याचा नंबर: {=1}. याच्याच आणखी {=2} एंट्री आहेत.¦Sender's or receiver's number: {=1}. There are {=2} more entries from it.
+भेजने या लेने वाले का नंबर: {}¦पाठवणाऱ्याचा किंवा घेणाऱ्याचा नंबर: {=1}¦Sender's or receiver's number: {=1}
+भेजने या लेने वाले की ID: {}। इसी की {} और एंट्री हैं।¦पाठवणाऱ्याचा किंवा घेणाऱ्याचा ID: {=1}. याच्याच आणखी {=2} एंट्री आहेत.¦Sender's or receiver's ID: {=1}. There are {=2} more entries from it.
+भेजने या लेने वाले की ID: {}¦पाठवणाऱ्याचा किंवा घेणाऱ्याचा ID: {=1}¦Sender's or receiver's ID: {=1}
+याद हो, तो "यह पैसा किसका है?" में सही जगह चुनें।¦आठवत असेल, तर "यह पैसा किसका है?" मध्ये योग्य जागा निवडा.¦If you remember, choose the right place in "यह पैसा किसका है?".
+{} आया, {}, {}¦{=1} आले, {=2}, {=3}¦{=1} received, {=2}, {=3}
+{} गया, {}, {}¦{=1} गेले, {=2}, {=3}¦{=1} paid, {=2}, {=3}
+{}, {}, आया¦{=1}, {=2}, आले¦{=1}, {=2}, received
+{}, {}, गया¦{=1}, {=2}, गेले¦{=1}, {=2}, paid`.trim().split('\n').filter(Boolean).map(function (l) { return l.split('¦').map(function (x) { return x.trim(); }); });
   var ex = {}, pat = [];
   T.forEach(function (r) {
     if (r[0].indexOf('{}') < 0) { ex[r[0]] = r; return; }

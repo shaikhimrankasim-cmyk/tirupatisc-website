@@ -1,4 +1,4 @@
-// Help के जवाब मराठी और English में (Update100, 101). हर लाइन: हिंदी ¦ मराठी ¦ English. {} = नाम या आंकड़ा, वैसा ही रहता है.
+// Help के जवाब मराठी और English में (Update100, 101, 107). हर लाइन: हिंदी ¦ मराठी ¦ English. {} = नाम या आंकड़ा, वैसा ही रहता है.
 // ऐप के बटनों के नाम "..." में वैसे ही रखे हैं, जैसे स्क्रीन पर लिखे हैं. नया जवाब बने तो यहाँ एक लाइन जोड़ें; न जोड़ें तो हिंदी दिखेगी.
 (function () {
   'use strict';
@@ -521,7 +521,119 @@ Help ने कुछ नहीं बदला। चुनना और "ह�
 {} आया, {}, {}¦{=1} आले, {=2}, {=3}¦{=1} received, {=2}, {=3}
 {} गया, {}, {}¦{=1} गेले, {=2}, {=3}¦{=1} paid, {=2}, {=3}
 {}, {}, आया¦{=1}, {=2}, आले¦{=1}, {=2}, received
-{}, {}, गया¦{=1}, {=2}, गेले¦{=1}, {=2}, paid`.trim().split('\n').filter(Boolean).map(function (l) { return l.split('¦').map(function (x) { return x.trim(); }); });
+{}, {}, गया¦{=1}, {=2}, गेले¦{=1}, {=2}, paid
+आखिरी एंट्री किसने की?¦शेवटची एंट्री कोणी केली?¦Who made the last entry?
+टूटे आइटम कितने हैं?¦तुटलेले आयटम किती आहेत?¦How many items are broken?
+कौन सा माल दो बार चढ़ा?¦कोणता माल दोनदा चढला?¦Which item was entered twice?
+माल यहाँ है¦माल इथे आहे¦The item is here
+{} आइटम मिले¦{=1} आयटम सापडले¦{=1} items found
+{}: {} नग¦{=1}: {=2} नग¦{=1}: {=2} pcs
+किसी गोदाम में नहीं है, 0 नग¦कोणत्याही गोदामात नाही, 0 नग¦Not in any godown, 0 pcs
+MRP नहीं डली है¦MRP टाकलेली नाही¦MRP not entered
+{} और आइटम भी मिलते हैं। पूरा नाम लिखेंगे तो सीधा जवाब आएगा।¦आणखी {=1} आयटम सापडतात. पूर्ण नाव लिहिले तर थेट उत्तर येईल.¦{=1} more items match. Type the full name for a direct answer.
+स्क्रीन पर दिखाओ¦स्क्रीनवर दाखवा¦Show it on the screen
+यह रहा वह आइटम।¦हा तो आयटम.¦Here is the item.
+Help ने कुछ नहीं बदला। जवाब सीधे आपके ऐप से पढ़ा।¦Help ने काहीही बदलले नाही. उत्तर थेट तुमच्या ॲपमधून वाचले.¦Help changed nothing. The answer was read directly from your app.
+इनमें से कौन सा आइटम?¦यापैकी कोणता आयटम?¦Which of these items?
+किस आइटम की बात है?¦कोणत्या आयटमबद्दल?¦Which item do you mean?
+इस नाम का आइटम ऐप में नहीं मिला। क्या करें: आइटम का नाम या कोड थोड़ा बदलकर लिखें।¦या नावाचा आयटम ॲपमध्ये सापडला नाही. काय करावे: आयटमचे नाव किंवा कोड थोडा बदलून लिहा.¦No item with this name was found in the app. What to do: try the item name or code a little differently.
+यह माल किसने भेजा¦हा माल कोणी पाठवला¦Who sent this item
+यह माल कब आया¦हा माल कधी आला¦When this item came
+यह माल कब गया¦हा माल कधी गेला¦When this item went out
+{} ने {} नग भेजे, बिल {}¦{=1} ने {=2} नग पाठवले, बिल {=3}¦{=1} sent {=2} pcs, bill {=3}
+{} नग: {}¦{=1} नग: {2}¦{=1} pcs: {2}
+{} नग गए: {}¦{=1} नग गेले: {2}¦{=1} pcs went out: {2}
+वजह नहीं लिखी¦कारण लिहिलेले नाही¦no reason written
+बिल की तारीख {}¦बिलाची तारीख {=1}¦Bill date {=1}
+{} में {} को चढ़ाया, {} ने¦{=1} मध्ये {=2} ला चढवला, {=3} यांनी¦Entered in {=1} on {=2} by {=3}
+{} में {} को चढ़ाया¦{=1} मध्ये {=2} ला चढवला¦Entered in {=1} on {=2}
+{} में {} को निकाला, {} ने¦{=1} मधून {=2} ला काढला, {=3} यांनी¦Taken out of {=1} on {=2} by {=3}
+{} में {} को निकाला¦{=1} मधून {=2} ला काढला¦Taken out of {=1} on {=2}
+{} को चढ़ाया, {} ने¦{=1} ला चढवला, {=2} यांनी¦Entered on {=1} by {=2}
+{} को चढ़ाया¦{=1} ला चढवला¦Entered on {=1}
+इसके जाने की कोई एंट्री नहीं है।¦हा गेल्याची एकही एंट्री नाही.¦There is no entry of this going out.
+इसके आने की कोई एंट्री नहीं है।¦हा आल्याची एकही एंट्री नाही.¦There is no entry of this coming in.
+{} और पुरानी एंट्री हैं।¦आणखी {=1} जुन्या एंट्री आहेत.¦There are {=1} more older entries.
+{} एंट्री बाद में रद्द हुई, वह यहाँ नहीं गिनी।¦{=1} एंट्री नंतर रद्द झाली, ती इथे मोजलेली नाही.¦{=1} entries were cancelled later and are not counted here.
+चढ़ाने की तारीख ऐप में एंट्री की तारीख है। माल असल में बिल की तारीख के आसपास आया होगा।¦चढवल्याची तारीख म्हणजे ॲपमधील एंट्रीची तारीख. माल प्रत्यक्षात बिलाच्या तारखेच्या आसपास आला असेल.¦The entered date is when it was recorded in the app. The goods probably came around the bill date.
+शुरुआती स्टॉक में चढ़ा, पार्टी नहीं लिखी¦सुरुवातीच्या स्टॉकमध्ये चढवला, पार्टी लिहिलेली नाही¦entered as opening stock, no party written
+पर्ची: {}¦चिठ्ठी: {=1}¦slip: {=1}
+पार्टी नहीं लिखी¦पार्टी लिहिलेली नाही¦no party written
+{}, बिल {}¦{=1}, बिल {=2}¦{=1}, bill {=2}
+माल किसने भेजा और कब आया, यह¦माल कोणी पाठवला आणि कधी आला, हे¦Who sent the goods and when they came
+एंट्री किसने की, यह¦एंट्री कोणी केली, हे¦Who made the entry
+दोहरी एंट्री की जाँच¦दुहेरी एंट्रीची तपासणी¦The double entry check
+गलती और सुधार की लिस्ट¦चूक आणि दुरुस्तीची यादी¦The list of mistakes and corrections
+टूटे माल की लिस्ट¦तुटलेल्या मालाची यादी¦The list of broken goods
+आखिरी एंट्री¦शेवटच्या एंट्री¦Latest entries
+{} की {} एंट्री¦{1} च्या {=2} एंट्री¦{=2} entries {1}
+{} की कोई एंट्री नहीं है¦{1} ची एकही एंट्री नाही¦No entries {1}
+आज¦आज¦today
+कल¦काल¦yesterday
+परसों¦परवा¦the day before yesterday
+कोई एंट्री नहीं मिली¦एकही एंट्री सापडली नाही¦No entries found
+माल आया¦माल आला¦Goods in
+शुरुआती स्टॉक¦सुरुवातीचा स्टॉक¦Opening stock
+माल गया¦माल गेला¦Goods out
+माल आया: {}¦माल आला: {=1}¦Goods in: {=1}
+शुरुआती स्टॉक: {}¦सुरुवातीचा स्टॉक: {=1}¦Opening stock: {=1}
+माल गया: {}¦माल गेला: {=1}¦Goods out: {=1}
+टूटा माल: {}¦तुटलेला माल: {=1}¦Broken goods: {=1}
+पुरानी एंट्री रद्द हुई: {}¦जुनी एंट्री रद्द झाली: {=1}¦An old entry was cancelled: {=1}
+गोदाम बदला¦गोदाम बदलले¦Godown transfer
+टूटा माल¦तुटलेला माल¦Broken goods
+पुरानी एंट्री रद्द हुई¦जुनी एंट्री रद्द झाली¦An old entry was cancelled
+{}: {} से {}¦{1}: {=2} मधून {=3}¦{1}: {=2} to {=3}
+एंट्री {} ने की¦एंट्री {=1} यांनी केली¦Entered by {=1}
+एंट्री करने वाले का नाम नहीं है¦एंट्री करणाऱ्याचे नाव नाही¦No name on the entry
+{}, {} नग¦{=1}, {=2} नग¦{=1}, {=2} pcs
+{} आइटम, {} नग¦{=1} आयटम, {=2} नग¦{=1} items, {=2} pcs
+लिखा है: {}¦लिहिले आहे: {=1}¦Written: {=1}
+{} और एंट्री हैं।¦आणखी {=1} एंट्री आहेत.¦There are {=1} more entries.
+पूरी History खोलो¦पूर्ण History उघडा¦Open the full History
+⏳ एंट्री देख रहा हूँ…¦⏳ एंट्री पाहत आहे…¦⏳ Checking the entries…
+टूटे माल की कोई एंट्री नहीं है¦तुटलेल्या मालाची एकही एंट्री नाही¦There are no entries of broken goods
+माल टूटा है पर यहाँ नहीं दिखता, तो उसकी एंट्री अभी हुई नहीं है।¦माल तुटला आहे पण इथे दिसत नाही, तर त्याची एंट्री अजून झालेली नाही.¦If something is broken but not shown here, it has not been entered yet.
+टूटा माल कहाँ लिखूँ?¦तुटलेला माल कुठे लिहू?¦Where do I enter broken goods?
+गोदाम में टूटा: {} आइटम, {} नग¦गोदामात तुटले: {=1} आयटम, {=2} नग¦Broken in the godown: {=1} items, {=2} pcs
+गोदाम में टूटे माल की कोई एंट्री नहीं है।¦गोदामात तुटलेल्या मालाची एकही एंट्री नाही.¦There are no entries of goods broken in the godown.
+{} नग टूटे¦{=1} नग तुटले¦{=1} pcs broken
+{} नग कम आए¦{=1} नग कमी आले¦{=1} pcs short
+{} में {} को लिखा, {} ने¦{=1} मध्ये {=2} ला लिहिले, {=3} यांनी¦Recorded in {=1} on {=2} by {=3}
+{} में {} को लिखा¦{=1} मध्ये {=2} ला लिहिले¦Recorded in {=1} on {=2}
+खरीद के बिल में टूटा {} नग, कम आया {} नग¦खरेदी बिलात तुटले {=1} नग, कमी आले {=2} नग¦On purchase bills: {=1} pcs broken, {=2} pcs short
+खरीद के किसी बिल में टूटा या कम आया माल नहीं लिखा है।¦खरेदीच्या कोणत्याही बिलात तुटलेला किंवा कमी आलेला माल लिहिलेला नाही.¦No purchase bill has broken or short goods written.
+रद्द या सुधार की कोई एंट्री नहीं है¦रद्द किंवा दुरुस्तीची एकही एंट्री नाही¦There are no cancelled or corrected entries
+जो गलत चढ़ा था और सुधारा गया¦जे चुकीचे चढले होते आणि दुरुस्त केले¦What was entered wrongly and corrected
+पहले {} ने चढ़ाया था¦आधी {=1} यांनी चढवले होते¦First entered by {=1}
+पहले किसने चढ़ाया, यह नहीं लिखा है¦आधी कोणी चढवले, हे लिहिलेले नाही¦Who first entered it is not written
+वजह: {}¦कारण: {=1}¦Reason: {=1}
+सुधारा {} ने¦दुरुस्त {=1} यांनी केले¦Corrected by {=1}
+दो बार चढ़ा माल देखना हो, तो "{}" पूछें।¦दोनदा चढलेला माल पाहायचा असेल, तर "{=1}" विचारा.¦To see goods entered twice, ask "{=1}".
+दो बार चढ़ा माल नहीं मिला¦दोनदा चढलेला माल सापडला नाही¦No goods entered twice were found
+एक ही बिल, या एक जैसे नग की शुरुआती एंट्री दो बार नहीं दिखी।¦एकच बिल, किंवा सारख्या नगांची सुरुवातीची एंट्री दोनदा दिसली नाही.¦No bill, or opening entry with the same quantity, was seen twice.
+{} जगह शक है, पक्का नहीं¦{=1} ठिकाणी शंका आहे, नक्की नाही¦{=1} places look doubtful, not certain
+एक ही बिल दो बार चढ़ा लगता है¦एकच बिल दोनदा चढल्यासारखे वाटते¦The same bill seems to be entered twice
+हाथ से एक ही एंट्री दो बार लगती है¦हाताने एकच एंट्री दोनदा झाल्यासारखी वाटते¦The same hand entry seems to be there twice
+शुरुआती स्टॉक में भी है और बाद में भी चढ़ा¦सुरुवातीच्या स्टॉकमध्येही आहे आणि नंतरही चढवला¦In opening stock and also entered later
+एक ही बिल में दो लाइन में है¦एकाच बिलात दोन ओळींमध्ये आहे¦On two lines of the same bill
+{} नग + {} नग, {}¦{=1} नग + {=2} नग, {=3}¦{=1} pcs + {=2} pcs, {=3}
+{} और हैं।¦आणखी {=1} आहेत.¦{=1} more.
+{}M: {}¦{=1}M: {2}¦{=1}M: {2}
+{}M, {}: {}¦{=1}M, {=2}: {3}¦{=1}M, {=2}: {3}
+क्या करें: असली बिल से मिलाएँ। दोनों सही हों तो कुछ न करें। गलत हो तो बिल आप खुद सुधारें।¦काय करावे: मूळ बिलाशी जुळवा. दोन्ही बरोबर असतील तर काही करू नका. चूक असेल तर बिल तुम्ही स्वतः दुरुस्त करा.¦What to do: compare with the actual bill. If both are right, do nothing. If it is wrong, correct the bill yourself.
+बिल की लिस्ट खोलो¦बिलांची यादी उघडा¦Open the bill list
+बिल नंबर लिखकर ढूँढें और असली बिल से मिलाएँ।¦बिल नंबर लिहून शोधा आणि मूळ बिलाशी जुळवा.¦Search by bill number and compare with the actual bill.
+आखिरी बिल: {}, {}, {}¦शेवटचे बिल: {=1}, {=2}, {=3}¦Last bill: {=1}, {=2}, {=3}
+आखिरी पेमेंट: {}, {}¦शेवटचे पेमेंट: {=1}, {=2}¦Last payment: {=1}, {=2}
+कोई आइटम किस गोदाम में रखा है, कितना स्टॉक है, MRP क्या है¦आयटम कोणत्या गोदामात आहे, किती स्टॉक आहे, MRP काय आहे¦Which godown an item is in, its stock and MRP
+कोई आइटम या माल किस पार्टी ने भेजा, किस बिल से आया¦आयटम किंवा माल कोणत्या पार्टीने पाठवला, कोणत्या बिलाने आला¦Which party sent an item, and on which bill
+कोई आइटम कब आया था¦आयटम कधी आला होता¦When an item came in
+कोई आइटम कब गया या किसको गया¦आयटम कधी गेला किंवा कोणाला गेला¦When an item went out, or to whom
+टूटे हुए या ब्रेकेज आइटम कितने और कौन से हैं¦तुटलेले आयटम किती आणि कोणते आहेत¦How many items are broken, and which
+गोदाम में आखिरी एंट्री किसने और कब की, आज क्या आया या गया¦गोदामात शेवटची एंट्री कोणी आणि कधी केली, आज काय आले किंवा गेले¦Who made the latest godown entry and when, what came or went today
+कौन सा माल दो बार चढ़ गया है, किसने चढ़ाया¦कोणता माल दोनदा चढला आहे, कोणी चढवला¦Which goods were entered twice, and by whom
+माल की एंट्री में गलती किसने की, क्या रद्द या सुधारा गया¦मालाच्या एंट्रीत चूक कोणी केली, काय रद्द किंवा दुरुस्त झाले¦Who made a stock entry mistake, what was cancelled or corrected`.trim().split('\n').filter(Boolean).map(function (l) { return l.split('¦').map(function (x) { return x.trim(); }); });
   var ex = {}, pat = [];
   T.forEach(function (r) {
     if (r[0].indexOf('{}') < 0) { ex[r[0]] = r; return; }

@@ -1,4 +1,4 @@
-// Help बटन (Update97 से 105): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
+// Help बटन (Update97 से 107): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
 // दो ताले: (1) server से सिर्फ़ GET (पढ़ना); POST सिर्फ़ दो: saveScreen() (किस स्क्रीन पर कौन सा बटन) और smart() (सवाल के शब्द समझना). दोनों किसी आंकड़े को नहीं छूते,
 //          (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं (पूरी खाली रो छोड़कर, वह भी मालिक-स्टाफ के दबाने पर).
 // नया बटन बने तो यहीं G में एक लाइन जोड़ें, या उस बटन की फ़ाइल से: window.TSC_HELP_ADD({ id, k, t, s, go, el, tip, own })
@@ -107,17 +107,17 @@
     '#tsch button{min-height:46px;border:0;border-radius:12px;padding:6px 14px;font:700 16px system-ui,sans-serif;cursor:pointer;color:#0F2A4A;background:#DBEAFE}#tsch header button{background:#fff}' +
     '#tsch .tsch-lg{display:flex;gap:6px;margin-top:6px}#tsch .tsch-lg button{min-height:36px;padding:2px 12px;font-size:14px;background:transparent;color:#fff;border:1.5px solid #fff}#tsch .tsch-lg button[aria-pressed=true]{background:#fff;color:#1D4ED8}#tsch-log{flex:1;overflow:auto;padding:14px}.tsch-m{background:#fff;border:1px solid #CBD5E1;border-radius:4px 14px 14px 14px;padding:10px 14px;margin:0 0 12px;overflow-wrap:anywhere}.tsch-m.me{margin-left:48px;background:#DBEAFE;border-radius:14px 4px 14px 14px}.tsch-m.bad{border:2px solid #991B1B;background:#FEF2F2;color:#991B1B;font-weight:600}' +
     '.tsch-m ol,.tsch-m ul{margin:6px 0;padding-left:22px}.tsch-m ul{list-style:disc outside}.tsch-m ol{list-style:decimal outside}.tsch-m li{display:list-item;margin:4px 0}.tsch-m p{margin:6px 0}.tsch-m .n{font-size:14px;color:#475569}#tsch .go{display:block;width:100%;margin-top:10px;background:#15803D;color:#fff}#tsch .al{display:block;width:100%;margin-top:8px;text-align:left}' +
-    '#tsch-ch{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}#tsch-ch button{flex:none;background:#fff;border:1px solid #1D4ED8;color:#1D4ED8;font-weight:600;font-size:15px}' +
+    '.tsch-it{border-left:4px solid #1D4ED8;padding:2px 0 2px 10px;margin:10px 0}.tsch-it b{display:block;font-size:16px}#tsch-ch{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}#tsch-ch button{flex:none;background:#fff;border:1px solid #1D4ED8;color:#1D4ED8;font-weight:600;font-size:15px}' +
     '#tsch form{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #CBD5E1}#tsch input{flex:1;min-width:0;height:48px;border:1.5px solid #94A3B8;border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:#0F172A}#tsch #tsch-mic{background:#B91C1C;color:#fff;padding:6px 12px}#tsch #tsch-mic.on{background:#15803D}#tsch form [type=submit]{background:#1D4ED8;color:#fff;padding:6px 12px}' +
     '#tsch-tip{position:fixed;left:10px;right:10px;top:calc(64px + env(safe-area-inset-top,0px));z-index:7900;max-width:560px;margin:auto;display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #B45309;border-radius:14px;padding:10px 12px;color:#451A03;font:600 16px/1.45 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}#tsch-tip span{flex:1}#tsch-tip button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#B45309;color:#fff;font:700 15px system-ui,sans-serif}' +
-    '.tsch-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#tsch-bar{padding:8px 0}.tsch-b{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1.5px solid #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font:700 15px system-ui,sans-serif;cursor:pointer}.tsch-b.new{border:3px dashed #15803D;background:#F0FDF4;color:#14532D}.tsch-mini{border:1px solid #94A3B8;border-radius:12px;padding:12px;background:#F8FAFC;margin:8px 0}.tsch-mini b{display:block;margin-bottom:8px}.tsch-mini i{display:block;height:11px;border-radius:6px;background:#CBD5E1;margin:8px 0}#tsch button:disabled{opacity:.6}@media print{#tsch-bar,body.tsch-pr nav.bottom-nav,body.tsch-pr header,body.tsch-pr #tsc-move,body.tsch-pr .flow-head button{display:none!important}}.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
+    '.tsch-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#tsch-bar{padding:8px 0}.tsch-b{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1.5px solid #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font:700 15px system-ui,sans-serif;cursor:pointer}.tsch-b.new{border:3px dashed #15803D;background:#F0FDF4;color:#14532D}.tsch-mini{border:1px solid #94A3B8;border-radius:12px;padding:12px;background:#F8FAFC;margin:8px 0}.tsch-mini b{display:block;margin-bottom:8px}.tsch-mini i{display:block;height:11px;border-radius:6px;background:#CBD5E1;margin:8px 0}#tsch button:disabled{opacity:.6}@media print{#tsch-bar,body.tsch-pr nav.bottom-nav,body.tsch-pr header,body.tsch-pr #tsc-move,body.tsch-pr .flow-head button{display:none!important}}.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}.product-row.tsch-glow,.product-card.tsch-glow{outline-offset:-4px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
   document.head.appendChild(css);
   var fab, box, log, inp, mic, last = 0, raw = '', cur = null;
   // ---- भाषा: जवाब हिंदी में बनता है, फिर help-lang.js की लिस्ट से मराठी / English. लिस्ट में न हो तो हिंदी ही दिखे ----
   var LK = 'tsc-help-lang', pickL = 'hi', ansL = 'hi', lp = null;
   try { pickL = localStorage.getItem(LK) || (localStorage.getItem('tsc-language') === 'mr' ? 'mr' : 'hi'); } catch (e) { /* */ }
   if (!/^(hi|mr|en)$/.test(pickL)) pickL = 'hi'; ansL = pickL;
-  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=106'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
+  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=107'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
   function tr(t) { var F = window.TSC_HELP_LANG; return ansL === 'hi' || !F ? t : F(String(t), ansL); }
   function langOf(t) { // सवाल की भाषा पहचानना; पक्का न हो तो ऊपर चुनी हुई
     var s = ' ' + t.toLowerCase().replace(/[?!.,।"]/g, ' ').replace(/\s+/g, ' ') + ' ';
@@ -165,10 +165,10 @@
     if (!box) return; var v = window.visualViewport, k = Math.max(0, innerHeight - v.height - v.offsetTop); box.style.bottom = k > 80 ? k + 'px' : ''; box.firstChild.style.maxHeight = k > 80 ? Math.round(v.height * 0.8) + 'px' : '';
   });
   function open() {
-    if (box) ansL = pickL; if (ansL !== 'hi' && !window.TSC_HELP_LANG && !lp) return needLang().then(open);
+    if (box) ansL = pickL; stock().catch(function () {}); if (ansL !== 'hi' && !window.TSC_HELP_LANG && !lp) return needLang().then(open);
     build(); box.classList.add('on'); half(true); clearTip();
     who().then(function () {
-      var list = me.own ? ['पार्टी के लेजर में फर्क कहाँ है?', 'Tally से मिलान में फर्क कहाँ है?', 'बैंक की कितनी एंट्री बाकी हैं?', 'GST में क्या अटका है?', '3B जनरेट करना है', 'कौन सी एंट्री गलत हेड में है?', '5000 की एंट्री कहाँ गई?', 'कोटेशन स्क्रीन पर प्रिंट बटन लगाओ', 'MRP कहाँ बदलेगी?'] : ['चालान कहाँ डालूँ?', 'कोटेशन कैसे बनेगा?', 'सेल बिल कहाँ बनेगा?', 'टूटा हुआ माल कहाँ लिखूँ?', 'गोदाम से गोदाम माल कैसे भेजूँ?', 'पर्ची की फोटो कहाँ डालूँ?'];
+      var list = me.own ? ['पार्टी के लेजर में फर्क कहाँ है?', 'Tally से मिलान में फर्क कहाँ है?', 'बैंक की कितनी एंट्री बाकी हैं?', 'GST में क्या अटका है?', '3B जनरेट करना है', 'कौन सी एंट्री गलत हेड में है?', '5000 की एंट्री कहाँ गई?', 'कोटेशन स्क्रीन पर प्रिंट बटन लगाओ', 'MRP कहाँ बदलेगी?', 'आखिरी एंट्री किसने की?', 'टूटे आइटम कितने हैं?', 'कौन सा माल दो बार चढ़ा?'] : ['चालान कहाँ डालूँ?', 'कोटेशन कैसे बनेगा?', 'सेल बिल कहाँ बनेगा?', 'टूटा हुआ माल कहाँ लिखूँ?', 'गोदाम से गोदाम माल कैसे भेजूँ?', 'पर्ची की फोटो कहाँ डालूँ?'];
       var ch = $('#tsch-ch'); ch.textContent = ''; list.forEach(function (x) { var b = mk('button', '', x); b.onclick = function () { ask(x, pickL); }; ch.appendChild(b); });
       if (!log.children.length) say([{ b: 'नमस्ते! क्या मदद करूँ?' }, me.own ? 'दिक्कत बताइए या पूछिए कि काम कहाँ होगा। मैं वहाँ तक ले जाऊँगा।' : 'पूछिए कि कौन सी एंट्री कहाँ होगी। किसी आइटम का स्टॉक या MRP भी पूछ सकते हैं।']);
     });
@@ -208,12 +208,13 @@
 
   function ask(text, lang) {
     var id = ++last, s = norm(text); ansL = lang || langOf(text); raw = text; box.classList.add('ask'); say(lang ? tr(text) : text, 'me');
-    return needLang().then(who).then(function () { if (id === last) return answer(s); }).catch(function (e) { say((e && e.message || 'जानकारी नहीं आई') + ' क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); });
+    return needLang().then(who).then(stock).then(function () { if (id === last) return answer(s); }).catch(function (e) { say((e && e.message || 'जानकारी नहीं आई') + ' क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); });
   }
   function answer(s) {
     var has = function (re) { return re.test(s); };
     if (has(/खरीद(ी)? ?(का )?(रेट|भाव|कीमत)|purchase rate|cost|लागत|मार्जिन|margin|खरेदी (दर|किंमत|भाव)|खरेदीचा (दर|भाव)|purchase price|buying (price|rate)/) && !me.own) return no('खरीद का रेट');
     if (has(/पुरानी स्क्रीन|स्क्रीन वापस|पहले जैसी स्क्रीन/) || has(/(बटन|बटण|button).*(लगा|लाव|जोड|हटा|निकाल|काढ|चाहिए|पाहिजे|दो )|(लगाओ|जोडो| add | put | remove | need ).*(बटन|button)/)) return me.own ? screenAsk(s) : no('स्क्रीन पर बटन लगाना');
+    var ml = maal(s); if (ml !== null) return ml;
     if (me.own) { var bk = bankTalk(s); if (bk) return bk; }
     var dikkat = has(/फर्क|फरक|अटक|दिक्कत|गलत|गडबड|क्यों|नहीं मिल|मिलान|बाकी|क्या है|problem|mismatch|चुक|चूक|अडक|difference|pending|stuck|wrong|error|काय आहे/);
     if (has(/tally|टैली|टेली|टॅली/)) return !me.own ? no('Tally का हिसाब') : dikkat ? tally(s) : guide(G.filter(function (g) { return g.id === 'tally'; })[0], OPEN.test(s) && !HOW.test(s));
@@ -228,7 +229,7 @@
       return say([{ b: 'माल कब टूटा?' }, pick('short', 'खरीद में ही टूटा या कम आया'), pick('damaged', 'बाद में गोदाम में टूटा')]);
     }
     var bg = null, top = 0, cs = canon(s), op = OPEN.test(s) && !HOW.test(s); G.forEach(function (g) { var n = hit(g, cs); if (!n) return; if (allowed(g)) n += 0.5; if (n > top) { top = n; bg = g; } });
-    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा|how many|how much/)) && w && !(bg && top > 6)) return item(w, false);
+    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा|how many|how much/)) && w && !(bg && top > 6)) return ix && !items(raw).l.length ? guide(G.filter(function (g) { return g.id === 'home'; })[0]) : item(w, false);
     if (!bg) bg = near(cs);
     if (bg && allowed(bg)) return guide(bg, op);
     if (bg) return bg.own ? no(bg.t) : say(bg.t + ' आपके login में नहीं है। क्या करें: यह काम मैनेजर या मालिक से करवाएँ।', 'bad');
@@ -244,19 +245,170 @@
   }
   // ---- समझ न आए तो Gemini से सिर्फ़ सवाल समझना. उसे सवाल और कामों के नाम जाते हैं (नंबर और पार्टी के नाम server पर हट जाते हैं); हिसाब कभी नहीं ----
   var DO = { bankwait: ['बैंक की बाकी एंट्री देखना, जिन पर मालिक की हाँ बाकी है', function (s) { return bankWait(s, true); }], bankask: ['सामने खुली बैंक एंट्री का पैसा किसका है या कहाँ से आया', function () { return askCur(); }], partychk: ['किसी पार्टी के लेजर में फर्क या दोहरी एंट्री ढूँढना', party], tallychk: ['Tally और ऐप के स्टॉक में फर्क ढूँढना', tally], gstchk: ['GST में कौन से बिल अटके हैं', gst], headchk: ['कौन सी एंट्री गलत हेड में चढ़ी है', function () { return heads(); }], findentry: ['अकाउंट की कोई एंट्री रकम या नाम से ढूँढना', entry] };
-  function act(id, s) { if (DO[id]) return me.own ? DO[id][1](s) : no(DO[id][0]); var g = G.filter(function (x) { return x.id === id; })[0]; return g && allowed(g) ? guide(g, OPEN.test(s) && !HOW.test(s)) : null; }
+  var MQ = { mwhere: ['कोई आइटम किस गोदाम में रखा है, कितना स्टॉक है, MRP क्या है', 'where'], mwho: ['कोई आइटम या माल किस पार्टी ने भेजा, किस बिल से आया', 'who'], mwhen: ['कोई आइटम कब आया था', 'when'], mout: ['कोई आइटम कब गया या किसको गया', 'out'], mdamage: ['टूटे हुए या ब्रेकेज आइटम कितने और कौन से हैं', 'damage'], mlast: ['गोदाम में आखिरी एंट्री किसने और कब की, आज क्या आया या गया', 'last'], mdup: ['कौन सा माल दो बार चढ़ गया है, किसने चढ़ाया', 'dup'], mfix: ['माल की एंट्री में गलती किसने की, क्या रद्द या सुधारा गया', 'fix'] };
+  Object.keys(MQ).forEach(function (k) { DO[k] = [MQ[k][0], function (s) { return maal(s, MQ[k][1]); }]; });
+  function act(id, s) { if (id === 'mwhere') return maal(s, 'where'); if (DO[id]) return me.own ? DO[id][1](s) : no(DO[id][0]); var g = G.filter(function (x) { return x.id === id; })[0]; return g && allowed(g) ? guide(g, OPEN.test(s) && !HOW.test(s)) : null; }
   function choose(l, s) { say([{ b: 'क्या आप इनमें से कुछ पूछ रहे हैं?' }].concat(l.map(function (x) { var b = mk('button', 'al', x[1]); b.onclick = function () { Promise.resolve(act(x[0], s)).catch(function (e) { say(e.message, 'bad'); }); }; return b; }), ['कोई भी न हो, तो दूसरे शब्दों में पूछें।'])); }
   function smart(s) {
     if (!me.own && !me.mgr) return lost(s);
-    var list = (me.own ? Object.keys(DO).map(function (k) { return [k, DO[k][0]]; }) : []).concat(G.filter(allowed).map(function (g) { return [g.id, g.t]; })), done = wait1('सवाल समझ रहा हूँ…'), id = last;
+    var list = (me.own ? Object.keys(DO) : ['mwhere']).map(function (k) { return [k, DO[k][0]]; }).concat(G.filter(allowed).map(function (g) { return [g.id, g.t]; })), done = wait1('सवाल समझ रहा हूँ…'), id = last;
     return window.fetch('/api/help/ask', { method: 'POST', headers: { Authorization: 'Bearer ' + token(), 'Content-Type': 'application/json' }, body: JSON.stringify({ q: raw.slice(0, 200), list: list }) }).then(function (r) { return r.ok ? r.json() : { down: true }; }, function () { return { down: true }; }).then(function (j) {
       done(); if (id !== last) return;
       if (j.full === 'day') return lost(s, 'AI की आज की लिमिट पूरी हो गई है। क्या करें: काम का सीधा नाम बोलें। बाकी Help पहले जैसा चलता रहेगा।');
       if (j.full) return lost(s, 'एक मिनट में बहुत सवाल हो गए। क्या करें: एक मिनट रुककर पूछें।');
+      hint = String(j.item || '');
       if (j.id) { var n = DO[j.id] ? DO[j.id][0] : (G.filter(function (g) { return g.id === j.id; })[0] || {}).t; if (!n) return lost(s); say([{ n: 'मैंने समझा: ' + n }]); return act(j.id, s); }
       var m = (j.maybe || []).map(function (x) { return [x, DO[x] ? DO[x][0] : (G.filter(function (g) { return g.id === x; })[0] || {}).t]; }).filter(function (x) { return x[1]; });
       return m.length ? choose(m, s) : lost(s);
     });
+  }
+
+  // ---- Update107: माल के सवाल (कहाँ है, किसने भेजा, कब आया, टूटा, आखिरी एंट्री, दो बार चढ़ा). जवाब ऐप के डेटा से, सिर्फ़ पढ़कर ----
+  var ix = null, memo = null, hint = '';
+  var RF = /^(k|ka|ki|ke|ko|ha|hai|hain|he|hy|h|ho|hua|hue|hui|kaha|kahan|kahaan|kha|khan|kidhar|kidar|rakh|rakha|rakhi|rakhe|ahai|pada|padi|kisne|kisna|kisni|kisn|kisse|kiska|kisko|kiske|kis|kab|aaya|aya|aai|ayi|aayi|aaye|aye|tha|thi|the|gaya|gayi|gaye|bheja|bheji|bheje|bhej|beja|bejha|bhejahai|diya|laya|maal|mal|item|items|product|products|stock|godown|godam|godaun|kitna|kitne|kitni|kitana|hamare|apna|apne|pass|paas|me|mein|mai|main|se|aur|ye|yeh|wo|woh|batao|bata|bato|dikhao|dikha|do|de|dena|last|lasttime|time|aakhri|akhri|entry|entries|kon|kaun|kaunsa|konsa|konse|kaunse|sa|si|where|is|are|was|were|who|sent|send|supplied|when|did|does|it|come|came|arrive|arrived|received|how|many|much|of|in|the|a|an|we|have|please|show|my|our|to|price|rate|mrp|available|piece|pieces|pcs|nag|nos|chahiye|chaiye|party|supplier|purchase|bill|sab|all|list|duplicate|twice|baar|damage|damaged|break|breakage|broken|brake|toota|tuta|tute|toote|tuti|galti|galati|mistake|wrong|chadaya|chadhaya|chadha|dala|dali|daala|kiya|kisi|kuch|kya|kyu|kyon|nahi|nhi|ab|abhi|aaj|kal|which|by|from|for|on|at|there|with|ahe|aahe|aahet|kuthe|kiti|kadhi|koni|kuna|pathavla|aala|ala|sold|gone|find|open|kholo|help|bhai|ji|balance|baki|baaki|payment|ledger|account|hisab|i|u|you|bro|sir|made|make|makes|entered|enter|recorded|added|give|tell|any|this|that|been|has|had|broke|hand)$/;
+  var HF = /^(किसने|किसकी|किसका|किसको|किससे|किसी|कब|आया|आई|आए|आये|था|थी|थे|गया|गई|गए|भेजा|भेजी|भेजे|दिया|लाया|माल|रखा|रखी|रखे|पडा|पडी|पडे|मिलेगा|कौन|कौनसा|कौनसे|सा|सी|बार|दो|एक|ही|चढाया|चढाई|चढा|चढी|डाला|डाली|किया|की|थीं|ये|यह|वो|वह|टूटा|टूटे|टूटी|ब्रेक|ब्रेकेज|आखिरी|लास्ट|टाइम|एंट्री|गलती|गलत|आज|कल|परसों|सब|सारे|लिस्ट|पार्टी|सप्लायर|बिल|ने|तो|भी|जो|कहा|किधर|कुछ|आला|आली|आले|कधी|कोणी|पाठवला|पाठवले|पाठवली|कुठून|इस|उस|इसका|उसका|अपने|अपना|बिका|बिके|निकला|वाला|वाले|वाली|दोनदा|चढला|चढले|चूक|केली|केला|कोणता|कोणती|कोणते|तुटला|तुटलेला|तुटलेले|शेवटची|शेवटचा|आणि|मध्ये)$/;
+  function toks(t) { return String(t).toLowerCase().normalize('NFC').replace(/़/g, '').split(/[^a-z0-9\u0900-\u0963\u0970-\u097f.\/]+/).map(function (w) { return w.replace(/^[.\/]+|[.\/]+$/g, ''); }).filter(Boolean); }
+  // नाम में छोटे शब्द: U.C. = under counter वगैरह. खोज में दोनों तरह से मिलें
+  var AB = [[/\bu\.? ?c\b\.?/g, 'under counter'], [/\bw\.? ?b\b\.?/g, 'wash basin'], [/\bw\.? ?h\b\.?/g, 'wall hung'], [/\bo\.? ?p\b\.?/g, 'one piece'], [/\bt\.? ?t\b\.?/g, 'table top'], [/\bw\.? ?c\b\.?/g, 'commode'], [/\bewc\b/g, 'ewc commode'], [/\bltr?\b/g, 'ltr litre']];
+  function full(t) { t = String(t).toLowerCase(); var x = t; AB.forEach(function (a) { x = x.replace(a[0], ' ' + a[1] + ' '); }); return x === t ? t : t + ' | ' + x; }
+  var VS = { 'ा': 'a', 'ि': 'i', 'ी': 'i', 'ु': 'u', 'ू': 'u', 'े': 'e', 'ै': 'a', 'ॅ': 'a', 'ो': 'o', 'ौ': 'o', 'ॉ': 'o', 'अ': 'a', 'आ': 'a', 'ॲ': 'a', 'इ': 'i', 'ई': 'i', 'उ': 'u', 'ऊ': 'u', 'ए': 'e', 'ऐ': 'a', 'ओ': 'o', 'औ': 'o', 'ऑ': 'o' };
+  function sound(w) { // छोटे नाम (बिब, कॉक, पाइप) के लिए स्वर के साथ आवाज़
+    return w.toLowerCase().replace(/ph/g, 'f').replace(/([bdgjkst])h/g, '$1').replace(/ck|q/g, 'k').replace(/ch/g, '1').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k').replace(/1/g, 'c').replace(/z/g, 'j').replace(/w/g, 'v').replace(/e$/, '').replace(/[\u0900-\u097f]/g, function (c) { return VS[c] || bone(c); }).replace(/ai|ay/g, 'i').replace(/ee|y/g, 'i').replace(/oo/g, 'u').replace(/au|o|e/g, 'a').replace(/(.)\1+/g, '$1');
+  }
+  function soft(w) { return bone(w.replace(/c(?=[eiy])/g, 's').replace(/tu(?=r)/g, 'chu')); }
+  function lev(a, b, m) { if (Math.abs(a.length - b.length) > m) return m + 1; var p = [], i, j; for (j = 0; j <= b.length; j++) p[j] = j; for (i = 1; i <= a.length; i++) { var d = p[0], lo; p[0] = lo = i; for (j = 1; j <= b.length; j++) { var x = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, d + (a[i - 1] === b[j - 1] ? 0 : 1)); d = x; if (p[j] < lo) lo = p[j]; } if (lo > m) return m + 1; } return p[b.length]; }
+  function stock() {
+    if (ix && Date.now() - ix.t < 60000) return Promise.resolve(ix);
+    return read('/api/snapshot?lite=1').then(function (d) {
+      var P = (d.products || []).filter(function (p) { return p.is_active !== false; }), g = {}, bal = {}, V = {};
+      (d.godowns || []).forEach(function (x) { g[x.id] = x.name; }); (d.balances || []).forEach(function (b) { if (Number(b.quantity)) (bal[b.product_id] = bal[b.product_id] || []).push([b.godown_id, Number(b.quantity)]); });
+      P.forEach(function (p, i) { var n = toks(full(p.name) + ' ' + (p.size || '')), c = toks(p.code || ''), seen = {}; n.concat(c).concat(n.slice(1).map(function (w, k) { return n[k].length > 2 && w.length > 2 ? n[k] + w : ''; })).concat([toks(p.code || '').join('')]).forEach(function (w) { if (w && !seen[w]) { seen[w] = 1; (Object.prototype.hasOwnProperty.call(V, w) ? V[w] : V[w] = []).push(i); } }); });
+      return ix = { t: Date.now(), P: P, g: g, bal: bal, V: V, K: Object.keys(V).map(function (w) { return { w: w, b: /^\d/.test(w) ? '' : bone(w), s: /^\d/.test(w) ? '' : soft(w), v: /^\d/.test(w) ? '' : sound(w) }; }) };
+    }, function () { return ix; });
+  }
+  function qty(p) { return (ix.bal[p.id] || []).reduce(function (a, x) { return a + x[1]; }, 0); }
+  function content(t) { return toks(t.replace(/\b(do|2|dono)\s*ba+r\b|(दो|2|दोन)\s*(बार|वेळा)/gi, ' ')).map(function (w) { return w.length > 5 && LRE.test(w) ? w.replace(LR1, function (x) { return LET[x]; }) : w; }).filter(function (w) { return !RF.test(w) && !HF.test(w) && (/^\d/.test(w) || !FILL.test(w)) && (w.length > 2 || /\d/.test(w)); }); }
+  function items(text) { // नाम की टूटी-फूटी स्पेलिंग से आइटम. लौटाता है {l: आइटम, sure: कितना पक्का}
+    var q = content(text); if (!q.length || !ix) return { l: [], sure: 0, q: q };
+    var N = ix.P.length, sc = {}, ct = {}, all = 0, key = false;
+    q.forEach(function (w) {
+      var num = /^\d/.test(w), dev = /[\u0900-\u097f]/.test(w), wb = num ? '' : bone(w), ws = dev ? wb : soft(w), wv = num ? '' : sound(w), best = {}, top = 0, df = {};
+      ix.K.forEach(function (k) {
+        var m = 0; if (k.w === w) m = 1; else if (!num && !/^\d/.test(k.w)) {
+          if (!dev && w.length > 3 && k.w.length > 3) { var L = w.length > 6 ? 2 : 1, e = lev(w, k.w, L); if (e <= L) m = e === 1 ? 0.85 : 0.72; else if (w.length > 4 && (k.w.indexOf(w) === 0 || (w.indexOf(k.w) === 0 && k.w.length > 4))) m = 0.75; }
+          if (wv.length > 1 && wv === k.v) m = Math.max(m, 0.86);
+          if (wb.length > 2 && (wb === k.b || ws === k.s)) m = Math.max(m, 0.8); else if (dev && wb.length === 2 && wb === k.b && k.w.length < 6) m = 0.6;
+        }
+        if (m) { top = Math.max(top, m); ix.V[k.w].forEach(function (i) { if (!(best[i] >= m)) best[i] = m; }); }
+      });
+      var ids = Object.keys(best).filter(function (i) { return best[i] >= top - 0.14; }), idf = Math.log((N + 1) / (ids.length || 0.5)) * (num ? 0.5 : 1); all += Math.max(idf, 0.1);
+      if (ids.length && !num) key = true; ids.forEach(function (i) { sc[i] = (sc[i] || 0) + Math.max(idf, 0.1) * best[i]; ct[i] = (ct[i] || 0) + 1; });
+    });
+    if (!key) return { l: [], sure: 0, q: q };
+    var o = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; }), mx = sc[o[0]] || 0;
+    var near1 = o.filter(function (i) { return sc[i] >= mx * 0.93; }), mc = Math.max.apply(null, near1.map(function (i) { return ct[i]; }));
+    var l = near1.filter(function (i) { return ct[i] === mc; }).map(function (i) { return ix.P[i]; }).sort(function (a, b) { return qty(b) - qty(a) || a.name.length - b.name.length; });
+    return { l: l, sure: mx / all, q: q };
+  }
+  function intent(s) { // सवाल किस तरह का है; रोमन में शब्द टूटे हों ("ka ha") तो जोड़कर भी देखो
+    var z = s.replace(/[^a-z0-9\u0900-\u097f]/g, ''), h = function (r) { return r.test(s); }, j = function (r) { return r.test(z); };
+    if (h(/(दो|2|दोन) ?(बार|दफा|वेळा|दा)|डबल (एंट्री|चढ|माल)|डुप्लीकेट|डुप्लिकेट|twice|duplicate|double (entry|entries|chad)/) || j(/(do|2)ba+r/)) return 'dup';
+    if (h(/गलती.*(किसन|किसकी|कौन)|(चूक|चुक).*कोणी|(किसन|कोणी).*(गलती|गलत|चूक)|who .*(mistake|wrong)/) || j(/(galti|galati).*(kisn|kiski)|kisn[aei].*(galti|galat)/)) return 'fix';
+    if ((h(/टूट|तुट|फूट|ब्रेक|डैमेज|damage|break|broken|brake|toot|tut[aei]/)) && (h(/कितन|किती|कौन|किस|कोणत|लिस्ट|दिखा|दाखव|सब|how many|which|what|list|show|report|kitn|kaun|kon|dikha/))) return 'damage';
+    if ((h(/आखिरी|आखरी|लास्ट|शेवट|पिछली|सबसे बाद|ताजा|last|latest|recent|aakhri|akhri/) && h(/एंट्री|entry|entries|चढ|माल|maal|stock|स्टॉक|गोदाम|godown|godam/)) || (h(/किसने|कोणी|who|kisne|kisna/) && h(/एंट्री|entry|entries|चढाय|चढाई|chadha|chada/)) || (h(/ (आज|कल|परसों|today|yesterday|aaj|kal|काल) /) && h(/माल|maal|stock|स्टॉक|एंट्री|entry/) && h(/आया|आई|आए|आला|गया|गेला|चढ|aaya|aya|gaya|came|entry|एंट्री/))) return 'last';
+    if (h(/(किसन|किस पार्टी|किस सप्लायर|कोणी|कोणत्या पार्टी).*(भेज|दिया|लाया|पाठव|आया|आला)|किससे (आया|लिया|मंगा|खरीद)|कहाँ से (आया|लिया|मंगा|खरीद)|कहां से (आया|लिया|मंगा|खरीद)|कुठून (आला|आणल)|who (sent|supplied|gave)|(sent|supplied) by|supplier of|from whom|where .*come from/) || j(/kisn?[aeiy]?(party)?(ne|na)?(se)?(bh?ej|diya|laya|aa?ya|mang)|kaha+n?se(aa?y|liy|mang)/)) return 'who';
+    if (h(/कब.*(गया|गई|बिका|बिकी|निकल)|किसको (दिया|बेचा|भेजा|गया)|कधी.*गेल|sold to|when .*(sold|go out|went)/) || j(/kab(ga?y|bik)|kisko(diya|bech|bhej)/)) return 'out';
+    if (h(/कब.*(आया|आई|आए|आये|मंगा|खरीद|चढ)|(कधी|केव्हा).*(आल|आणल)|when .*(come|came|arrive|received|bought)|आया कब/) || j(/kab(aa?y|aay|aai|mang|li|chad)|aa?yakab/)) return 'when';
+    if (h(/कहाँ|कहां|किधर|कुठे|कुठं|where|रखा|रखी|ठेवल|कितन|किती|how many|how much|स्टॉक|stock|एमआरपी|mrp|रेट|rate|भाव|कीमत|price|किंमत|बचा|है क्या|available/) || j(/kaha|kidha?r|rakh|kitn|kuthe|kiti/)) return 'where';
+    return '';
+  }
+  function when(d) { try { return new Date(d).toLocaleString('en-GB', { timeZone: 'Asia/Kolkata', day: '2-digit', month: '2-digit', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }).replace(',', '').toUpperCase(); } catch (e) { return ago(d); } }
+  function kind1(x) { return /^(रद्द|सुधार)/.test(x.ref || '') ? 'पुरानी एंट्री रद्द हुई' : KT[x.t] || x.t; }
+  function gname(i) { return (ix && ix.g[i]) || 'गोदाम ' + i; }
+  function card(t, l, p) { var d = mk('div'); d.className = 'tsch-it'; d.appendChild(mk('b', 'raw', t)); l.forEach(function (x) { if (x) d.appendChild(mk('div', '', x)); }); if (p) d.appendChild(small(p)); return d; }
+  function home() { return { n: 'Help ने कुछ नहीं बदला। जवाब सीधे आपके ऐप से पढ़ा।' }; }
+  function small(p) { var b = showBtn(p); b.className = 'al'; return b; }
+  function showBtn(p) { return goBtn('स्क्रीन पर दिखाओ', function () { leave(function () { if (PAGE) run({ id: 'item', find: p.name, go: [NAV.home], tip: 'यह रहा वह आइटम।' }); else showItem(p); }); }); }
+  function showItem(p) { // Help खुला रहे और पीछे वही आइटम चमके
+    clearTip(); press(NAV.home());
+    return sleep(200).then(function un() { var b = $('.flow-head button'); if (b && !$('[data-testid=flow-in]')) { press(b); return sleep(200).then(un); } return wait(q1('input[aria-label="Search Products"]'), 4000); }).then(function (e) {
+      if (!e) return; type(e, p.name); shown = p.name; var n = p.name.replace(/\s+/g, ' ').trim();
+      return wait(function () { return all('.product-row,.product-card').filter(function (r) { return txt(r).indexOf(n) >= 0; })[0]; }, 3500).then(function (r) { if (r && box.classList.contains('on')) glow(r); });
+    });
+  }
+  var shown = ''; // पिछले सवाल का आइटम पीछे अटका न रहे
+  function unshow() { var e = shown && !PAGE && $('input[aria-label="Search Products"]'); if (e && e.value === shown) type(e, ''); shown = ''; clearTip(); }
+  function auto(l) { if (l.length < 5 && !PAGE && !typed && !$('.modal-backdrop') && !($('.flow-head button') && !$('[data-testid=flow-in]'))) showItem(l[0]); } // भरने वाली स्क्रीन खुली हो तो खुद न हटाओ
+  function places(p) { var b = (ix.bal[p.id] || []).slice().sort(function (a, c) { return c[1] - a[1]; }); return b.length ? b.map(function (x) { return gname(x[0]) + ': ' + nag(x[1]) + ' नग'; }) : ['किसी गोदाम में नहीं है, 0 नग']; }
+  function whichItem(l, kind) { var more = l.length - 6; say([{ b: 'इनमें से कौन सा आइटम?' }].concat(l.slice(0, 6).map(function (p) { var b = mk('button', 'al raw', p.name); b.onclick = function () { Promise.resolve(tell(kind, [p])).catch(function (e) { say(e.message, 'bad'); }); }; return b; }), more > 0 ? [{ n: more + ' और आइटम भी मिलते हैं। पूरा नाम लिखेंगे तो सीधा जवाब आएगा।' }] : [])); }
+  function src(r) { return r.party ? r.party + ', बिल ' + r.no : r.t === 'OPENING_STOCK' ? 'शुरुआती स्टॉक में चढ़ा, पार्टी नहीं लिखी' : r.ref && r.ref !== 'Local HTTP Sync' ? 'पर्ची: ' + r.ref : 'पार्टी नहीं लिखी'; }
+  function tell(kind, l) {
+    memo = { t: Date.now(), l: l }; unshow();
+    if (kind === 'where') {
+      var sh = l.slice(0, 5), q = sh.length < l.length; auto(l);
+      return say([{ b: l.length === 1 ? 'माल यहाँ है' : l.length + ' आइटम मिले' }].concat(sh.map(function (p) { return card(p.name, places(p).concat(Number(p.mrp) ? 'MRP ' + inr(p.mrp) : 'MRP नहीं डली है'), l.length > 1 && p); }), q ? [(l.length - 5) + ' और आइटम भी मिलते हैं। पूरा नाम लिखेंगे तो सीधा जवाब आएगा।'] : [], l.length === 1 ? [showBtn(l[0])] : [], [home()]));
+    }
+    if (!me.own) return no('माल किसने भेजा और कब आया, यह');
+    if (l.length > 4) return whichItem(l, kind);
+    return read('/api/help/maal?what=item&ids=' + l.map(function (p) { return p.id; }).join(',')).then(function (j) {
+      var out = kind === 'out', any = false, cards = l.map(function (p) {
+        var r = (j.rows || []).filter(function (x) { return x.p === p.id && (out ? x.t === 'outward' || /damage/i.test(x.t) : x.t === 'inward' || x.t === 'OPENING_STOCK'); }), ok = r.filter(function (x) { return !x.gone && !x.rev; }), no1 = r.length - ok.length; if (ok.length) any = true;
+        var L = []; ok.slice(0, 4).forEach(function (x) {
+          L.push(out ? nag(x.q) + ' नग गए: ' + (x.ref || 'वजह नहीं लिखी') : x.party ? x.party + ' ने ' + nag(x.q) + ' नग भेजे, बिल ' + x.no : nag(x.q) + ' नग: ' + src(x));
+          if (!out && x.bd) L.push('बिल की तारीख ' + ago(x.bd)); L.push(gname(x.g) + ' में ' + when(x.at) + ' को ' + (out ? 'निकाला' : 'चढ़ाया') + (x.by ? ', ' + x.by + ' ने' : ''));
+        });
+        if (!ok.length) L.push(out ? 'इसके जाने की कोई एंट्री नहीं है।' : 'इसके आने की कोई एंट्री नहीं है।'); if (ok.length > 4) L.push((ok.length - 4) + ' और पुरानी एंट्री हैं।'); if (no1 && !out) L.push(no1 + ' एंट्री बाद में रद्द हुई, वह यहाँ नहीं गिनी।');
+        return card(p.name, L, l.length > 1 && p);
+      });
+      auto(l); say([{ b: out ? 'यह माल कब गया' : kind === 'who' ? 'यह माल किसने भेजा' : 'यह माल कब आया' }].concat(cards, !out && any ? [{ n: 'चढ़ाने की तारीख ऐप में एंट्री की तारीख है। माल असल में बिल की तारीख के आसपास आया होगा।' }] : [], l.length === 1 ? [showBtn(l[0])] : [], [home()]));
+    });
+  }
+  var KT = { inward: 'माल आया', OPENING_STOCK: 'शुरुआती स्टॉक', outward: 'माल गया', transfer: 'गोदाम बदला', DAMAGED: 'टूटा माल' };
+  function day(n) { var d = new Date(Date.now() + 19800000 - n * 86400000); return d.toISOString().slice(0, 10); }
+  function maalAll(kind, s, l) { // पूरे गोदाम के सवाल
+    unshow();
+    if (!me.own) return no({ last: 'एंट्री किसने की, यह', dup: 'दोहरी एंट्री की जाँच', fix: 'गलती और सुधार की लिस्ट', damage: 'टूटे माल की लिस्ट' }[kind]);
+    var ids = (l || []).slice(0, 8).map(function (p) { return p.id; }), add = ids.length ? '&ids=' + ids.join(',') : '';
+    if (kind === 'last') {
+      if (ids.length) return tell('when', l.slice(0, 4));
+      var dn = / (आज|today|aaj) /.test(s) ? 0 : / (कल|काल|yesterday|kal) /.test(s) ? 1 : / (परसों|परवा|parso) /.test(s) ? 2 : -1, gd = Object.keys(ix ? ix.g : {}).filter(function (i) { var f = ix.g[i].toLowerCase().split(/\s+/)[0]; return toks(s).some(function (w) { return w === f || (f.length > 3 && bone(f).length > 2 && bone(w).indexOf(bone(f)) === 0) || (w.length > 4 && f.length > 4 && lev(w, f, 1) < 2); }); }), dir = /गया|गेला|gaya|sent out|outward/.test(s) ? 'out' : /आया|आला|aaya|aya|came/.test(s) ? 'in' : '';
+      return read('/api/help/maal?what=last' + (dn >= 0 ? '&from=' + day(dn) + '&to=' + day(dn) : '') + (gd.length === 1 ? '&g=' + gd[0] : '') + (dir ? '&dir=' + dir : '')).then(function (j) {
+        var r = j.rows || [], sh = r.slice(0, dn >= 0 ? 10 : 5), dw = ['आज', 'कल', 'परसों'][dn];
+        if (!r.length) return say([{ b: dw ? dw + ' की कोई एंट्री नहीं है' : 'कोई एंट्री नहीं मिली' }, home()]);
+        say([{ b: dw ? dw + ' की ' + j.total + ' एंट्री' : 'आखिरी एंट्री' }].concat(sh.map(function (x) { return card(when(x.at), [kind1(x) + ': ' + (x.g2 ? gname(x.g) + ' से ' + gname(x.g2) : gname(x.g)), x.by ? 'एंट्री ' + x.by + ' ने की' : 'एंट्री करने वाले का नाम नहीं है', x.n === 1 ? (x.names || [])[0] + ', ' + nag(x.q) + ' नग' : x.n + ' आइटम, ' + nag(x.q) + ' नग', x.t === 'inward' || x.t === 'OPENING_STOCK' ? src(x) : x.ref ? 'लिखा है: ' + x.ref : '']); }), j.total > sh.length ? [(j.total - sh.length) + ' और एंट्री हैं।'] : [], [goSay('पूरी History खोलो', { id: 'history', go: [NAV.history], tip: 'यहाँ आने-जाने की पूरी लिस्ट है।' }), home()]));
+      });
+    }
+    var done = wait1('एंट्री देख रहा हूँ…');
+    return read('/api/help/maal?what=' + kind + add).then(function (j) {
+      done(); var r = j.rows || [];
+      if (kind === 'damage') {
+        var B = j.bills || [], sum = function (a, k) { return a.reduce(function (t, x) { return t + Number(x[k] || 0); }, 0); }, g = {}; r.forEach(function (x) { (g[x.name] = g[x.name] || []).push(x); });
+        var gn = Object.keys(g).sort(function (a, b) { return sum(g[b], 'q') - sum(g[a], 'q'); });
+        if (!r.length && !B.length) return say([{ b: 'टूटे माल की कोई एंट्री नहीं है' }, 'माल टूटा है पर यहाँ नहीं दिखता, तो उसकी एंट्री अभी हुई नहीं है।', goSay('टूटा माल कहाँ लिखूँ?', { id: 'damaged', go: [NAV.home], el: btn(/Damaged|खराब|ख़राब|टूटा|damage/i), tip: 'यह चमकता बटन दबाएँ, फिर आइटम और टूटे हुए नग भरें।' }), home()]);
+        return say([{ b: 'टूटा माल' }, r.length ? 'गोदाम में टूटा: ' + gn.length + ' आइटम, ' + nag(sum(r, 'q')) + ' नग' : 'गोदाम में टूटे माल की कोई एंट्री नहीं है।'].concat(gn.slice(0, 8).map(function (n) { return card(n, [nag(sum(g[n], 'q')) + ' नग टूटे'].concat(g[n].slice(0, 2).map(function (x) { return gname(x.g) + ' में ' + when(x.at) + ' को लिखा' + (x.by ? ', ' + x.by + ' ने' : ''); }), g[n][0].ref ? 'लिखा है: ' + g[n][0].ref : '')); }), [B.length ? 'खरीद के बिल में टूटा ' + nag(sum(B, 'q')) + ' नग, कम आया ' + nag(sum(B, 'short')) + ' नग' : 'खरीद के किसी बिल में टूटा या कम आया माल नहीं लिखा है।'], B.slice(0, 8).map(function (x) { return card(x.name, [Number(x.q) ? nag(x.q) + ' नग टूटे' : '', Number(x.short) ? nag(x.short) + ' नग कम आए' : '', x.party + ', बिल ' + x.no]); }), [home()]));
+      }
+      if (kind === 'fix') {
+        if (!r.length) return say([{ b: 'रद्द या सुधार की कोई एंट्री नहीं है' }, home()]);
+        return say([{ b: 'जो गलत चढ़ा था और सुधारा गया' }].concat(r.slice(0, 6).map(function (x) { return card(when(x.at), [x.no ? x.party + ', बिल ' + x.no : 'लिखा है: ' + x.ref, x.n === 1 ? (x.names || [])[0] + ', ' + nag(x.q) + ' नग' : x.n + ' आइटम, ' + nag(x.q) + ' नग', x.by ? 'पहले ' + x.by + ' ने चढ़ाया था' : 'पहले किसने चढ़ाया, यह नहीं लिखा है', x.why ? 'वजह: ' + x.why : '', x.fixer ? 'सुधारा ' + x.fixer + ' ने' : '']); }), ['दो बार चढ़ा माल देखना हो, तो "दो बार क्या चढ़ा" पूछें।', home()]));
+      }
+      if (!r.length) return say([{ b: 'दो बार चढ़ा माल नहीं मिला' }, 'एक ही बिल, या एक जैसे नग की शुरुआती एंट्री दो बार नहीं दिखी।', home()]);
+      var W = { twice: 'एक ही बिल दो बार चढ़ा लगता है', hand: 'हाथ से एक ही एंट्री दो बार लगती है', open: 'शुरुआती स्टॉक में भी है और बाद में भी चढ़ा', line: 'एक ही बिल में दो लाइन में है' };
+      say([{ b: j.total + ' जगह शक है, पक्का नहीं' }].concat(r.slice(0, 8).map(function (x) { return card(x.name, [W[x.kind], nag(x.q) + ' नग + ' + nag(x.q) + ' नग, ' + gname(x.a.g)].concat(x.kind === 'line' ? [src(x.a), when(x.a.at) + ' को चढ़ाया' + (x.a.by ? ', ' + x.a.by + ' ने' : '')] : [x.a, x.b].map(function (e) { return when(e.at) + (e.by ? ', ' + e.by : '') + ': ' + src(e); }))); }), j.total > 8 ? [(j.total - 8) + ' और हैं।'] : [], ['क्या करें: असली बिल से मिलाएँ। दोनों सही हों तो कुछ न करें। गलत हो तो बिल आप खुद सुधारें।', goSay('बिल की लिस्ट खोलो', { id: 'register', go: IN.concat(tile(/Purchase रजिस्टर/)), tip: 'बिल नंबर लिखकर ढूँढें और असली बिल से मिलाएँ।' }), home()]));
+    }, function (e) { done(); throw e; });
+  }
+  function maal(s, force) { // माल का सवाल हो तो यहीं जवाब, नहीं तो null
+    if (!ix) return null; var k = force || intent(s), cs = canon(s), w = null;
+    if (!force) {
+      if (/बैंक|bank|icici|mgb|udaan|उडान|पेमेंट|payment|पैसा|पैसे|paisa|जीएसटी|gst| 2b|3b|tally|टैली|टेली|लेजर|ledger|हेड| head |बदल|change|update|edit|सुधारना|बटन|button|बटण|खर्च|कर दो|करो |कर द्या|kar do|karo /.test(cs) || /कैसे|कसे|कसं|कशी| how (do|to|can)|kaise/.test(s)) return null;
+      if (/(डालूँ|डालू|डालना|डालनी|डालें|लिखूँ|लिखू|लिखना|चढाऊँ|चढाना|करूँ|करू|बनाऊँ|बनेगा|बनेगी|होगी|होगा|टाकू|टाकाय|भेजूँ|भेजू|बनव)/.test(s)) return null;
+      if (/पार्टी|party/.test(s) && !/किस पार्टी|कोणत्या पार्टी|kis party|which party/.test(s)) return null;
+    }
+    var it = items(raw); if (!it.l.length && hint) it = items(hint); hint = '';
+    if (k === 'damage' || k === 'dup' || k === 'last' || k === 'fix') return maalAll(k, s, it.sure >= 0.6 && (force || it.q.length) ? it.l : []);
+    if (!it.q.length && memo && Date.now() - memo.t < 300000 && k && k !== 'where') return tell(k, memo.l); // "और कब आया?" : वही पिछला आइटम
+    if (!it.l.length || it.sure < (force ? 0.35 : k ? 0.5 : 0.8)) return force ? say([{ b: 'किस आइटम की बात है?' }, 'इस नाम का आइटम ऐप में नहीं मिला। क्या करें: आइटम का नाम या कोड थोड़ा बदलकर लिखें।']) : null;
+    if (!force) { var gk = G.some(function (g) { return hit(g, cs) > 2; }); if (gk && (!k || it.q.every(function (x) { return G.some(function (g) { return g.k.some(function (y) { return canon(norm(y)).indexOf(canon(' ' + x + ' ').trim()) >= 0; }); }); }))) return null; }
+    return tell(k || 'where', it.l);
   }
 
   // ---- बैंक की बाकी एंट्री (सिर्फ़ मालिक, सिर्फ़ पढ़ना) ----
@@ -366,7 +518,7 @@
   }
   var PFILL = /^(पार्टी|party|लेजर|ledger|फर्क|फरक|गलती|गडबड|दिक्कत|कहाँ|कहां|क्यों|हिसाब|खाता|खाते|बाकी|बकाया|उधार|देना|लेना|मिल|नहीं|रहा|रही|आ|हो|गई|गया|देखो|देखना|जाँच|चेक|check|कोई|किस|क्यूँ|एंट्री|difference|where|wrong|in|of|the|खात्यात|खात्याचा|पार्टीच्या|लेजरमध्ये|कुठे|चूक|balance|statement|काय|इथे)$/;
   function party(s) {
-    var ws = s.trim().split(' ').filter(function (w) { return w && !PFILL.test(w) && !FILL.test(w) && bone(w).length > 1; });
+    var ws = s.trim().split(' ').filter(function (w) { return w && !PFILL.test(w) && !FILL.test(w) && !RF.test(w) && bone(w).length > 1; });
     var get = parties ? Promise.resolve(parties) : Promise.all(['current', 'last'].map(function (t) { return read('/api/parties?tab=' + t + '&q='); })).then(function (r) { var seen = {}; parties = []; r.forEach(function (x, i) { (x.rows || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; p.tab = i ? 'last' : 'current'; parties.push(p); } }); }); setTimeout(function () { parties = null; }, 60000); return parties; });
     var op = OPEN.test(s) && !HOW.test(s) && !/फर्क|फरक|अटक|गलत|चुक|चूक|दिक्कत|difference|wrong/.test(s);
     if (!ws.length && op) return leave(function () { run({ id: 'plist', go: [NAV.party], tip: 'यहाँ पार्टी का नाम ढूँढकर उस पर दबाएँ।' }); });
@@ -380,6 +532,7 @@
       say([{ b: 'इनमें से कौन सी पार्टी?' }].concat(top.slice(0, 6).map(function (x) { var b = mk('button', 'al', x.p.name); b.onclick = function () { see(x.p).catch(function () { say('लेजर नहीं आया। क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); }); }; return b; })));
     });
   }
+  function lastOf(rows, bill) { var r = rows.filter(function (x) { return bill ? x.is_bill : x.type === 'PAYMENT'; }).sort(function (a, b) { return String(a.d) < String(b.d) ? 1 : -1; })[0]; return r ? (bill ? 'आखिरी बिल: ' + r.ref + ', ' : 'आखिरी पेमेंट: ') + ago(r.d) + ', ' + inr(Math.abs(Number(r.plus) - Number(r.minus))) : null; }
   function check(p) {
     return read('/api/parties/khata?id=' + encodeURIComponent(p.id)).then(function (k) {
       var rows = (k.rows || []).filter(function (r) { return Number(r.plus) || Number(r.minus); }), seen = {}, dup = [], out = [], refs = [];
@@ -392,7 +545,7 @@
       if (dup.length > 5) out.push('ऐसी ' + (dup.length - 5) + ' और जोड़ी हैं।');
       if (!k.has_opening) out.push('1 अप्रैल 2026 की शुरुआती बाकी (opening) नहीं चढ़ी है। पार्टी से फर्क इसी वजह से भी आ सकता है।');
       var bal = Number(k.balance || 0), sum = dup.reduce(function (a, d) { return a + d[2]; }, 0);
-      say([{ b: p.name }, 'ऐप में बाकी: ' + inr(Math.abs(bal)) + (bal < 0 ? ' (हमारा पैसा उनके पास ज़्यादा है)' : ''), out.length ? { ul: out } : 'दोहरी एंट्री नहीं मिली और opening चढ़ी हुई है। फिर भी फर्क हो, तो पार्टी का स्टेटमेंट लेकर इसी पन्ने पर मिलान करें।',
+      say([{ b: p.name }, 'ऐप में बाकी: ' + inr(Math.abs(bal)) + (bal < 0 ? ' (हमारा पैसा उनके पास ज़्यादा है)' : ''), lastOf(rows, true), lastOf(rows, false), out.length ? { ul: out } : 'दोहरी एंट्री नहीं मिली और opening चढ़ी हुई है। फिर भी फर्क हो, तो पार्टी का स्टेटमेंट लेकर इसी पन्ने पर मिलान करें।',
         dup.length ? 'क्या होगा: अगर ये सच में दोहरी हैं और आप एक-एक हटाते हैं, तो बाकी ' + inr(Math.abs(bal - sum)) + (bal - sum < 0 ? ' (उनके पास ज़्यादा)' : '') + ' हो जाएगी। हटाने से पहले असली बिल ज़रूर देखें।' : null,
         goBtn('पार्टी का लेजर खोलो', function () { leave(function () { run({ id: 'party', go: [NAV.party], party: { name: p.name, tab: p.tab }, refs: refs, tip: refs.length ? 'पीले घेरे वाली एंट्री देखें। सुधार आप खुद करें।' : 'यह रहा ' + p.name + ' का लेजर।' }); }); }), { n: 'Help ने कुछ नहीं बदला। हिसाब सीधे आपके ऐप से पढ़ा, AI को नहीं भेजा।' }]);
     });

@@ -97,7 +97,7 @@
   var css = document.createElement('style');
   css.textContent = '#tsch-fab{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 11px);z-index:30;min-height:44px;padding:0 12px;border:2px solid #fff;border-radius:22px;background:#1D4ED8;color:#fff;font:700 16px system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(15,42,74,.4);cursor:pointer}' +
     // ऊपर की पट्टी में Help की जगह खाली रखना, ताकि दुकान का नाम, भाषा, Logout और "पीछे / आगे" न ढकें
-    'body.tsch-on header.top{padding-right:116px}@media(max-width:700px){body.tsch-on .app-header .brand-copy{padding-right:98px}body.tsch-on header.top{padding-right:102px}body.tsch-on header.top h1{font-size:17px;line-height:1.25}body.tsch-on header.top small{font-size:12px;line-height:1.3}body.tsch-on [data-testid=backfwd-bar]{padding-right:116px!important}}@media(min-width:701px){body.tsch-on .app-header{padding-right:124px}body.tsch-on:has(.app-header) #tsch-fab{top:20px}body.tsch-on [data-testid=backfwd-bar]{right:124px!important}}body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{z-index:3001}@media(max-width:700px){body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{top:calc(env(safe-area-inset-top,0px) + 2px)}}' +
+    'body.tsch-on header.top{padding-right:116px}@media(max-width:700px){body.tsch-on .app-header .brand-copy{padding-right:98px}body.tsch-on header.top{padding-right:102px}body.tsch-on header.top h1{font-size:17px;line-height:1.25}body.tsch-on header.top small{font-size:12px;line-height:1.3}body.tsch-on [data-testid=backfwd-bar]{padding-right:116px!important}}body.tsch-on:has(.app-header) #tsch-fab{position:absolute}@media(min-width:701px) and (max-width:1099px){body.tsch-on .app-header .brand-copy{padding-right:108px}}@media(max-width:700px){body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{position:fixed;z-index:3001}body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{top:calc(env(safe-area-inset-top,0px) + 2px)}}' +
     '#tsch{position:fixed;inset:0;z-index:8000;display:none;justify-content:flex-end;background:rgba(13,32,50,.45);font:400 16px/1.5 system-ui,sans-serif;color:#0F2A4A}#tsch.on{display:flex}#tsch *{box-sizing:border-box}' +
     '#tsch>div{display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;background:#F1F5FB}' +
     '#tsch header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1D4ED8;color:#fff}#tsch header b{font-size:19px;display:block}#tsch header small{font-size:14px;color:#fff}' +
@@ -511,12 +511,21 @@
   function place() {
     var nav = $('nav.bottom-nav'), ready = token() && (PAGE ? $('header.top') : nav && nav.children.length);
     document.body.classList.toggle('tsch-on', !!ready); if (!ready) { if (fab) fab.style.display = 'none'; return; }
-    if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.setAttribute('data-help-text', 'पूछें कि कौन सा काम कहाँ होगा'); fab.onclick = open; document.body.appendChild(fab); }
-    drawBar(); fab.style.display = '';
+    if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.title = 'पूछें कि कौन सा काम कहाँ होगा'; fab.onclick = open; document.body.appendChild(fab); }
+    drawBar(); fab.style.display = ''; seat();
+  }
+  // Update104: मुख्य पन्ने पर (चौड़ी screen) Help ऊपर की पट्टी के बीच में, नाम और दाएँ बटनों के बीच की खाली जगह में. कुछ न ढके.
+  function seat() {
+    if (!fab) return; var h = $('.app-header'), t = h && $('.brand-copy', h), r = h && $('.header-right', h);
+    if (!t || !r || innerWidth < 701) { fab.style.left = fab.style.right = fab.style.top = ''; return; }
+    var g = document.createRange(), a = 0;
+    all('*', t).forEach(function (e) { [].forEach.call(e.childNodes, function (n) { if (n.nodeType !== 3) return; g.selectNodeContents(n); [].forEach.call(g.getClientRects(), function (x) { a = Math.max(a, x.right); }); }); });
+    var b = h.getBoundingClientRect(), z = r.getBoundingClientRect().left, w = fab.offsetWidth;
+    fab.style.right = 'auto'; fab.style.left = Math.round((a + z - w) / 2 + scrollX) + 'px'; fab.style.top = Math.round(b.top + scrollY + (b.height - fab.offsetHeight) / 2) + 'px';
   }
   function start() {
     if (token()) { loadCfg(); who(); }
-    place(); setInterval(place, 800); document.addEventListener('click', function () { setTimeout(drawBar, 120); });
+    place(); setInterval(place, 800); addEventListener('resize', seat); document.addEventListener('click', function () { setTimeout(function () { drawBar(); seat(); }, 120); });
     var p = null; try { p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); sessionStorage.removeItem(PEND); } catch (e) { /* */ }
     if (!p || Date.now() - p.t > 60000) return;
     if (/^(mr|en)$/.test(p.l)) ansL = p.l;

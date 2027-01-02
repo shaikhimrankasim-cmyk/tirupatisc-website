@@ -7,7 +7,7 @@
   function token() { var t = get('tsc-local-desktop-jwt'); if (!t) try { t = sessionStorage.getItem('tsc-local-desktop-jwt') || ''; } catch (e) { /* */ } return t; }
   function kholo() {
     if (navigator.onLine === false) { alert('अभी इंटरनेट नहीं है, इसलिए Discrepancy नहीं खुल सकता।\n\nक्या करें: Wi-Fi या मोबाइल data चालू करके फिर दबाइए।\n\nआपके पुराने जवाब सर्वर पर सुरक्षित हैं।'); return; }
-    location.href = './discrepancy.html?v=108';
+    location.href = './discrepancy.html?v=110';
   }
   function show() {
     var f = document.querySelector('[data-testid="flow-out"]'), box = f && f.parentNode; if (!box) return;

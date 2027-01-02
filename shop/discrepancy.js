@@ -136,7 +136,7 @@
   const thing = (c, x) => { const ap = c.it.filter((y) => y[4] === 'बिल से बना'), no = ap.length > 1 ? 'नाम ' + (ap.indexOf(x) + 1) : 'ऐप में'; const mine = x[4] === 'बिल से बना' && x[1] && x[1] !== x[0]; return `<div class="th"><small class="tag">${x[4] === 'कैटलॉग' ? '📖 कैटलॉग में' : x[4] === 'बिल पर' ? '🧾 बिल पर' : x[4] ? no : ''}</small><b>${esc(x[0])}</b><small>${[mine ? 'आपका नाम: ' + esc(x[1]) : x[4] === 'कैटलॉग' ? 'कोड ' + esc(x[1]) : '', x[3] ? 'MRP ' + rs(x[3]) : '', x[5] ? 'अभी स्टॉक ' + num(Q[x[5]] || 0) : ''].filter(Boolean).join(' · ')}</small>${from(c, x)}</div>`; };
   const body = (c) => {
     const m = c.m, full = open.has(c.id);
-    if (m.kind === 'pick') return from(c, c.it.find((x) => x[4] === 'बिल से बना'), true);
+    if (m.kind === 'pick' || c.ask) return from(c, c.it.find((x) => x[4] === 'बिल से बना'), true);
     if ((m.kind === 'one' && !m.list) || m.kind === 'rate') return c.it.map((x) => thing(c, x)).join('');
     const l = full ? c.it : c.it.slice(0, 6), seen = new Map(); c.it.forEach((x) => billsOf(c, x).forEach((b) => seen.set(b[0], b))); const bs = [...seen.values()].sort((x, y) => (x[3] < y[3] ? 1 : -1));
     const more = c.it.length > 6 || (c.g === 'brand' && !c.q && bs.length > 2), sub = (x) => { const b = billsOf(c, x)[0]; if (c.q) return [x[1] && c.kind !== 'brand' ? `<b class="to">${esc(x[1])}</b>` : '', b ? `${pic(b, 'फोटो')}${esc(b[1])} · ${din(b[3])} · बिल ${esc(b[2])}<br>${num(b[5])} नग · रेट ₹${num(b[6])}` : ''].filter(Boolean).join('<br>'); return c.g !== 'brand' ? [x[1] && x[1] !== x[0] ? esc(x[1]) : ''] : [b ? `${din(b[3])} · बिल ${esc(b[2])}<br>${num(b[5])} नग · रेट ₹${num(b[6])}` : '']; };
@@ -158,11 +158,21 @@
     const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || ''), { status: r.status }); return j;
   };
   const flat = (t) => String(t || '').toUpperCase().replace(/[^A-Z0-9\u0900-\u097F]/g, '');
+  // ऐप वाले नियम जैसा ही (src/lib/boli.ts)
+  const supplierName = (name, party) => {
+    const w = (String(party).toUpperCase().match(/[A-Z0-9\u0900-\u097f]{2,}/g) || []).find((x) => !/^(MS|SHRI|SHREE|SRI|NEW|THE)$/.test(x)) || '', n = String(name).trim().replace(/\s+/g, ' ');
+    if (!w || n.toUpperCase().split(' ').includes(w)) return n;
+    const at = n.slice(1).search(/ [(\d]/), sp = n.indexOf(' '), i = at >= 0 ? at + 1 : sp > 0 ? sp : n.length;
+    return `${n.slice(0, i)} ${w}${n.slice(i)}`.trim();
+  };
   const ask2card = (r) => {
     const l = r.line || {}, id = 'n-' + r.id, n = num(l.qty || 0), o = [];
     if (r.kind === 'color') r.options.forEach((x) => o.push({ v: x.t, t: RANG[x.t] || x.t, h: '' }));
-    if (r.kind === 'same') { if (!r.options.some((x) => /\]$/.test(x.t) && flat(x.t.replace(/ \[[^\]]*\]$/, '')) === flat(r.name))) o.push({ v: r.name, t: r.name, h: 'बिल वाला नाम, अभी इसी पर चढ़ा है' }); r.options.forEach((x) => o.push({ v: x.t, t: x.t, h: 'ऐप में पहले से है', pid: x.id })); }
-    const q = r.kind === 'color' ? `"${r.name}" कौन से रंग का आया था? बिल पर रंग नहीं लिखा।` : r.kind === 'same' ? `"${r.name}" और नीचे वाला माल एक जैसा लगता है। किस नाम पर चढ़ाऊँ?` : `"${r.name}" को दुकान में क्या बोलते हैं?`;
+if (r.kind === 'same') { // Update110: नग अभी पुराने आइटम में हैं; अलग माल हो तो नाम के बीच में सप्लायर का नाम
+      r.options.forEach((x) => o.push({ v: x.t, t: x.t, h: x.id === l.product_id ? 'अभी इसी में चढ़ा है' : 'ऐप में पहले से है', pid: x.id }));
+      const alag = supplierName(r.name, r.party_name); if (flat(alag) !== flat(r.name)) o.push({ v: alag, t: alag, h: 'नहीं, यह अलग माल है। इस नए नाम से रहेगा', alag: true });
+    }
+    const q = r.kind === 'color' ? `"${r.name}" कौन से रंग का आया था? बिल पर रंग नहीं लिखा।` : r.kind === 'same' ? `"${r.name}" और ऐप वाला यह माल, क्या एक ही है?` : `"${r.name}" को दुकान में क्या बोलते हैं?`;
     BL[id] = [[r.bill_id, r.party_name, r.bill_no, r.d, r.name, l.qty || 0, l.rate || 0, r.files]]; title[id] = r.name;
     A[id] = { choice: r.status === 'DONE' ? r.answer || 'हो गया' : '', note: '', boli: '' }; sent[id] = JSON.stringify(A[id]);
     return { id, ask: r, t: r.name, g: 'dup', it: [[r.name, '', null, 0, 'बिल से बना', id]], m: { q, kind: r.kind === 'color' ? 'pick' : r.kind === 'same' ? 'one' : 'name', o, say: r.kind === 'boli' ? 'नीचे के खाने में लिखिए, या कीबोर्ड के माइक से बोलिए।' : `जवाब देते ही इस बिल के ${n} नग उसी नाम पर चले जाएँगे।` } };
@@ -175,10 +185,10 @@
         if (!l || flat(l.bill_name) !== flat(r.name)) throw Object.assign(new Error('यह बिल बाद में बदल चुका है। क्या करें: ऐप में वह बिल खोलकर वहीं आइटम बदलिए।'), { status: 409 });
         const now = l.product_id ? d.products[l.product_id] : l.new_item;
         if (r.kind === 'boli') { await hit(BOLI, '/api/boli', { boli: [{ code: now.code, boli: note }] }); }
-        else if (!(r.kind === 'same' && v === r.name)) {
+        else {
           const name = r.kind === 'color' ? `${r.name} · ${v}`.slice(0, 120) : v, opt = c.m.o.find((o) => o.v === v) || {};
           let pid = opt.pid || (P.find((p) => flat(p[2]) === flat(name)) || [])[0];
-          if (!pid) { // इस रंग का आइटम पहली बार: पार्टी के नाम के साथ रंग
+          if (!pid) { // इस रंग का, या मालिक का अलग रखा हुआ माल पहली बार
             const code = name.length <= 50 ? name : `${r.name.slice(0, 49 - String(v).slice(0, 20).length)} ${String(v).slice(0, 20)}`;
             const p = await hit(APP, '/api/products', { code, name, unit: 'pcs', gst_rate: l.gst_rate, hsn_code: l.hsn || '', purchase_rate: l.rate, mrp: 0, supplier: b.party_name });
             pid = p.id; P.push([pid, code, name, '', 0]);
@@ -263,7 +273,7 @@
   $('picx').onclick = shut; addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pic').hidden) shut(); });
 
   // पुराना पन्ना browser में अटका हो तो नया अपने आप खुले
-  fetch('./discrepancy.html', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { const m = /discrepancy\.js\?v=(\d+)/.exec(t); if (m && Number(m[1]) > 108 && !location.search.includes(m[1])) location.replace('./discrepancy.html?v=' + m[1]); }).catch(() => {});
+  fetch('./discrepancy.html', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { const m = /discrepancy\.js\?v=(\d+)/.exec(t); if (m && Number(m[1]) > 110 && !location.search.includes(m[1])) location.replace('./discrepancy.html?v=' + m[1]); }).catch(() => {});
   (async () => {
     const bad = (t) => { $('load').textContent = t; $('load').className = 'msg bad'; };
     if (!token()) return bad('पहले ऐप में login करें। ← पीछे दबाइए, login के बाद Discrepancy फिर खोलिए।');

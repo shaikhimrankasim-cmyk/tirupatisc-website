@@ -17,3 +17,4 @@ input,textarea{width:100%;border:1.5px solid #64748b;border-radius:9px;backgroun
 #toast{position:static;margin:0 0 10px;transform:none;width:auto;max-width:none}
 .r .to{color:#1d4ed8;font-size:15px}
 .r .ph{float:right;margin:2px 0 4px 10px;font-size:15px;min-height:44px}.r small{display:flow-root}
+.none{padding:28px 12px;text-align:center;font-size:18px;line-height:1.5}

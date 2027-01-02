@@ -6,8 +6,10 @@
   const $ = (i) => document.getElementById(i), esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rs = (n) => (n ? '₹' + Number(n).toLocaleString('en-IN') : '');
   const G = { all: 'सब', done: 'हो गए', pick: 'कौन सा माल आया?', one: 'एक ही माल है क्या?', rate: 'रेट में फर्क', brand: 'किस कंपनी का?', name: 'नाम में फर्क', print: 'कंपनी की छपाई', later: 'बाद में' };
-  const BG = { size: 'साइज और पाइप', pipe: 'पाइप फिटिंग', tap: 'नल और शावर', san: 'बेसिन और कमोड', col: 'रंग' };
-  let C = [], T = [], P = [], S = {}, Q = {}, BL = {}, SR = {}, g = 'all', lim = 1, yg = 'pipe', yl = 25, nl = 30;
+  // Update108: पुराने सवालों में से सिर्फ़ ये डबल एंट्री बाकी हैं, जिनमें मैं खुद तय नहीं कर सकता. बाकी अनछुए सवाल अब नहीं दिखते; दिए हुए सारे जवाब "हो गए" में हैं
+  const KEEP = new Set(['db4e1b812c', 'fde574acc3', '7e972d8214', '5481023189', 'aa4a89855b', 'ecdf98d562']);
+  const BOLI = window.TSC_TEST_BOLI || 'https://shezajpdvtssnckvrqkz.supabase.co/functions/v1/boli/p';
+  let C = [], P = [], Q = {}, BL = {}, SR = {}, g = 'all', lim = 1;
   const A = {}, open = new Set(), sent = {}, chain = {}, timer = {}, title = {};
   const a = (id) => (A[id] = A[id] || { choice: '', note: '', boli: '' });
   const token = () => { try { return localStorage.getItem('tsc-local-desktop-jwt') || sessionStorage.getItem('tsc-local-desktop-jwt') || ''; } catch { return ''; } };
@@ -46,6 +48,7 @@
   const say = (id, t, ok) => { const e = $('s-' + id); if (e) { e.textContent = t; e.className = 'st' + (ok ? '' : ' bad'); } };
   const unsaved = () => Object.keys(A).some((id) => JSON.stringify(A[id]) !== (sent[id] || '{"choice":"","note":"","boli":""}'));
   const save = (id) => {
+    if (id.startsWith('n-')) return settle(C.find((c) => c.id === id));
     clearTimeout(timer[id]);
     return (chain[id] = (chain[id] || Promise.resolve()).then(async () => {
       const now = JSON.stringify(a(id)); if (sent[id] === now) return true;
@@ -57,7 +60,6 @@
   const later = (id) => { clearTimeout(timer[id]); timer[id] = setTimeout(() => save(id), 1200); };
   addEventListener('beforeunload', (e) => { if (unsaved()) e.preventDefault(); });
   $('back').onclick = () => { location.href = './'; };
-  [1, 2, 3].forEach((i) => { $('t' + i).onclick = () => { if (!C.length) return; [1, 2, 3].forEach((j) => { $('p' + j).hidden = j !== i; $('t' + j).setAttribute('aria-selected', j === i); }); scrollTo(0, 0); }; });
 
   // ---- गड़बड़ी ----
   const LATER = 'अभी याद नहीं, बाद में पूछना', COL = 'मॉडल एक है, रंग अलग है';
@@ -149,11 +151,52 @@
   // Update103: जवाब दबाते ही वह डिब्बा लिस्ट से निकल जाता है और अगला उसकी जगह आता है. नीचे 8 सेकंड "वापस लाओ" दिखता है; बाद में "हो गए" में मिलेगा
   const show = (e) => e && e.scrollIntoView({ block: 'start', behavior: 'auto' });
   const LT = {}; let seq = 0; const byLT = (l) => l.filter(later_).sort((x, y) => (LT[x.id] || 0) - (LT[y.id] || 0)); // जो अभी टाला, वह सबसे आखिर में
+  // ---- Update108: परचेज बिल से आए सवाल. जवाब देते ही वही बिल सुधरता है, ऐप के अपने "पास बिल सुधार" वाले रास्ते से; पुराना बिल इतिहास में रहता है
+  const hit = async (base, u, body) => {
+    const go = () => fetch(base + u, { method: body ? 'POST' : 'GET', headers: { Authorization: 'Bearer ' + token(), 'X-TSC-Active': '1', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body && JSON.stringify(body) });
+    let r = await go(); if (r.status === 401 && (await renew().catch(() => false))) r = await go();
+    const j = await r.json().catch(() => ({})); if (!r.ok) throw Object.assign(new Error(j.error || ''), { status: r.status }); return j;
+  };
+  const flat = (t) => String(t || '').toUpperCase().replace(/[^A-Z0-9\u0900-\u097F]/g, '');
+  const ask2card = (r) => {
+    const l = r.line || {}, id = 'n-' + r.id, n = num(l.qty || 0), o = [];
+    if (r.kind === 'color') r.options.forEach((x) => o.push({ v: x.t, t: RANG[x.t] || x.t, h: '' }));
+    if (r.kind === 'same') { if (!r.options.some((x) => /\]$/.test(x.t) && flat(x.t.replace(/ \[[^\]]*\]$/, '')) === flat(r.name))) o.push({ v: r.name, t: r.name, h: 'बिल वाला नाम, अभी इसी पर चढ़ा है' }); r.options.forEach((x) => o.push({ v: x.t, t: x.t, h: 'ऐप में पहले से है', pid: x.id })); }
+    const q = r.kind === 'color' ? `"${r.name}" कौन से रंग का आया था? बिल पर रंग नहीं लिखा।` : r.kind === 'same' ? `"${r.name}" और नीचे वाला माल एक जैसा लगता है। किस नाम पर चढ़ाऊँ?` : `"${r.name}" को दुकान में क्या बोलते हैं?`;
+    BL[id] = [[r.bill_id, r.party_name, r.bill_no, r.d, r.name, l.qty || 0, l.rate || 0, r.files]]; title[id] = r.name;
+    A[id] = { choice: r.status === 'DONE' ? r.answer || 'हो गया' : '', note: '', boli: '' }; sent[id] = JSON.stringify(A[id]);
+    return { id, ask: r, t: r.name, g: 'dup', it: [[r.name, '', null, 0, 'बिल से बना', id]], m: { q, kind: r.kind === 'color' ? 'pick' : r.kind === 'same' ? 'one' : 'name', o, say: r.kind === 'boli' ? 'नीचे के खाने में लिखिए, या कीबोर्ड के माइक से बोलिए।' : `जवाब देते ही इस बिल के ${n} नग उसी नाम पर चले जाएँगे।` } };
+  };
+  const settle = (c) => (chain[c.id] = (chain[c.id] || Promise.resolve()).then(async () => {
+    const r = c.ask, v = a(c.id).choice, note = a(c.id).note.trim(); if (!v && !note) return true;
+    if (v !== LATER) {
+      try {
+        const d = await hit(PB, '/api/pbills/one?id=' + r.bill_id), b = d.bill, l = b.lines[r.line_no - 1];
+        if (!l || flat(l.bill_name) !== flat(r.name)) throw Object.assign(new Error('यह बिल बाद में बदल चुका है। क्या करें: ऐप में वह बिल खोलकर वहीं आइटम बदलिए।'), { status: 409 });
+        const now = l.product_id ? d.products[l.product_id] : l.new_item;
+        if (r.kind === 'boli') { await hit(BOLI, '/api/boli', { boli: [{ code: now.code, boli: note }] }); }
+        else if (!(r.kind === 'same' && v === r.name)) {
+          const name = r.kind === 'color' ? `${r.name} · ${v}`.slice(0, 120) : v, opt = c.m.o.find((o) => o.v === v) || {};
+          let pid = opt.pid || (P.find((p) => flat(p[2]) === flat(name)) || [])[0];
+          if (!pid) { // इस रंग का आइटम पहली बार: पार्टी के नाम के साथ रंग
+            const code = name.length <= 50 ? name : `${r.name.slice(0, 49 - String(v).slice(0, 20).length)} ${String(v).slice(0, 20)}`;
+            const p = await hit(APP, '/api/products', { code, name, unit: 'pcs', gst_rate: l.gst_rate, hsn_code: l.hsn || '', purchase_rate: l.rate, mrp: 0, supplier: b.party_name });
+            pid = p.id; P.push([pid, code, name, '', 0]);
+          }
+          if (pid !== l.product_id) await hit(PB, b.status === 'APPROVED' ? '/api/pbills/revise' : '/api/pbills/update', { id: b.id, reason: `Discrepancy में जवाब: ${r.name} → ${v}`.slice(0, 200), partyName: b.party_name, gstin: b.gstin || '', billNo: b.bill_no, billDate: String(b.bill_date).slice(0, 10), total: b.total, note: b.note || '', receiptId: b.receipt_id || null, charges: b.charges || [], roundOff: b.round_off || 0,
+            lines: b.lines.map((x, i) => (i === r.line_no - 1 ? { ...x, product_id: pid, new_item: null } : x)) });
+          if (r.kind === 'same') await hit(APP, '/api/itemmap/learn', { gstin: b.gstin || '', party: b.party_name, force: true, lines: [{ code: l.code || '', name: l.bill_name || '', product_code: (P.find((p) => p[0] === pid) || [])[1] || '' }] }).catch(() => {});
+        }
+        await hit(BOLI, '/api/boli/ask', { id: r.id, status: 'DONE', answer: (v || note) });
+      } catch (e) { c.why = e.status && e.message ? e.message : ''; return false; }
+    }
+    sent[c.id] = JSON.stringify(a(c.id)); return true;
+  }));
   const list = () => (g === 'done' ? C.filter(done) : g === 'later' ? byLT(C) : ((l) => [...l.filter((c) => !later_(c)), ...byLT(l)])(C.filter((c) => !done(c) && (g === 'all' || c.m.kind === g))));
   const size = () => { lim = g === 'done' ? 12 : 1; }; // एक बार में एक ही सवाल
   let tt;
   const toast = (t, c, bad) => { clearTimeout(tt); $('toast').className = bad ? 'bad' : ''; $('toast').innerHTML = `<span>${esc(t)}</span>${c ? `<button type="button" data-u="${c.id}">वापस लाओ</button>` : ''}`; $('toast').hidden = false; if (!bad) tt = setTimeout(() => { $('toast').hidden = true; }, 8000); };
-  const fill = () => { const l = list(); for (const c of l) { if ($('cards').querySelectorAll('.card').length >= Math.min(lim, l.length)) break; if (!$('x-' + c.id)) $('cards').insertAdjacentHTML('beforeend', card(c)); } if (!l.length) $('cards').innerHTML = '<p>इसमें कुछ बाकी नहीं है।</p>'; $('moreC').hidden = g !== 'done' || l.length <= lim; };
+  const fill = () => { const l = list(); for (const c of l) { if ($('cards').querySelectorAll('.card').length >= Math.min(lim, l.length)) break; if (!$('x-' + c.id)) $('cards').insertAdjacentHTML('beforeend', card(c)); } if (!l.length) $('cards').innerHTML = '<p class="none">✅ कुछ बाकी नहीं है। बिल में कोई कन्फ्यूजन आएगा तो यहाँ अपने आप दिखेगा।</p>'; $('moreC').hidden = g !== 'done' || l.length <= lim; };
   // सवाल वापस सामने: लिखी हुई बात डिब्बे में रहती है, पर जवाब तभी गिना जाता है जब फिर से दबाएँ
   const back = (c) => {
     const keep = a(c.id).note; a(c.id).choice = ''; a(c.id).note = ''; if (g === 'done') { g = 'all'; size(); }
@@ -164,17 +207,17 @@
     const n = e.nextElementSibling; e.remove(); head(); fill(); show(n || $('cards').lastElementChild); scrollTo(0, 0);
     toast('⏳ सेव हो रहा है…');
     save(c.id).then((ok) => {
-      if (ok) return toast(later_(c) ? 'ठीक है, यह सवाल आखिर में आएगा' : '✅ सेव हो गया', c);
+      if (ok) return toast(later_(c) ? 'ठीक है, यह सवाल आखिर में आएगा' : c.ask ? '✅ बिल में भी ठीक हो गया' : '✅ सेव हो गया', c.ask && !later_(c) ? null : c);
       back(c); // सेव न हो तो सवाल वापस
-      toast('⚠ सेव नहीं हुआ। इंटरनेट देखें, फिर वही जवाब दोबारा दबाएँ।', null, true);
+      toast('⚠ ' + (c.why || 'सेव नहीं हुआ। इंटरनेट देखें, फिर वही जवाब दोबारा दबाएँ।'), null, true);
     });
   };
   const head = () => {
-    const d = C.filter(done).length; $('cnt').textContent = `${d} जवाब दे दिए`; $('left').textContent = `${C.length - d} सवाल बाकी`; $('prog').style.width = (100 * d) / C.length + '%';
+    const d = C.filter(done).length; $('cnt').textContent = `${d} जवाब दे दिए`; $('left').textContent = C.length - d ? `${C.length - d} सवाल बाकी` : 'कोई सवाल बाकी नहीं'; $('prog').style.width = (100 * d) / (C.length || 1) + '%';
     const n = (k) => (k === 'done' ? d : k === 'later' ? C.filter(later_).length : C.filter((c) => !done(c) && (k === 'all' || c.m.kind === k)).length);
     $('chips').innerHTML = Object.entries(G).filter(([k]) => n(k) || k === 'all' || k === g).map(([k, v]) => `<button type="button" data-g="${k}" aria-pressed="${g === k}">${v} (${n(k)})</button>`).join('');
   };
-  const draw = () => { head(); const l = list(); $('cards').innerHTML = l.slice(0, lim).map(card).join('') || '<p>इसमें कुछ बाकी नहीं है।</p>'; $('moreC').hidden = g !== 'done' || l.length <= lim; };
+  const draw = () => { head(); const l = list(); $('cards').innerHTML = l.slice(0, lim).map(card).join('') || '<p class="none">✅ कुछ बाकी नहीं है। बिल में कोई कन्फ्यूजन आएगा तो यहाँ अपने आप दिखेगा।</p>'; $('moreC').hidden = g !== 'done' || l.length <= lim; };
   $('chips').onclick = (e) => { const b = e.target.closest('[data-g]'); if (b) { g = b.dataset.g; size(); $('toast').hidden = true; draw(); const o = $('chips'), x = o.querySelector('[data-g=' + g + ']'); o.scrollLeft = x.offsetLeft - o.offsetLeft - 20; } };
   $('moreC').onclick = () => { lim += 12; draw(); };
   $('cards').onclick = (e) => {
@@ -190,16 +233,17 @@
     b.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', x.dataset.i !== 'later' && c.m.o[x.dataset.i].v === v.choice)); head();
     const box = $('x-' + c.id); box.querySelector('.next').hidden = !done(c) || g === 'done';
     if (o.w && v.choice) $('n-' + c.id).focus();
+    if (c.ask && g === 'done') return;
     if (v.choice && !o.w && g !== 'done') { box.style.pointerEvents = 'none'; setTimeout(() => ahead(c), 250); }
-    else save(c.id).then((ok) => { if (ok && o.w && v.choice && !v.note) say(c.id, 'अब ऊपर के खाने में लिखिए या बोलिए, फिर "सेव करो, आगे बढ़ो" दबाइए।', true); });
+    else if (!c.ask) save(c.id).then((ok) => { if (ok && o.w && v.choice && !v.note) say(c.id, 'अब ऊपर के खाने में लिखिए या बोलिए, फिर "सेव करो, आगे बढ़ो" दबाइए।', true); });
   };
   $('toast').onclick = (e) => {
     const b = e.target.closest('[data-u]'); if (!b) return;
     const c = C.find((x) => x.id === b.dataset.u); $('toast').hidden = true; back(c);
     save(c.id).then((ok) => { if (!ok) toast('⚠ वापस लाना सेव नहीं हुआ। इंटरनेट देखें।', c, true); });
   };
-  $('cards').addEventListener('input', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value; const x = e.target.parentNode.querySelector('.next'); x.hidden = !(a(id).choice || a(id).note.trim()) || g === 'done'; later(id); } });
-  $('cards').addEventListener('change', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value.trim(); head(); save(id); } });
+  $('cards').addEventListener('input', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value; const x = e.target.parentNode.querySelector('.next'); x.hidden = !(a(id).choice || a(id).note.trim()) || g === 'done'; if (!id.startsWith('n-')) later(id); } });
+  $('cards').addEventListener('change', (e) => { const id = e.target.dataset.n; if (id) { a(id).note = e.target.value.trim(); head(); if (!id.startsWith('n-')) save(id); } });
 
   // ---- बिल की फोटो (सिर्फ़ देखना) ----
   const api = async (u) => { const r = await fetch(PB + u, { headers: { Authorization: 'Bearer ' + token(), 'X-TSC-Active': '1' } }), j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || ''); return j; };
@@ -218,42 +262,21 @@
   };
   $('picx').onclick = shut; addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('pic').hidden) shut(); });
 
-  // ---- बोली ----
-  const box = (id, t, s, w) => { title[id] = t; const v = a(id).boli; return `<div class="card"><h3><label for="y-${id}">${esc(t)}</label></h3>${s ? `<p class="k">${esc(s)}</p>` : ''}<input id="y-${id}" data-y="${id}" maxlength="300" value="${esc(v)}" autocomplete="off" placeholder="मेरी बोली…">${w ? `<button type="button" class="sug" data-a="${id}" data-w="${esc(w)}"${v ? ' hidden' : ''}>सुझाव: ${esc(w)} (यही ठीक है)</button>` : ''}<p class="st" id="s-${id}" aria-live="polite"></p></div>`; };
-  const yh = () => { const d = T.filter((x) => a(x.k).boli).length; $('bc').textContent = `${T.length} में से ${d} बोली भरी`; $('bl').textContent = `${T.length - d} बाकी`; $('bp').style.width = (100 * d) / (T.length || 1) + '%'; $('bg').innerHTML = Object.entries(BG).map(([k, v]) => { const l = T.filter((x) => x.g === k); return `<button type="button" data-b="${k}" aria-pressed="${yg === k}">${v} (${l.filter((x) => a(x.k).boli).length}/${l.length})</button>`; }).join(''); };
-  const yd = () => { yh(); const l = T.filter((x) => x.g === yg); $('types').innerHTML = l.slice(0, yl).map((x) => box(x.k, x.t, x.s, x.a)).join(''); $('moreT').hidden = l.length <= yl; };
-  $('bg').onclick = (e) => { const b = e.target.closest('[data-b]'); if (b) { yg = b.dataset.b; yl = 25; yd(); } };
-  $('moreT').onclick = () => { yl += 25; yd(); };
-  const put = (i, v) => { a(i.dataset.y).boli = v; const s = i.parentNode.querySelector('.sug'); if (s) s.hidden = !!v; yh(); };
-  ['types', 'names'].forEach((n) => {
-    $(n).addEventListener('input', (e) => { if (e.target.dataset.y) { put(e.target, e.target.value); later(e.target.dataset.y); } });
-    $(n).addEventListener('change', (e) => { if (e.target.dataset.y) { put(e.target, e.target.value.trim()); save(e.target.dataset.y); } });
-    $(n).addEventListener('click', (e) => { const b = e.target.closest('[data-a]'); if (b) { const i = $('y-' + b.dataset.a); i.value = b.dataset.w; put(i, i.value); save(i.dataset.y); } });
-  });
-
-  // ---- एक-एक आइटम ----
-  const norm=s=>s.toLowerCase().normalize('NFD').replace(/\u093c/g,'').replace(/[०-९]/g,d=>d.charCodeAt(0)-2406).replace(/½/g,' 1/2').replace(/¾/g,' 3/4').replace(/¼/g,' 1/4').replace(/(\d)\s*[x×*]\s*(?=\d)/g,'$1 ').replace(/(\d)\s*[x×*]\s*(?=\d)/g,'$1 ').replace(/पाईप/g,'पाइप').replace(/इन्च|इंच|inches|inch|"/g,' ').replace(/एमएम/g,'mm').replace(/[()–,:·]/g,' ').replace(/व्हाइट/g,'सफेद').replace(/ब्लैक/g,'काला').replace(/कपलर/g,'सॉकेट').trim();
-  const words = (r) => { if (!r.l) { const s = S[r[1]] || []; r.l = [...new Set(norm([r[2], r[1], r[3], ...s].join(' ')).split(/\s+/))]; r.w = new Set(r.l); } return r; };
-  const find = () => {
-    const t = norm($('q').value).split(/\s+/).filter(Boolean), l = t.length ? P.filter((r) => { words(r); return t.every((w) => (/^[\d./]+$/.test(w) ? r.w.has(w) : r.l.some((x) => x.startsWith(w)))); }) : P;
-    $('nc').textContent = `${l.length} आइटम`; $('names').innerHTML = l.slice(0, nl).map((r) => box('p-' + r[0], r[2], [r[1], r[3], rs(r[4])].filter(Boolean).join(' · '), (S[r[1]] || []).join(', '))).join('') || '<p class="warn">कुछ नहीं मिला। शब्द कम करके देखिए।</p>'; $('moreN').hidden = l.length <= nl;
-  };
-  let ft; $('q').oninput = () => { nl = 30; clearTimeout(ft); ft = setTimeout(find, 200); }; $('moreN').onclick = () => { nl += 30; find(); };
-
   // पुराना पन्ना browser में अटका हो तो नया अपने आप खुले
-  fetch('./discrepancy.html', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { const m = /discrepancy\.js\?v=(\d+)/.exec(t); if (m && Number(m[1]) > 107 && !location.search.includes(m[1])) location.replace('./discrepancy.html?v=' + m[1]); }).catch(() => {});
+  fetch('./discrepancy.html', { cache: 'no-store' }).then((r) => (r.ok ? r.text() : '')).then((t) => { const m = /discrepancy\.js\?v=(\d+)/.exec(t); if (m && Number(m[1]) > 108 && !location.search.includes(m[1])) location.replace('./discrepancy.html?v=' + m[1]); }).catch(() => {});
   (async () => {
     const bad = (t) => { $('load').textContent = t; $('load').className = 'msg bad'; };
     if (!token()) return bad('पहले ऐप में login करें। ← पीछे दबाइए, login के बाद Discrepancy फिर खोलिए।');
     try {
-      const [d, f] = await Promise.all([call(), fetch('./disc-data.bin?v=107').then((r) => { if (!r.ok) throw new Error('file'); return r.arrayBuffer(); })]);
+      const [d, f, nq] = await Promise.all([call(), fetch('./disc-data.bin?v=107').then((r) => { if (!r.ok) throw new Error('file'); return r.arrayBuffer(); }), hit(BOLI, '/api/boli/ask').catch(() => null)]);
       const k = await crypto.subtle.importKey('raw', Uint8Array.from(atob(d.key), (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
       const gz = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: f.slice(0, 12) }, k, f.slice(12));
       const j = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
-      C = j.cards; C.forEach((c) => { c.id = 'c-' + c.k; title[c.id] = c.t; }); T = j.types; S = j.sugg; P = d.products; Q = d.qty; BL = d.bills || {}; SR = d.src || {}; C.forEach(easy);
+      C = j.cards; C.forEach((c) => { c.id = 'c-' + c.k; title[c.id] = c.t; }); P = d.products; Q = d.qty; BL = d.bills || {}; SR = d.src || {}; C.forEach(easy);
       const key = (c) => { const b = c.it.flatMap((x) => billsOf(c, x))[0]; return (c.p === undefined ? 5 : c.p) + '' + ['pick', 'one', 'rate', 'brand', 'name', 'print'].indexOf(c.m.kind) + (b ? '0' + b[1] + b[3] : '1'); }; C.sort((x, y) => (key(x) < key(y) ? -1 : key(x) > key(y) ? 1 : 0)); // एक पार्टी के सवाल साथ-साथ
       d.answers.forEach((x) => { A[x.id] = { choice: x.choice, note: x.note, boli: x.boli }; sent[x.id] = JSON.stringify(A[x.id]); });
-      $('load').hidden = true; $('p1').hidden = false; draw(); yd(); find();
+      C = C.filter((c) => done(c) || KEEP.has(c.k)); C.unshift(...((nq && nq.rows) || []).map(ask2card));
+      $('load').hidden = true; $('p1').hidden = false; draw(); if (!nq) toast('⚠ बिल से आए नए सवाल अभी नहीं आए। क्या करें: 10 सेकंड बाद यह पन्ना दोबारा खोलें।', null, true);
     } catch (e) { bad(e.status === 403 ? e.message : e.status === 401 ? 'login का समय पूरा हो गया। ← पीछे दबाकर दोबारा login करें, फिर Discrepancy खोलिए।' : 'लिस्ट नहीं खुली। इंटरनेट देखें और 10 सेकंड रुककर यह पन्ना दोबारा खोलें। आपके जवाब सर्वर पर सुरक्षित हैं।'); }
   })();
 })();

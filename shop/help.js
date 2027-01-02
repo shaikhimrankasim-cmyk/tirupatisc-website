@@ -1,4 +1,4 @@
-// Help बटन (Update97, 98): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
+// Help बटन (Update97 से 100): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
 // दो ताले: (1) server से सिर्फ़ GET (पढ़ना); अकेला POST saveScreen() है, जो सिर्फ़ "किस स्क्रीन पर कौन सा बटन" की सूची रखता है,
 //          (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं (पूरी खाली रो छोड़कर, वह भी मालिक-स्टाफ के दबाने पर).
 // नया बटन बने तो यहीं G में एक लाइन जोड़ें, या उस बटन की फ़ाइल से: window.TSC_HELP_ADD({ id, k, t, s, go, el, tip, own })
@@ -42,9 +42,9 @@
   // रास्तों की किताब. k = पहचान के शब्द, s = कदम, go = खोलने का रास्ता, el = जो चमकेगा
   var IN = [NAV.home, q1('[data-testid=flow-in]')], OUT = [NAV.home, q1('[data-testid=flow-out]')];
   var G = [
-    { id: 'pbill', mgr: 1, k: ['purchase bill', 'purchase बिल', 'परचेस बिल', 'परचेज बिल', 'खरीद बिल', 'खरीदी बिल', 'खरेदी बिल', 'supplier bill'], t: 'Purchase बिल', s: ['Home पर "📥 माल आया" दबाएँ', '"Purchase बिल" दबाएँ', 'बिल की फोटो या PDF डालें, या हाथ से भरें', 'पार्टी, बिल नंबर और आइटम जाँचें, फिर सेव करें'], go: IN.concat(tile(/Purchase बिल/)), tip: 'यहाँ बिल की फोटो या PDF डालें, या नीचे हाथ से भरें।' },
+    { id: 'pbill', mgr: 1, k: ['purchase bill', 'purchase बिल', 'परचेज', 'परचेस बिल', 'परचेज बिल', 'खरीद बिल', 'खरीदी बिल', 'खरेदी बिल', 'supplier bill'], t: 'Purchase बिल', s: ['Home पर "📥 माल आया" दबाएँ', '"Purchase बिल" दबाएँ', 'बिल की फोटो या PDF डालें, या हाथ से भरें', 'पार्टी, बिल नंबर और आइटम जाँचें, फिर सेव करें'], go: IN.concat(tile(/Purchase बिल/)), tip: 'यहाँ बिल की फोटो या PDF डालें, या नीचे हाथ से भरें।' },
     { id: 'short', mgr: 1, k: ['टूटा', 'टूट', 'तुटल', 'खराब', 'damage', 'broken', 'कम आया', 'कमी आई', 'short', 'नोट्स'], t: 'टूटा या कम आया माल (खरीद में)', s: ['"📥 माल आया" में "Purchase बिल" दबाएँ', 'बिल में आइटम की लाइन पर जाएँ', 'आइटम के पास "📝 नोट्स" दबाएँ', 'कितना कम आया या टूटा, वह नग लिखें'], go: IN.concat(tile(/Purchase बिल/)), el: q1('[data-testid=pb-note]'), tip: 'बिल में आइटम आने के बाद, उसके पास "📝 नोट्स" दबाएँ और टूटा या कम आया माल लिखें।' },
-    { id: 'damaged', k: ['टूटा', 'टूट', 'तुटल', 'खराब', 'damage', 'damaged', 'broken', 'गोदाम में टूटा'], t: 'गोदाम में टूटा माल', s: ['Home स्क्रीन खोलें', 'नीचे "Damaged stock" बटन दबाएँ', 'आइटम, गोदाम और कितने नग टूटे, वह भरें'], go: [NAV.home], el: btn(/Damaged|खराब|ख़राब|टूटा|damage/i), tip: 'यह चमकता बटन दबाएँ, फिर आइटम और टूटे हुए नग भरें।' },
+    { id: 'damaged', k: ['टूटा', 'टूट', 'तुटल', 'खराब', 'damage', 'damaged', 'broken', 'damage stock', 'damaged stock', 'गोदाम में टूटा'], t: 'गोदाम में टूटा माल', s: ['Home स्क्रीन खोलें', 'नीचे "Damaged stock" बटन दबाएँ', 'आइटम, गोदाम और कितने नग टूटे, वह भरें'], go: [NAV.home], el: btn(/Damaged|खराब|ख़राब|टूटा|damage/i), tip: 'यह चमकता बटन दबाएँ, फिर आइटम और टूटे हुए नग भरें।' },
     { id: 'challan', k: ['चालान', 'चलान', 'challan', 'delivery'], t: 'चालान', s: ['Home पर "📥 माल आया" दबाएँ', '"चालान" दबाएँ', '"नया चालान" दबाएँ', 'पार्टी का नाम, आइटम और मात्रा भरें'], go: IN.concat(tile(/चालान/)), el: btn(/नया चालान/), tip: 'नया चालान डालने के लिए यह चमकता बटन दबाएँ।' },
     { id: 'slipin', k: ['कैश स्लिप', 'cash slip', 'कच्चा बिल', 'बिना बिल'], t: 'कैश स्लिप', s: ['माल आया हो तो "📥 माल आया", गया हो तो "📤 माल गया" दबाएँ', '"कैश स्लिप" दबाएँ', 'पर्ची नंबर, आइटम और मात्रा भरें'], go: IN.concat(tile(/कैश स्लिप/)), tip: 'आए हुए माल की कैश स्लिप यहाँ भरें। गए हुए माल की स्लिप "📤 माल गया" में है।' },
     { id: 'ocr', k: ['पर्ची', 'चिट्ठी', 'slip ocr', 'ocr', 'फोटो से', 'फ़ोटो से', 'handwritten'], t: 'पर्ची की फोटो पढ़वाना', s: ['Home पर "📤 माल गया" दबाएँ', '"AI Slip OCR" दबाएँ', 'पर्ची की फोटो डालें', 'पढ़े हुए आइटम जाँचें, फिर आगे बढ़ें'], go: OUT, el: tile(/AI Slip OCR/), tip: '"AI Slip OCR" दबाएँ और पर्ची की फोटो डालें।' },
@@ -73,7 +73,23 @@
     { id: 'heads', own: 1, k: ['हेड', 'बैलेंस शीट', 'balance sheet', 'दूसरे खाते', 'खाता बदल'], t: 'एंट्री का हेड देखना', s: ['नीचे "अकाउंट" दबाएँ', '"📚 लेजर" दबाएँ', 'जिस हेड में एंट्री है, वह खाता खोलें', 'एंट्री वहीं से आप खुद सुधारें'], why: 'एक खर्चे के हेड से दूसरे खर्चे के हेड में डालने पर कुल मुनाफ़ा वही रहता है। खर्चे से किसी और तरह के खाते में डालने पर मुनाफ़ा बदल सकता है, इसलिए CA से पूछ लें।', page: 'accounts', go: [q1('[data-testid=tab-ledger]')], tip: 'जिस हेड में एंट्री है, उस खाते पर दबाएँ।' },
     { id: 'pl', own: 1, k: ['प्रॉफिट', 'profit', 'नफा', 'मुनाफ', 'नुकसान', 'p&l'], t: 'नफा-नुकसान', s: ['नीचे "अकाउंट" दबाएँ', '"📊 नफा-नुकसान" दबाएँ'], page: 'accounts', go: [q1('[data-testid=tab-report]')], tip: 'ऊपर से महीना चुनें।' },
     { id: 'bank', own: 1, k: ['बैंक स्टेटमेंट', 'बैंक', 'bank'], t: 'बैंक की एंट्री', s: ['नीचे "अकाउंट" दबाएँ', '"🏦 बैंक" दबाएँ', 'स्टेटमेंट डालें और हर एंट्री जाँचकर हाँ करें'], page: 'accounts', go: [q1('[data-testid=tab-bank]')], tip: 'बैंक की एंट्री यहाँ हैं। हाँ आप खुद दबाएँ।' },
-    { id: 'expense', own: 1, k: ['खर्च', 'खर्चा', 'expense', 'लाइट बिल', 'किराया', 'अकाउंट', 'account'], t: 'खर्च और आमदनी की एंट्री', s: ['नीचे "अकाउंट" दबाएँ', '"✍️ एंट्री" दबाएँ', 'बोलकर या लिखकर एंट्री करें'], page: 'accounts', go: [q1('[data-testid=tab-entry]')], tip: 'यहाँ एंट्री बोलें या लिखें। सेव आप खुद करें।' }
+    { id: 'expense', own: 1, k: ['खर्च', 'खर्चा', 'expense', 'लाइट बिल', 'किराया', 'अकाउंट', 'account'], t: 'खर्च और आमदनी की एंट्री', s: ['नीचे "अकाउंट" दबाएँ', '"✍️ एंट्री" दबाएँ', 'बोलकर या लिखकर एंट्री करें'], page: 'accounts', go: [q1('[data-testid=tab-entry]')], tip: 'यहाँ एंट्री बोलें या लिखें। सेव आप खुद करें।' },
+    // Update100: जो बटन छूटे हुए थे
+    { id: 'home', k: ['होम', 'home', 'मुख्य स्क्रीन', 'पहली स्क्रीन', 'स्टॉक'], t: 'Home', s: ['नीचे "Home" दबाएँ', 'ऊपर खोज में आइटम का नाम या कोड लिखें'], go: [NAV.home], tip: 'यह पहली स्क्रीन है। ऊपर खोज में आइटम का नाम या कोड लिखें।' },
+    { id: 'business', k: ['sales and quotes', 'sales quotes', 'सेल्स एंड कोट्स', 'सेल्स कोट्स', 'सेल्स'], t: 'Sales & Quotes', s: ['नीचे "Sales & Quotes" दबाएँ', 'ऊपर से खाना चुनें: कोटेशन, सेल और वापसी, ग्राहक'], go: [NAV.business], tip: 'ऊपर से जो खाना चाहिए, वह दबाएँ।' },
+    { id: 'hand', k: ['हाथ से', 'बोलें लिखें', 'बोलकर माल', 'by hand', 'manual entry'], t: 'बोलकर या हाथ से माल चढ़ाना', s: ['Home पर "📥 माल आया" दबाएँ', '"बोलें / लिखें / हाथ से" दबाएँ', 'आइटम, मात्रा और गोदाम चुनें'], go: IN.concat(tile(/हाथ से/)), tip: 'आइटम, मात्रा और गोदाम चुनें। गए हुए माल के लिए यही बटन "📤 माल गया" में है।' },
+    { id: 'voice', k: ['वॉइस', 'वॉयस', 'वाइस', 'voice'], t: 'Voice', s: ['नीचे बीच वाला "Voice" बटन दबाएँ', 'आइटम का नाम बोलें'], go: [NAV.home], el: q1('nav.bottom-nav .voice-nav'), tip: 'यह चमकता "Voice" बटन आप खुद दबाएँ।' },
+    { id: 'opening', own: 1, k: ['ओपनिंग स्टॉक', 'ओपनिंग', 'opening stock', 'शुरुआती स्टॉक'], t: 'Opening stock', s: ['Home स्क्रीन खोलें', 'नीचे "Opening stock" बटन दबाएँ'], go: [NAV.home], el: btn(/^(Opening stock|ओपनिंग|शुरुआती)/i), tip: 'यह चमकता बटन आप खुद दबाएँ।' },
+    { id: 'fixrep', own: 1, k: ['सुधार रिपोर्ट', 'किसने क्या बदला', 'किसने बदला'], t: 'सुधार Report', s: ['Home स्क्रीन खोलें', '"🧾 सुधार Report" दबाएँ'], go: [NAV.home], el: head(/सुधार Report/), tip: 'इसे दबाएँ। यहाँ दिखेगा कि किसने क्या बदला।' },
+    { id: 'newreq', own: 1, k: ['नए आइटम की रिक्वेस्ट', 'item request', 'आइटम की मंजूरी', 'नए item की requests'], t: 'नए आइटम की मंज़ूरी', s: ['Home स्क्रीन खोलें', '"🆕 नए item की requests" दबाएँ'], go: [NAV.home], el: head(/नए item/), tip: 'इसे दबाएँ। मंज़ूरी आप खुद दें।' },
+    { id: 'problem', own: 1, k: ['समस्या रिपोर्ट', 'समस्या', 'problem report'], t: 'समस्या रिपोर्ट', s: ['Home स्क्रीन खोलें', '"🛠 समस्या रिपोर्ट" दबाएँ'], go: [NAV.home], el: head(/समस्या रिपोर्ट/), tip: 'इसे दबाएँ। स्टाफ की भेजी हुई समस्याएँ यहाँ हैं।' },
+    { id: 'gstmatch', own: 1, k: ['gst मिलान', 'जीएसटी मिलान', 'gst match'], t: 'GST मिलान', s: ['नीचे "GST हिसाब" दबाएँ', '"GST मिलान" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-match]')], tip: 'हरे बिल मिल गए हैं, लाल बिल नहीं मिले।' },
+    { id: 'gstrem', own: 1, k: ['याद सूची', 'आखिरी तारीख', 'due date', 'reminder', 'ca से करवाने', 'ca के काम'], t: 'CA से करवाने के काम', s: ['नीचे "GST हिसाब" दबाएँ', '"CA से करवाने के काम" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-reminders]')], tip: 'यहाँ हर काम की आखिरी तारीख लिखी है।' },
+    { id: 'gstrep', own: 1, k: ['gst रिपोर्ट', 'जीएसटी रिपोर्ट', 'पोर्टल रिपोर्ट'], t: 'GST पोर्टल रिपोर्ट', s: ['नीचे "GST हिसाब" दबाएँ', '"GST पोर्टल रिपोर्ट" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-reports]')], tip: 'पोर्टल की हर रिपोर्ट का मतलब यहाँ लिखा है।' },
+    { id: 'gstwork', own: 1, k: ['काम सूची', 'काम की सूची', 'work list', 'worklist'], t: 'काम-सूची और बातचीत', s: ['नीचे "GST हिसाब" दबाएँ', '"काम-सूची और बातचीत" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-worklist]')], tip: 'किसको कौन सा काम दिया है, यहाँ दिखेगा।' },
+    { id: 'gstppl', own: 1, k: ['अकाउंटेंट', 'accountant', 'ca की अनुमति', 'सीए'], t: 'अकाउंटेंट / CA', s: ['नीचे "GST हिसाब" दबाएँ', '"अकाउंटेंट / CA और रिकॉर्ड" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-people]')], tip: 'अकाउंटेंट और CA के नाम और अनुमति यहाँ हैं।' },
+    { id: 'note', own: 1, k: ['अकाउंट का नोट', 'नोट खोलो', 'डेबिट नोट', 'क्रेडिट नोट', 'debit note', 'credit note'], t: 'अकाउंट के नोट', s: ['नीचे "अकाउंट" दबाएँ', '"🧾 नोट" दबाएँ'], page: 'accounts', go: [q1('[data-testid=tab-note]')], tip: 'नोट यहाँ हैं।' },
+    { id: 'ledgers', own: 1, k: ['अकाउंट का लेजर', 'सब खाते', 'सारे खाते', 'all accounts', 'account ledger'], t: 'अकाउंट का लेजर', s: ['नीचे "अकाउंट" दबाएँ', '"📚 लेजर" दबाएँ'], page: 'accounts', go: [q1('[data-testid=tab-ledger]')], tip: 'जो खाता देखना है, उस पर दबाएँ।' }
   ];
   window.TSC_HELP_ADD = function (g) { G = G.filter(function (x) { return x.id !== g.id; }); G.push(g); };
 
@@ -86,7 +102,7 @@
     '#tsch>div{display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;background:#F1F5FB}' +
     '#tsch header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1D4ED8;color:#fff}#tsch header b{font-size:19px;display:block}#tsch header small{font-size:14px;color:#fff}' +
     '#tsch button{min-height:46px;border:0;border-radius:12px;padding:6px 14px;font:700 16px system-ui,sans-serif;cursor:pointer;color:#0F2A4A;background:#DBEAFE}#tsch header button{background:#fff}' +
-    '#tsch-log{flex:1;overflow:auto;padding:14px}.tsch-m{background:#fff;border:1px solid #CBD5E1;border-radius:4px 14px 14px 14px;padding:10px 14px;margin:0 0 12px;overflow-wrap:anywhere}.tsch-m.me{margin-left:48px;background:#DBEAFE;border-radius:14px 4px 14px 14px}.tsch-m.bad{border:2px solid #991B1B;background:#FEF2F2;color:#991B1B;font-weight:600}' +
+    '#tsch .tsch-lg{display:flex;gap:6px;margin-top:6px}#tsch .tsch-lg button{min-height:36px;padding:2px 12px;font-size:14px;background:transparent;color:#fff;border:1.5px solid #fff}#tsch .tsch-lg button[aria-pressed=true]{background:#fff;color:#1D4ED8}#tsch-log{flex:1;overflow:auto;padding:14px}.tsch-m{background:#fff;border:1px solid #CBD5E1;border-radius:4px 14px 14px 14px;padding:10px 14px;margin:0 0 12px;overflow-wrap:anywhere}.tsch-m.me{margin-left:48px;background:#DBEAFE;border-radius:14px 4px 14px 14px}.tsch-m.bad{border:2px solid #991B1B;background:#FEF2F2;color:#991B1B;font-weight:600}' +
     '.tsch-m ol,.tsch-m ul{margin:6px 0;padding-left:22px}.tsch-m ul{list-style:disc outside}.tsch-m ol{list-style:decimal outside}.tsch-m li{display:list-item;margin:4px 0}.tsch-m p{margin:6px 0}.tsch-m .n{font-size:14px;color:#475569}#tsch .go{display:block;width:100%;margin-top:10px;background:#15803D;color:#fff}#tsch .al{display:block;width:100%;margin-top:8px;text-align:left}' +
     '#tsch-ch{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}#tsch-ch button{flex:none;background:#fff;border:1px solid #1D4ED8;color:#1D4ED8;font-weight:600;font-size:15px}' +
     '#tsch form{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #CBD5E1}#tsch input{flex:1;min-width:0;height:48px;border:1.5px solid #94A3B8;border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:#0F172A}#tsch #tsch-mic{background:#B91C1C;color:#fff;padding:6px 12px}#tsch #tsch-mic.on{background:#15803D}#tsch form [type=submit]{background:#1D4ED8;color:#fff;padding:6px 12px}' +
@@ -94,14 +110,26 @@
     '.tsch-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#tsch-bar{padding:8px 0}.tsch-b{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1.5px solid #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font:700 15px system-ui,sans-serif;cursor:pointer}.tsch-b.new{border:3px dashed #15803D;background:#F0FDF4;color:#14532D}.tsch-mini{border:1px solid #94A3B8;border-radius:12px;padding:12px;background:#F8FAFC;margin:8px 0}.tsch-mini b{display:block;margin-bottom:8px}.tsch-mini i{display:block;height:11px;border-radius:6px;background:#CBD5E1;margin:8px 0}#tsch button:disabled{opacity:.6}@media print{#tsch-bar,body.tsch-pr nav.bottom-nav,body.tsch-pr header,body.tsch-pr #tsc-move,body.tsch-pr .flow-head button{display:none!important}}.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
   document.head.appendChild(css);
   var fab, box, log, inp, mic, last = 0;
-  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (tag === 'button') e.type = 'button'; return e; }
+  // ---- भाषा: जवाब हिंदी में बनता है, फिर help-lang.js की लिस्ट से मराठी / English. लिस्ट में न हो तो हिंदी ही दिखे ----
+  var LK = 'tsc-help-lang', pickL = 'hi', ansL = 'hi', lp = null;
+  try { pickL = localStorage.getItem(LK) || (localStorage.getItem('tsc-language') === 'mr' ? 'mr' : 'hi'); } catch (e) { /* */ }
+  if (!/^(hi|mr|en)$/.test(pickL)) pickL = 'hi'; ansL = pickL;
+  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=100'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
+  function tr(t) { var F = window.TSC_HELP_LANG; return ansL === 'hi' || !F ? t : F(String(t), ansL); }
+  function langOf(t) { // सवाल की भाषा पहचानना; पक्का न हो तो ऊपर चुनी हुई
+    var s = ' ' + t.toLowerCase().replace(/[?!.,।"]/g, ' ').replace(/\s+/g, ' ') + ' ';
+    if (/[\u0900-\u097f]/.test(s)) return / (आहे|आहेत|आहेस|मध्ये|बटण|लावा|ची|चे|च्या|\S+च्या|\S+मध्ये|कुठे|कुठं|कसे|कसं|कशी|कसा|काय|किती|नाही|नाहीत|उघडा|उघड|दाखवा|दाखव|सांगा|टाकायच\S*|टाकू|करायच\S*|बनवायच\S*|बघायच\S*|झाला|झाली|झाले|मला|माझ\S+|तुटलेल\S*|गेली|गेला|पाहिजे|कोणत\S+|कोणाच\S+) /.test(s) ? 'mr' : pickL === 'mr' ? 'mr' : 'hi';
+    if (/ (kaha|kahan|kaise|kya|hai|hain|kholo|khol|karo|karna|kitna|kitni|mein|ka|ki|ke|batao|dikhao|nahi|kuthe|kasa|kase|aahe|ahe) /.test(s)) return pickL === 'en' ? 'hi' : pickL;
+    return /^ (open|show|how|where|what|which|why|is|are|can|find|take|please|check|add|create|make|change|tell) /.test(s) || / (the|my|is|are|how|where|what|which|wrong) /.test(s) ? 'en' : pickL;
+  }
+  function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = cls === 'raw' ? text : tr(text); if (tag === 'button') e.type = 'button'; return e; }
   function say(parts, cls) { // parts: 'लिखावट' | {ol} | {ul} | {n} | DOM. सब कुछ textContent से, इसलिए नाम में कुछ भी हो, सुरक्षित
     var m = mk('div', 'tsch-m' + (cls ? ' ' + cls : ''));
     [].concat(parts).forEach(function (p) {
       if (!p) return; if (p.nodeType) return m.appendChild(p);
       if (p.ol || p.ul) { var l = mk(p.ol ? 'ol' : 'ul'); (p.ol || p.ul).forEach(function (x) { l.appendChild(mk('li', '', x)); }); return m.appendChild(l); }
       if (p.b) { var t = mk('p'); t.appendChild(mk('b', '', p.b)); return m.appendChild(t); }
-      m.appendChild(mk('p', p.n ? 'n' : '', p.n || p));
+      m.appendChild(mk('p', cls === 'me' ? 'raw' : p.n ? 'n' : '', p.n || p));
     });
     log.appendChild(m); m.scrollIntoView({ block: 'nearest' }); return m;
   }
@@ -112,9 +140,10 @@
   function build() {
     if (box) return;
     box = mk('div'); box.id = 'tsch'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'Help');
-    var w = mk('div'), h = mk('header'), t = mk('div'), x = mk('button', '', 'बंद करें'); t.appendChild(mk('b', '', 'Help')); t.appendChild(mk('small', '', 'रास्ता बताता है, कुछ बदलता नहीं')); h.appendChild(t); h.appendChild(x); x.onclick = close;
+    var w = mk('div'), h = mk('header'), t = mk('div'), x = mk('button', '', 'बंद करें'); t.appendChild(mk('b', '', 'Help')); t.appendChild(mk('small', '', 'रास्ता बताता है, कुछ बदलता नहीं'));
+    var lg = mk('div', 'tsch-lg'); lg.setAttribute('role', 'group'); lg.setAttribute('aria-label', 'भाषा'); [['hi', 'हिंदी'], ['mr', 'मराठी'], ['en', 'English']].forEach(function (x) { var b = mk('button', 'raw', x[1]); b.setAttribute('data-l', x[0]); b.setAttribute('aria-pressed', String(x[0] === pickL)); b.onclick = function () { pickL = ansL = x[0]; try { localStorage.setItem(LK, pickL); } catch (e) { /* */ } needLang().then(function () { box.remove(); box = null; open(); }); }; lg.appendChild(b); }); t.appendChild(lg); h.appendChild(t); h.appendChild(x); x.onclick = close;
     log = mk('div'); log.id = 'tsch-log'; log.setAttribute('aria-live', 'polite'); var ch = mk('div'); ch.id = 'tsch-ch';
-    var f = mk('form'); inp = mk('input'); inp.placeholder = 'लिखें या 🎤 दबाकर बोलें'; inp.setAttribute('aria-label', 'Help से सवाल'); inp.autocomplete = 'off'; mic = mk('button', '', '🎤'); mic.id = 'tsch-mic'; mic.setAttribute('aria-label', 'बोलकर पूछें'); mic.onclick = listen;
+    var f = mk('form'); inp = mk('input'); inp.placeholder = tr('लिखें या 🎤 दबाकर बोलें'); inp.setAttribute('aria-label', tr('Help से सवाल')); inp.autocomplete = 'off'; mic = mk('button', '', '🎤'); mic.id = 'tsch-mic'; mic.setAttribute('aria-label', 'बोलकर पूछें'); mic.onclick = listen;
     var s = mk('button', '', 'भेजें'); s.type = 'submit'; f.appendChild(inp); f.appendChild(mic); f.appendChild(s);
     f.onsubmit = function (e) { e.preventDefault(); var v = inp.value.trim(); inp.value = ''; if (v) ask(v); };
     [h, log, ch, f].forEach(function (e) { w.appendChild(e); }); box.appendChild(w); document.body.appendChild(box);
@@ -122,10 +151,11 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && box.classList.contains('on')) close(); });
   }
   function open() {
+    if (box) ansL = pickL; if (ansL !== 'hi' && !window.TSC_HELP_LANG && !lp) return needLang().then(open);
     build(); box.classList.add('on'); clearTip();
     who().then(function () {
       var list = me.own ? ['पार्टी के लेजर में फर्क कहाँ है?', 'Tally से मिलान में फर्क कहाँ है?', 'GST में क्या अटका है?', '3B जनरेट करना है', 'कौन सी एंट्री गलत हेड में है?', '5000 की एंट्री कहाँ गई?', 'कोटेशन स्क्रीन पर प्रिंट बटन लगाओ', 'MRP कहाँ बदलेगी?'] : ['चालान कहाँ डालूँ?', 'कोटेशन कैसे बनेगा?', 'सेल बिल कहाँ बनेगा?', 'टूटा हुआ माल कहाँ लिखूँ?', 'गोदाम से गोदाम माल कैसे भेजूँ?', 'पर्ची की फोटो कहाँ डालूँ?'];
-      var ch = $('#tsch-ch'); ch.textContent = ''; list.forEach(function (x) { var b = mk('button', '', x); b.onclick = function () { ask(x); }; ch.appendChild(b); });
+      var ch = $('#tsch-ch'); ch.textContent = ''; list.forEach(function (x) { var b = mk('button', '', x); b.onclick = function () { ask(x, pickL); }; ch.appendChild(b); });
       if (!log.children.length) say([{ b: 'नमस्ते! क्या मदद करूँ?' }, me.own ? 'दिक्कत बताइए या पूछिए कि काम कहाँ होगा। मैं वहाँ तक ले जाऊँगा।' : 'पूछिए कि कौन सी एंट्री कहाँ होगी। किसी आइटम का स्टॉक या MRP भी पूछ सकते हैं।']);
     });
   }
@@ -139,50 +169,61 @@
     var R = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!R) return say('इस फोन के browser में बोलने की सुविधा नहीं है। क्या करें: Chrome में खोलें, या लिखकर पूछें।', 'bad');
     if (rec) { try { rec.stop(); } catch (e) { /* */ } return; }
-    var lang = 'hi-IN'; try { if (localStorage.getItem('tsc-language') === 'mr') lang = 'mr-IN'; } catch (e) { /* */ }
-    rec = new R(); rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1; mic.classList.add('on'); inp.placeholder = 'सुन रहा हूँ, बोलिए…';
+    var lang = { hi: 'hi-IN', mr: 'mr-IN', en: 'en-IN' }[pickL];
+    rec = new R(); rec.lang = lang; rec.interimResults = false; rec.maxAlternatives = 1; mic.classList.add('on'); inp.placeholder = tr('सुन रहा हूँ, बोलिए…');
     rec.onresult = function (e) { var s = e.results[0][0].transcript; if (s) ask(s); };
     rec.onerror = function (e) { if (e.error === 'aborted') return; say(e.error === 'not-allowed' ? 'माइक की अनुमति बंद है। क्या करें: browser की सेटिंग में इस साइट का माइक चालू करें।' : 'आवाज़ साफ़ नहीं आई। क्या करें: फिर से 🎤 दबाकर बोलें, या लिखकर पूछें।', 'bad'); };
-    rec.onend = function () { rec = null; mic.classList.remove('on'); inp.placeholder = 'लिखें या 🎤 दबाकर बोलें'; };
+    rec.onend = function () { rec = null; mic.classList.remove('on'); inp.placeholder = tr('लिखें या 🎤 दबाकर बोलें'); };
     try { rec.start(); } catch (e) { rec = null; mic.classList.remove('on'); }
   }
 
   // ---- सवाल समझना (फोन में ही, AI को कुछ नहीं जाता) ----
   function norm(s) { return ' ' + String(s).toLowerCase().normalize('NFC').replace(/(\d),(?=\d)/g, '$1').replace(/़/g, '').replace(/[?!।,"“”]/g, ' ').replace(/\s+/g, ' ') + ' '; }
-  function hit(g, s) { var n = 0; g.k.forEach(function (w) { var x = norm(w).trim(); if (/^[a-z0-9 &-]+$/.test(x) ? s.indexOf(' ' + x) >= 0 : s.indexOf(x) >= 0) n = Math.max(n, x.length); }); return n; }
+  // एक ही नाम अलग-अलग तरह से बोला या लिखा जाए (परचेज / परचेस / purchase), तो यहाँ एक जैसा बन जाता है. सिर्फ़ रास्ता पहचानने के लिए
+  var SAME = [[/पर्?चे[जसझ]ि?ं?ग?|पर्?चै[जस]|पर्चे[जस]|purchas(e|ing)|parchase|parches|परचेज़|खरीदी|खरेदी/g, 'purchase'], [/रेजिस्टर|रजिस्ट्रर|रजिस्ट्रार|रजीस्टर|registers?|rajister|नोंदवही/g, 'रजिस्टर'], [/बील|बिल्स|(^| )bills?(?= )/g, '$1बिल'], [/चलान|चल्लान|challans?|chalan/g, 'चालान'], [/कोटेसन|कोटशन|कोट्स|quotations?|quotes?(?= )|quotes/g, 'कोटेशन'], [/रिपोर्ट्स|रीपोर्ट|reports?|अहवाल/g, 'रिपोर्ट'], [/हिस्टरी|हिस्ट्ररी|history/g, 'हिस्ट्री'], [/सप्लायर्स|सप्लाइयर|suppliers?|पुरवठादार/g, 'सप्लायर'], [/एकाउंट|अकाउन्ट|एकाउन्ट|अकौंट|अकाउंट्स|accounts?(?= )/g, 'अकाउंट'], [/लेजऱ|लेझर|लेज़र|ledgers?/g, 'लेजर'], [/ट्रान्सफर|ट्रांसफ़र|ट्रांस्फर|transfer/g, 'ट्रांसफर'], [/गोडाउन|गोडावून|गोडाऊन|godowns?/g, 'गोदाम'], [/रिटन|रिटर्न्स|returns?/g, 'रिटर्न'], [/सेल्स|सेल्|sales?(?= )|विक्री|बिक्री/g, 'सेल'], [/स्लीप|slips?/g, 'स्लिप'], [/केश|cash/g, 'कैश'], [/जी एस टी|जी\.एस\.टी|gst(?=[ र])/g, 'जीएसटी'], [/स्टाक|स्टोक|stocks?/g, 'स्टॉक'], [/प्रॉडक्ट|प्रोडक्ट|products?|items?(?= )|आयटम|आईटम/g, 'आइटम'], [/कस्टमर्स?|customers?|गिऱ्हाईक|ग्राहकां?/g, 'ग्राहक'], [/स्टाफ़|staff|कर्मचारी/g, 'स्टाफ'], [/नवीन|नवा |नवे |नई |नये |नए |(^| )new /g, '$1नया '], [/बॅंक|बँक|bank/g, 'बैंक'], [/स्टेटमेन्ट|statement/g, 'स्टेटमेंट'], [/suspense|सस्पेन्स/g, 'सस्पेंस'], [/opening|ओपनींग/g, 'ओपनिंग'], [/ओसीआर|ओ सी आर/g, 'ocr'], [/एआई|ए आई/g, 'ai'], [/डैमेज्?ड?|डॅमेज|डेमेज/g, 'damage'], [/ऐड|एड(?= )|ॲड|अॅड/g, 'add'], [/ +/g, ' ']];
+  function canon(s) { SAME.forEach(function (x) { s = s.replace(x[0], function (m, a) { return x[1].replace('$1', typeof a === 'string' && a === ' ' ? ' ' : ''); }); }); return s; }
+  var OPEN = / (खोल\S*|ओपन|open|ले चल\S*|ले जा\S*|दिखा\S*|show|go to|take me|उघड\S*|दाखव\S*|kholo|khol|dikhao|जाना है) /, HOW = /कैसे|कैसी|कैसा|कहाँ|कहां|किधर|कसे|कसं|कशी|कुठे|कुठं| how | where |kaise|kaha/;
+  function hit(g, s) { var n = 0; g.k.forEach(function (w) { var x = canon(norm(w)).trim(); if (/^[a-z0-9 &-]+$/.test(x) ? s.indexOf(' ' + x) >= 0 : s.indexOf(x) >= 0) n = Math.max(n, x.length); }); return n; }
+  function near(s) { // सीधा न मिले तो आवाज़ से: बटन के नाम के सारे शब्द सवाल में हों, तभी
+    var q = s.trim().split(' ').map(bone).filter(Boolean), b = null, top = 0;
+    G.forEach(function (g) { g.k.concat(g.t).forEach(function (w) { var k = canon(norm(w)).trim().split(' ').map(bone).filter(Boolean), n = k.join('').length; if (n > 3 && n > top && allowed(g) && k.every(function (x) { return q.indexOf(x) >= 0; })) { top = n; b = g; } }); }); return b;
+  }
   function allowed(g) { return g.own ? me.own : g.mgr ? me.own || me.mgr : true; }
-  var FILL = /^(का|की|के|को|में|मे|से|पर|है|हैं|हे|क्या|कितना|कितनी|कितने|कितन|और|मुझे|बताओ|बताइए|बता|दो|दिखाओ|दिखा|चाहिए|स्टॉक|स्टाक|stock|mrp|एमआरपी|रेट|rate|price|भाव|कीमत|नग|पीस|piece|अभी|कहाँ|कहां|कैसे|करना|करनी|करो|कर|बदलना|बदलनी|बदलेगी|बदलेगा|बदल|बदलो|बदलूँ|बदलू|update|आहे|किती|सांगा|कुठे|the|of|is|what|how|much|show|me|रुपये|रुपए|rs|नया|नई|गोदाम|available|बचा|कुल|हमारे|पास|खाली|edit|item|आइटम|\d{2,}|₹\d+)$/;
+  var FILL = /^(का|की|के|को|में|मे|से|पर|है|हैं|हे|क्या|कितना|कितनी|कितने|कितन|और|मुझे|बताओ|बताइए|बता|दो|दिखाओ|दिखा|चाहिए|स्टॉक|स्टाक|stock|mrp|एमआरपी|रेट|rate|price|भाव|कीमत|नग|पीस|piece|अभी|कहाँ|कहां|कैसे|करना|करनी|करो|कर|बदलना|बदलनी|बदलेगी|बदलेगा|बदल|बदलो|बदलूँ|बदलू|update|आहे|किती|सांगा|कुठे|the|of|is|what|how|much|show|me|रुपये|रुपए|rs|नया|नई|गोदाम|available|बचा|कुल|हमारे|पास|खाली|edit|item|items|आइटम|खोलो|खोल|खोलना|खोलिए|ओपन|open|kholo|उघडा|उघड|दाखवा|दाखव|बघा|चा|ची|चे|च्या|मध्ये|आणि|please|गेली|गेला|गेले|झाली|सापडत|मिळत|नाही|do|we|have|in|many|for|are|there|my|our|\d{2,}|₹\d+)$/;
   function itemWords(s) { return s.trim().split(' ').filter(function (w) { return w && !FILL.test(w); }).join(' '); }
 
-  function ask(text) {
-    say(text, 'me'); var id = ++last, s = norm(text);
-    return who().then(function () { if (id === last) return answer(s); }).catch(function (e) { say((e && e.message || 'जानकारी नहीं आई') + ' क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); });
+  function ask(text, lang) {
+    var id = ++last, s = norm(text); ansL = lang || langOf(text); say(lang ? tr(text) : text, 'me');
+    return needLang().then(who).then(function () { if (id === last) return answer(s); }).catch(function (e) { say((e && e.message || 'जानकारी नहीं आई') + ' क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); });
   }
   function answer(s) {
     var has = function (re) { return re.test(s); };
-    if (has(/खरीद(ी)? ?(का )?(रेट|भाव|कीमत)|purchase rate|cost|लागत|मार्जिन|margin/) && !me.own) return no('खरीद का रेट');
-    if (has(/पुरानी स्क्रीन|स्क्रीन वापस|पहले जैसी स्क्रीन/) || has(/(बटन|button).*(लगा|जोड|हटा|निकाल|चाहिए|दो )|(लगाओ|जोडो).*(बटन|button)/)) return me.own ? screenAsk(s) : no('स्क्रीन पर बटन लगाना');
-    var dikkat = has(/फर्क|फरक|अटक|दिक्कत|गलत|गडबड|क्यों|नहीं मिल|मिलान|बाकी|क्या है|problem|mismatch/);
-    if (has(/tally|टैली|टेली|टॅली/)) return !me.own ? no('Tally का हिसाब') : dikkat ? tally(s) : guide(G.filter(function (g) { return g.id === 'tally'; })[0]);
+    if (has(/खरीद(ी)? ?(का )?(रेट|भाव|कीमत)|purchase rate|cost|लागत|मार्जिन|margin|खरेदी (दर|किंमत|भाव)|खरेदीचा (दर|भाव)|purchase price|buying (price|rate)/) && !me.own) return no('खरीद का रेट');
+    if (has(/पुरानी स्क्रीन|स्क्रीन वापस|पहले जैसी स्क्रीन/) || has(/(बटन|बटण|button).*(लगा|लाव|जोड|हटा|निकाल|काढ|चाहिए|पाहिजे|दो )|(लगाओ|जोडो| add | put | remove | need ).*(बटन|button)/)) return me.own ? screenAsk(s) : no('स्क्रीन पर बटन लगाना');
+    var dikkat = has(/फर्क|फरक|अटक|दिक्कत|गलत|गडबड|क्यों|नहीं मिल|मिलान|बाकी|क्या है|problem|mismatch|चुक|चूक|अडक|difference|pending|stuck|wrong|error|काय आहे/);
+    if (has(/tally|टैली|टेली|टॅली/)) return !me.own ? no('Tally का हिसाब') : dikkat ? tally(s) : guide(G.filter(function (g) { return g.id === 'tally'; })[0], OPEN.test(s) && !HOW.test(s));
     if (me.own && (has(/3b|3 b|3बी|थ्री बी/) || (has(/gst|जीएसटी|itc|इनपुट| 2b|2बी/) && dikkat))) return gst(s);
-    if (me.own && has(/गलत (हेड|खाते|जगह|एंट्री)|(हेड|खाते) में गलत|हेड गलत/)) return heads();
-    if (has(/(एंट्री|entry|रकम|पेमेंट|payment|पैसा|पैसे).*(कहाँ|कहां|ढूंढ|ढूँढ|खोज|नहीं मिल|किस (हेड|खाते))/) && !has(/कहाँ (करूँ|करू|डाल|होगी|लिख)|कहां (करू|डाल|होगी|लिख)/)) return me.own ? entry(s) : no('अकाउंट की एंट्री');
-    if (has(/पार्टी|लेजर|लेजऱ|ledger|party|बाकी कितना|कितना देना|उधार/) && !has(/नई पार्टी/)) return me.own ? party(s) : no('पार्टी का हिसाब');
-    var rate = has(/ (mrp|एमआरपी|रेट|rate|भाव|कीमत|price)/), change = has(/बदल|कर दो|करो|update|edit|सुधार/), w = itemWords(s);
+    if (me.own && has(/गलत (हेड|खाते|जगह|एंट्री)|(हेड|खाते) में गलत|हेड गलत|wrong head|चुकीच्या (हेड|खात्या)|चुकीचा हेड/)) return heads();
+    if (has(/(एंट्री|entry|रकम|पेमेंट|payment|पैसा|पैसे).*(कहाँ|कहां|ढूंढ|ढूँढ|खोज|नहीं मिल|किस (हेड|खाते)|कुठे|कुठं|सापड| where |missing)|where .*(entry|payment)|find .*(entry|payment)/) && !has(/कहाँ (करूँ|करू|डाल|होगी|लिख)|कहां (करू|डाल|होगी|लिख)|कुठे (टाक|कर|लिह)/)) return me.own ? entry(s) : no('अकाउंट की एंट्री');
+    if (!(OPEN.test(s) && has(/अकाउंट|account|सब खाते|सारे खाते/)) && has(/पार्टी|लेजर|लेजऱ|ledger|party|बाकी कितना|कितना देना|उधार/) && !has(/नई पार्टी/)) return me.own ? party(s) : no('पार्टी का हिसाब');
+    var rate = has(/ (किंमत|दर |mrp|एमआरपी|रेट|rate|भाव|कीमत|price)/), change = has(/बदल|कर दो|करो|update|edit|change|सुधार/), w = itemWords(s);
     if (rate && change) { if (!me.own) return no('MRP या रेट बदलना'); return item(w, true); }
-    if (has(/टूट|तुटल|खराब|damage|broken/) && (me.own || me.mgr) && !has(/गोदाम|बिल|खरीद|नोट्स/)) { // दो जगह होती है, इसलिए पूछो
+    if (has(/टूट|तुटल|खराब|डैमेज|damage|broken/) && !/स्टॉक/.test(canon(s)) && (me.own || me.mgr) && !has(/गोदाम|बिल|खरीद|नोट्स/)) { // दो जगह होती है, इसलिए पूछो
       var pick = function (id, t) { var b = mk('button', 'al', t); b.onclick = function () { guide(G.filter(function (g) { return g.id === id; })[0]); }; return b; };
       return say([{ b: 'माल कब टूटा?' }, pick('short', 'खरीद में ही टूटा या कम आया'), pick('damaged', 'बाद में गोदाम में टूटा')]);
     }
-    var bg = null, top = 0; G.forEach(function (g) { var n = hit(g, s); if (!n) return; if (allowed(g)) n += 0.5; if (n > top) { top = n; bg = g; } });
-    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा/)) && w && !(bg && top > 6)) return item(w, false);
-    if (bg && allowed(bg)) return guide(bg);
+    var bg = null, top = 0, cs = canon(s), op = OPEN.test(s) && !HOW.test(s); G.forEach(function (g) { var n = hit(g, cs); if (!n) return; if (allowed(g)) n += 0.5; if (n > top) { top = n; bg = g; } });
+    if ((rate || has(/स्टॉक|stock|कितन|किती|बचा|how many|how much/)) && w && !(bg && top > 6)) return item(w, false);
+    if (!bg) bg = near(cs);
+    if (bg && allowed(bg)) return guide(bg, op);
     if (bg) return bg.own ? no(bg.t) : say(bg.t + ' आपके login में नहीं है। क्या करें: यह काम मैनेजर या मालिक से करवाएँ।', 'bad');
     var nb = navs().filter(function (b) { return !b.classList.contains('voice-nav') && txt(b).toLowerCase().split(/[\s↔&/]+/).some(function (p) { return p.length > 2 && s.indexOf(norm(p).trim()) >= 0; }); })[0]; // आगे जुड़े नए बटन
-    if (nb) return guide({ id: 'nav', t: txt(nb), s: ['नीचे "' + txt(nb) + '" दबाएँ'], go: [function () { return nb; }], tip: '"' + txt(nb) + '" खुल गया।' });
+    if (nb) return guide({ id: 'nav', t: txt(nb), s: ['नीचे "' + txt(nb) + '" दबाएँ'], go: [function () { return nb; }], tip: '"' + txt(nb) + '" खुल गया।' }, op);
     say(['यह सवाल मैं समझ नहीं पाया। अंदाज़े से गलत रास्ता नहीं बताऊँगा।', 'क्या करें: काम का नाम बोलें, जैसे "चालान", "कोटेशन", "सेल बिल" या "ट्रांसफर"।'], 'bad');
   }
-  function guide(g) { say([{ b: g.t }, { ol: g.s }, g.why ? 'क्या होगा: ' + g.why : null, goBtn('वहाँ ले चलो', function () { leave(function () { run(g); }); }), NOTE]); }
+  function guide(g, op) {
+    if (op) return leave(function () { run(g); }); // "खोलो" कहा है, तो बीच में बटन न दबवाओ
+    say([{ b: g.t }, { ol: g.s }, g.why ? 'क्या होगा: ' + g.why : null, goBtn('वहाँ ले चलो', function () { leave(function () { run(g); }); }), NOTE]); }
   function item(w, edit) {
     if (!w) return say('किस आइटम का? क्या करें: नाम या कोड भी बोलें, जैसे "बिब कॉक की MRP"।', 'bad');
     guide({ id: 'item', t: edit ? 'MRP आप खुद बदलेंगे, मैं जगह दिखाता हूँ' : '"' + w + '" का स्टॉक और MRP', s: edit ? ['Home पर आइटम ढूँढें', 'सही आइटम पर "Edit" दबाएँ', 'नई MRP लिखकर सेव करें'] : ['Home पर खोज में "' + w + '" लिखें', 'हर आइटम के सामने स्टॉक, गोदाम और MRP दिखेगी'], why: edit ? 'नई MRP आगे के कोटेशन और बिल में आएगी। पुराने बिल नहीं बदलेंगे।' : null, find: w, edit: edit, go: [NAV.home], tip: edit ? 'सही आइटम देखकर "Edit" आप खुद दबाएँ।' : 'नीचे देखें: हर आइटम के सामने स्टॉक और MRP है।' });
@@ -193,17 +234,20 @@
     var D = { 'क': 'k', 'ख': 'k', 'ग': 'g', 'घ': 'g', 'च': 'c', 'छ': 'c', 'ज': 'j', 'झ': 'j', 'ट': 't', 'ठ': 't', 'ड': 'd', 'ढ': 'd', 'ण': 'n', 'त': 't', 'थ': 't', 'द': 'd', 'ध': 'd', 'न': 'n', 'प': 'p', 'फ': 'f', 'ब': 'b', 'भ': 'b', 'म': 'n', 'र': 'r', 'ल': 'l', 'ळ': 'l', 'व': 'v', 'श': 's', 'ष': 's', 'स': 's', 'ं': 'n', 'ँ': 'n' };
     return w.toLowerCase().replace(/ph/g, 'f').replace(/ch/g, 'C').replace(/sh/g, 's').replace(/([bdgjkt])h/g, '$1').replace(/ck|q|c/g, 'k').replace(/C/g, 'c').replace(/z/g, 'j').replace(/x/g, 'ks').replace(/w/g, 'v').replace(/m/g, 'n').replace(/[\u0900-\u097F]/g, function (c) { return D[c] || ''; }).replace(/[^a-z0-9]|[aeiouyh]/g, '').replace(/(.)\1+/g, '$1');
   }
-  var PFILL = /^(पार्टी|party|लेजर|ledger|फर्क|फरक|गलती|गडबड|दिक्कत|कहाँ|कहां|क्यों|हिसाब|खाता|खाते|बाकी|बकाया|उधार|देना|लेना|मिल|नहीं|रहा|रही|आ|हो|गई|गया|देखो|देखना|जाँच|चेक|check|कोई|किस|क्यूँ|एंट्री)$/;
+  var PFILL = /^(पार्टी|party|लेजर|ledger|फर्क|फरक|गलती|गडबड|दिक्कत|कहाँ|कहां|क्यों|हिसाब|खाता|खाते|बाकी|बकाया|उधार|देना|लेना|मिल|नहीं|रहा|रही|आ|हो|गई|गया|देखो|देखना|जाँच|चेक|check|कोई|किस|क्यूँ|एंट्री|difference|where|wrong|in|of|the|खात्यात|खात्याचा|पार्टीच्या|लेजरमध्ये|कुठे|चूक|balance|statement|काय|इथे)$/;
   function party(s) {
     var ws = s.trim().split(' ').filter(function (w) { return w && !PFILL.test(w) && !FILL.test(w) && bone(w).length > 1; });
     var get = parties ? Promise.resolve(parties) : Promise.all(['current', 'last'].map(function (t) { return read('/api/parties?tab=' + t + '&q='); })).then(function (r) { var seen = {}; parties = []; r.forEach(function (x, i) { (x.rows || []).forEach(function (p) { if (!seen[p.id]) { seen[p.id] = 1; p.tab = i ? 'last' : 'current'; parties.push(p); } }); }); setTimeout(function () { parties = null; }, 60000); return parties; });
+    var op = OPEN.test(s) && !HOW.test(s) && !/फर्क|फरक|अटक|गलत|चुक|चूक|दिक्कत|difference|wrong/.test(s);
+    if (!ws.length && op) return leave(function () { run({ id: 'plist', go: [NAV.party], tip: 'यहाँ पार्टी का नाम ढूँढकर उस पर दबाएँ।' }); });
+    var see = op ? function (p) { return Promise.resolve(leave(function () { run({ id: 'party', go: [NAV.party], party: { name: p.name, tab: p.tab }, refs: [], tip: 'यह रहा ' + p.name + ' का लेजर।' }); })); } : check;
     if (!ws.length) return say([{ b: 'किस पार्टी का लेजर देखूँ?' }, 'पार्टी का नाम भी बोलें, जैसे "राज ट्रेडर्स के लेजर में फर्क कहाँ है"।', goBtn('पार्टी की लिस्ट खोलो', function () { leave(function () { run({ id: 'plist', go: [NAV.party], tip: 'यहाँ पार्टी का नाम ढूँढकर उस पर दबाएँ।' }); }); })]);
     return get.then(function (list) {
       var q = ws.map(bone), sc = list.map(function (p) { var b = (p.name + ' ' + (p.aliases || '')).split(/[\s.,&()/-]+/).map(bone).filter(Boolean), n = 0; q.forEach(function (x) { if (b.indexOf(x) >= 0) n += 2; else if (x.length > 2 && b.some(function (y) { return y.length > 2 && (y.indexOf(x) === 0 || x.indexOf(y) === 0); })) n += 1; }); return { p: p, n: n }; }).filter(function (x) { return x.n > 0; }).sort(function (a, b) { return b.n - a.n; });
       if (!sc.length) return say('इस नाम की पार्टी नहीं मिली। क्या करें: नाम का पहला शब्द बोलें या लिखें।', 'bad');
       var top = sc.filter(function (x) { return x.n === sc[0].n; });
-      if (top.length === 1) return check(top[0].p);
-      say([{ b: 'इनमें से कौन सी पार्टी?' }].concat(top.slice(0, 6).map(function (x) { var b = mk('button', 'al', x.p.name); b.onclick = function () { check(x.p).catch(function () { say('लेजर नहीं आया। क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); }); }; return b; })));
+      if (top.length === 1) return see(top[0].p);
+      say([{ b: 'इनमें से कौन सी पार्टी?' }].concat(top.slice(0, 6).map(function (x) { var b = mk('button', 'al', x.p.name); b.onclick = function () { see(x.p).catch(function () { say('लेजर नहीं आया। क्या करें: इंटरनेट देखकर फिर पूछें।', 'bad'); }); }; return b; })));
     });
   }
   function check(p) {
@@ -309,7 +353,7 @@
   function where(l) { return (l.party ? l.party + ', ' : '') + (H[l.acc] || l.acc); }
   function fix(v) { return v.sk === 'BANK' ? 'सुधारने की जगह: अकाउंट में "🏦 बैंक", उसी महीने की चढ़ी हुई एंट्री।' : v.sk === 'QUICK' ? 'सुधारने की जगह: अकाउंट में "✍️ एंट्री", उसी महीने में वह एंट्री खोलकर वापस लें और सही हेड में फिर डालें।' : v.sk === 'PBILL' ? 'यह Purchase बिल से अपने आप आई है, इसलिए बिल में ही सुधरेगी।' : ''; }
   function ledGo(text, v) { var l = side(v); return goSay(text, { id: 'led', page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: { n: l.party || H[l.acc] || l.acc, d: v.d, a: Number(l.dr || l.cr) }, tip: 'यह रही वह एंट्री। ' + fix(v) }); }
-  function withBooks(fn) { var m = say('⏳ इस साल की एंट्री पढ़ रहा हूँ…'); return books(function (t) { m.textContent = '⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना ' + t; }).then(function (b) { m.remove(); return fn(b); }, function (e) { m.remove(); throw e; }); }
+  function withBooks(fn) { var m = say('⏳ इस साल की एंट्री पढ़ रहा हूँ…'); return books(function (t) { m.textContent = tr('⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना ' + t); }).then(function (b) { m.remove(); return fn(b); }, function (e) { m.remove(); throw e; }); }
   function entry(s) {
     var nums = (s.match(/\d+(\.\d+)?/g) || []).map(Number).filter(function (n) { return n >= 10; }), q = wordsOf(s, /^(एंट्री|entry|रकम|पेमेंट|payment|पैसा|पैसे|वाली|वाला|ढूंढो|ढूँढो|खोजो|हेड|खाते|₹.*|रु)$/);
     if (!nums.length && !q.length) return say([{ b: 'कौन सी एंट्री ढूँढूँ?' }, 'रकम या नाम बोलें, जैसे "5000 की एंट्री कहाँ गई" या "लाइट बिल की एंट्री कहाँ है"।', goSay('सस्पेंस देखो', G.filter(function (g) { return g.id === 'susp'; })[0])]);
@@ -368,7 +412,7 @@
       if (!k) return say(['यह बटन तैयार लिस्ट में नहीं है, इसलिए अभी नहीं लग सकता।', 'अभी ये लग सकते हैं: प्रिंट, Back, Undo, खाली रो हटाएँ।', 'क्या करें: नया बटन चाहिए तो Claude की चैट में लिखें। बनकर और जाँच के बाद वह इस लिस्ट में जुड़ जाएगा।'], 'bad');
       var t = s.replace(KIND[k][1], ' '), at = Object.keys(SCR).filter(function (x) { return SCR[x][1].test(t); })[0] || curScr();
       if (!at) return say('कौन सी स्क्रीन पर? क्या करें: स्क्रीन का नाम भी बोलें, जैसे "कोटेशन स्क्रीन पर प्रिंट बटन लगाओ"।', 'bad');
-      var have = cfg.screens[at] || [], off = /(बटन|button) *(को )?(हटा|निकाल)/.test(s);
+      var have = cfg.screens[at] || [], off = /(बटन|बटण|button) *(को )?(हटा|निकाल|काढ)| remove .*button/.test(s);
       if ((k === 'undo' || k === 'empty') && !SCR[at][3]) return say('"' + SCR[at][0] + '" स्क्रीन पर भरने वाली लाइनें नहीं हैं, इसलिए यह बटन वहाँ काम नहीं करेगा।', 'bad');
       if (k === 'back' && at === 'home') return say('Home सबसे पहली स्क्रीन है, वहाँ Back बटन का काम नहीं है।', 'bad');
       if ((have.indexOf(k) >= 0) !== off) return say(off ? 'यह बटन उस स्क्रीन पर है ही नहीं।' : 'यह बटन "' + SCR[at][0] + '" पर पहले से लगा है।');
@@ -380,8 +424,8 @@
   function preview(at, next, nk) {
     var mini = mk('div', 'tsch-mini'); mini.appendChild(mk('b', '', SCR[at][0])); mini.appendChild(chipRow(next, nk)); [100, 80, 60].forEach(function (w) { var i = mk('i'); i.style.width = w + '%'; mini.appendChild(i); });
     var yes = goBtn('Confirm (पक्का करें)', function () {
-      yes.disabled = no_.disabled = true; yes.textContent = 'लग रहा है…';
-      saveScreen(at, next).then(function () { yes.remove(); no_.remove(); m.appendChild(mk('p', 'n', 'Confirm दबाया गया।')); var id = SCR[at][2], g = G.filter(function (x) { return x.id === id; })[0]; say([{ b: 'स्क्रीन बदल गई' }, 'दूसरे फोन में 10 मिनट के अंदर या Refresh करने पर दिखेगी।', g && at !== 'sale' ? goSay('स्क्रीन खोलकर देखो', { id: g.id, page: g.page, go: g.go, tip: 'बटन ऊपर लगे हैं।' }) : null]); }, function (e) { yes.disabled = no_.disabled = false; yes.textContent = 'Confirm (पक्का करें)'; say(e.message + ' क्या करें: इंटरनेट देखकर फिर Confirm दबाएँ।', 'bad'); });
+      yes.disabled = no_.disabled = true; yes.textContent = tr('लग रहा है…');
+      saveScreen(at, next).then(function () { yes.remove(); no_.remove(); m.appendChild(mk('p', 'n', 'Confirm दबाया गया।')); var id = SCR[at][2], g = G.filter(function (x) { return x.id === id; })[0]; say([{ b: 'स्क्रीन बदल गई' }, 'दूसरे फोन में 10 मिनट के अंदर या Refresh करने पर दिखेगी।', g && at !== 'sale' ? goSay('स्क्रीन खोलकर देखो', { id: g.id, page: g.page, go: g.go, tip: 'बटन ऊपर लगे हैं।' }) : null]); }, function (e) { yes.disabled = no_.disabled = false; yes.textContent = tr('Confirm (पक्का करें)'); say(e.message + ' क्या करें: इंटरनेट देखकर फिर Confirm दबाएँ।', 'bad'); });
     }), no_ = mk('button', 'al', 'रद्द करें'); no_.onclick = function () { yes.remove(); no_.remove(); say('ठीक है, कुछ नहीं बदला।'); };
     var m = say([{ b: 'प्रीव्यू: "' + SCR[at][0] + '" ऐसी दिखेगी' }, mini, { ul: [nk ? TELL[nk] : 'बाकी बटन वैसे ही रहेंगे।', 'सिर्फ़ स्क्रीन बदलेगी, कोई आंकड़ा नहीं।', 'जिसके login में यह स्क्रीन खुलती है, उसे दिखेगा।'] }, yes, no_]);
   }
@@ -416,7 +460,7 @@
     clearTip(); var t = mk('div'), b = mk('button', '', 'ठीक है'); t.id = 'tsch-tip'; t.setAttribute('role', 'status'); t.appendChild(mk('span', '', text)); t.appendChild(b); b.onclick = clearTip; document.body.appendChild(t);
     els = (els || []).filter(Boolean); els.forEach(function (e) { e.classList.add('tsch-glow'); }); if (els[0]) els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, led: g.led, gq: g.gq, mark: g.mark, slot: g.slot, page: g.page, t: Date.now() })); } catch (e) { /* */ } }
+  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, led: g.led, gq: g.gq, mark: g.mark, slot: g.slot, page: g.page, l: ansL, t: Date.now() })); } catch (e) { /* */ } }
   function run(g) {
     if (box) box.classList.remove('on'); clearTip();
     var want = g.page || '';
@@ -475,8 +519,9 @@
     place(); setInterval(place, 800); document.addEventListener('click', function () { setTimeout(drawBar, 120); });
     var p = null; try { p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); sessionStorage.removeItem(PEND); } catch (e) { /* */ }
     if (!p || Date.now() - p.t > 60000) return;
+    if (/^(mr|en)$/.test(p.l)) ansL = p.l;
     var kg = G.filter(function (x) { return x.id === p.id; })[0], g = kg ? Object.assign({}, kg, { tip: p.tip || kg.tip, gq: p.gq, slot: p.slot }) : p.id === 'led' ? { id: 'led', own: 1, page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: p.led, tip: p.tip } : p.id === 'tallyS' ? { id: 'tallyS', own: 1, page: 'hisab', go: [q1('[data-testid=t-S]')], mark: p.mark, tip: p.tip } : { id: p.id, go: [p.party || p.id === 'plist' ? NAV.party : NAV.home], find: p.find, edit: p.edit, party: p.party, refs: p.refs, tip: p.tip };
-    wait(function () { return PAGE === 'accounts' ? $('nav.tabs') : PAGE ? $('header.top') : navs().length > 2; }, 15000).then(function (ok) { if (ok) who().then(function () { if (allowed(g) && (!p.party || me.own)) run(g); }); });
+    wait(function () { return PAGE === 'accounts' ? $('nav.tabs') : PAGE ? $('header.top') : navs().length > 2; }, 15000).then(function (ok) { if (ok) needLang().then(who).then(function () { if (allowed(g) && (!p.party || me.own)) run(g); }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

@@ -1,0 +1,452 @@
+// Help के जवाब मराठी और English में (Update100). हर लाइन: हिंदी ¦ मराठी ¦ English. {} = नाम या आंकड़ा, वैसा ही रहता है.
+// ऐप के बटनों के नाम "..." में वैसे ही रखे हैं, जैसे स्क्रीन पर लिखे हैं. नया जवाब बने तो यहाँ एक लाइन जोड़ें; न जोड़ें तो हिंदी दिखेगी.
+(function () {
+  'use strict';
+  var T = `नीचे "{}" दबाएँ¦खाली "{=1}" दाबा¦Press "{=1}" at the bottom
+ऐप में नीचे "{}" दबाएँ¦ॲपमध्ये खाली "{=1}" दाबा¦In the app, press "{=1}" at the bottom
+Home पर "{}" दबाएँ¦Home वर "{=1}" दाबा¦On Home, press "{=1}"
+"{}" दबाएँ¦"{=1}" दाबा¦Press "{=1}"
+नीचे "{}" बटन दबाएँ¦खाली "{=1}" बटण दाबा¦Press the "{=1}" button below
+Purchase बिल¦Purchase बिल¦Purchase bill
+बिल की फोटो या PDF डालें, या हाथ से भरें¦बिलाचा फोटो किंवा PDF टाका, किंवा हाताने भरा¦Add a photo or PDF of the bill, or fill it in by hand
+पार्टी, बिल नंबर और आइटम जाँचें, फिर सेव करें¦पार्टी, बिल नंबर आणि आयटम तपासा, मग सेव्ह करा¦Check the party, bill number and items, then save
+यहाँ बिल की फोटो या PDF डालें, या नीचे हाथ से भरें।¦इथे बिलाचा फोटो किंवा PDF टाका, किंवा खाली हाताने भरा.¦Add a photo or PDF of the bill here, or fill it in by hand below.
+टूटा या कम आया माल (खरीद में)¦तुटलेला किंवा कमी आलेला माल (खरेदीत)¦Broken or short goods (on a purchase)
+"{}" में "{}" दबाएँ¦"{=1}" मध्ये "{=2}" दाबा¦In "{=1}", press "{=2}"
+बिल में आइटम की लाइन पर जाएँ¦बिलातील आयटमच्या ओळीवर जा¦Go to the item's line in the bill
+आइटम के पास "{}" दबाएँ¦आयटमजवळ "{=1}" दाबा¦Press "{=1}" next to the item
+कितना कम आया या टूटा, वह नग लिखें¦किती नग कमी आले किंवा तुटले ते लिहा¦Enter how many pieces were short or broken
+बिल में आइटम आने के बाद, उसके पास "{}" दबाएँ और टूटा या कम आया माल लिखें।¦बिलात आयटम आल्यावर त्याच्याजवळ "{=1}" दाबा आणि तुटलेला किंवा कमी आलेला माल लिहा.¦Once the item is in the bill, press "{=1}" next to it and enter the broken or short quantity.
+गोदाम में टूटा माल¦गोदामात तुटलेला माल¦Goods broken in the godown
+Home स्क्रीन खोलें¦Home स्क्रीन उघडा¦Open the Home screen
+आइटम, गोदाम और कितने नग टूटे, वह भरें¦आयटम, गोदाम आणि किती नग तुटले ते भरा¦Enter the item, the godown and how many pieces broke
+यह चमकता बटन दबाएँ, फिर आइटम और टूटे हुए नग भरें।¦हे चमकणारे बटण दाबा, मग आयटम आणि तुटलेले नग भरा.¦Press this highlighted button, then enter the item and the broken pieces.
+चालान¦चलन¦Challan
+पार्टी का नाम, आइटम और मात्रा भरें¦पार्टीचे नाव, आयटम आणि संख्या भरा¦Enter the party name, items and quantity
+नया चालान डालने के लिए यह चमकता बटन दबाएँ।¦नवीन चलन टाकण्यासाठी हे चमकणारे बटण दाबा.¦Press this highlighted button to add a new challan.
+कैश स्लिप¦कॅश स्लिप¦Cash slip
+माल आया हो तो "{}", गया हो तो "{}" दबाएँ¦माल आला असेल तर "{=1}", गेला असेल तर "{=2}" दाबा¦Press "{=1}" for goods received, or "{=2}" for goods sent out
+पर्ची नंबर, आइटम और मात्रा भरें¦स्लिप नंबर, आयटम आणि संख्या भरा¦Enter the slip number, items and quantity
+आए हुए माल की कैश स्लिप यहाँ भरें। गए हुए माल की स्लिप "{}" में है।¦आलेल्या मालाची कॅश स्लिप इथे भरा. गेलेल्या मालाची स्लिप "{=1}" मध्ये आहे.¦Enter the cash slip for goods received here. The slip for goods sent out is in "{=1}".
+पर्ची की फोटो पढ़वाना¦चिठ्ठीचा फोटो वाचून घेणे¦Reading a slip from a photo
+पर्ची की फोटो डालें¦चिठ्ठीचा फोटो टाका¦Add a photo of the slip
+पढ़े हुए आइटम जाँचें, फिर आगे बढ़ें¦वाचलेले आयटम तपासा, मग पुढे जा¦Check the items it read, then continue
+"{}" दबाएँ और पर्ची की फोटो डालें।¦"{=1}" दाबा आणि चिठ्ठीचा फोटो टाका.¦Press "{=1}" and add a photo of the slip.
+आया हुआ माल चढ़ाना¦आलेला माल चढवणे¦Adding goods received
+पक्का बिल हो तो Purchase बिल, बिल बाद में आएगा तो चालान, बिना बिल का हो तो कैश स्लिप चुनें¦पक्के बिल असेल तर "Purchase बिल", बिल नंतर येणार असेल तर "चालान", बिलाशिवाय असेल तर "कैश स्लिप" निवडा¦Choose "Purchase बिल" if you have the bill, "चालान" if the bill comes later, or "कैश स्लिप" if there is no bill
+आपके पास जो कागज़ है, उसी का डिब्बा दबाएँ।¦तुमच्याकडे जो कागद आहे, त्याचाच डबा दाबा.¦Press the box that matches the paper you have.
+गया हुआ माल¦गेलेला माल¦Goods sent out
+कोटेशन, सेल बिल या कैश स्लिप चुनें¦"कोटेशन", "सेल बिल" किंवा "कैश स्लिप" निवडा¦Choose "कोटेशन", "सेल बिल" or "कैश स्लिप"
+जो काम करना है, उसका डिब्बा दबाएँ।¦जे काम करायचे आहे, त्याचा डबा दाबा.¦Press the box for the job you want to do.
+कोटेशन¦कोटेशन¦Quotation
+ग्राहक का नाम और आइटम भरें, MRP अपने आप आएगी¦ग्राहकाचे नाव आणि आयटम भरा, MRP आपोआप येईल¦Enter the customer name and items; the MRP fills in by itself
+जाँचकर सेव करें। कोटेशन से स्टॉक कम नहीं होता¦तपासून सेव्ह करा. कोटेशनमुळे स्टॉक कमी होत नाही¦Check and save. A quotation does not reduce stock
+यहाँ ग्राहक का नाम और आइटम भरें। कोटेशन से स्टॉक कम नहीं होता।¦इथे ग्राहकाचे नाव आणि आयटम भरा. कोटेशनमुळे स्टॉक कमी होत नाही.¦Enter the customer name and items here. A quotation does not reduce stock.
+सेल बिल¦सेल बिल¦Sale bill
+ग्राहक का नाम, आइटम और मात्रा भरें¦ग्राहकाचे नाव, आयटम आणि संख्या भरा¦Enter the customer name, items and quantity
+जाँचकर सेव करें। सेल बिल से स्टॉक कम होता है¦तपासून सेव्ह करा. सेल बिलमुळे स्टॉक कमी होतो¦Check and save. A sale bill reduces stock
+नया सेल बिल बनाने के लिए यह चमकता बटन दबाएँ। ध्यान रखें, सेल बिल से स्टॉक कम होता है।¦नवीन सेल बिल करण्यासाठी हे चमकणारे बटण दाबा. लक्षात ठेवा, सेल बिलमुळे स्टॉक कमी होतो.¦Press this highlighted button to make a new sale bill. Remember, a sale bill reduces stock.
+ग्राहक का माल वापस¦ग्राहकाचा माल परत¦Goods returned by a customer
+ऊपर दूसरा खाना "{}" दबाएँ¦वर दुसरा भाग "{=1}" दाबा¦Press the second tab at the top, "{=1}"
+ऊपर तीसरा खाना "{}" दबाएँ¦वर तिसरा भाग "{=1}" दाबा¦Press the third tab at the top, "{=1}"
+ग्राहक का बिल ढूँढें¦ग्राहकाचे बिल शोधा¦Find the customer's bill
+उस बिल पर Return दबाएँ और नग भरें¦त्या बिलावर Return दाबा आणि नग भरा¦Press Return on that bill and enter the pieces
+ग्राहक का बिल ढूँढें, फिर उसी बिल पर Return दबाएँ।¦ग्राहकाचे बिल शोधा, मग त्याच बिलावर Return दाबा.¦Find the customer's bill, then press Return on it.
+ग्राहक¦ग्राहक¦Customers
+यहाँ ग्राहकों के नाम और नंबर हैं।¦इथे ग्राहकांची नावे आणि नंबर आहेत.¦Customer names and numbers are here.
+एक गोदाम से दूसरे में माल¦एका गोदामातून दुसऱ्यात माल¦Moving goods between godowns
+आइटम, किस गोदाम से और किस गोदाम में, और मात्रा भरें¦आयटम, कोणत्या गोदामातून कोणत्या गोदामात, आणि संख्या भरा¦Enter the item, the from and to godowns, and the quantity
+यह चमकता बटन दबाएँ और दोनों गोदाम चुनें।¦हे चमकणारे बटण दाबा आणि दोन्ही गोदाम निवडा.¦Press this highlighted button and choose both godowns.
+पुरानी एंट्री¦जुन्या एंट्री¦Past entries
+यहाँ दिखेगा कि कौन सा माल कब आया और कब गया¦कोणता माल कधी आला आणि कधी गेला ते इथे दिसेल¦This shows which goods came in and went out, and when
+यहाँ आने-जाने की पूरी लिस्ट है।¦इथे माल येण्या-जाण्याची पूर्ण यादी आहे.¦The full list of goods in and out is here.
+खरीद के पुराने बिल¦खरेदीची जुनी बिले¦Past purchase bills
+पार्टी या बिल नंबर लिखकर ढूँढें¦पार्टी किंवा बिल नंबर लिहून शोधा¦Search by party or bill number
+पार्टी का नाम या बिल नंबर लिखकर ढूँढें।¦पार्टीचे नाव किंवा बिल नंबर लिहून शोधा.¦Search by party name or bill number.
+नया सप्लायर¦नवीन सप्लायर¦New supplier
+नाम और GST नंबर भरें¦नाव आणि GST नंबर भरा¦Enter the name and GST number
+यहाँ नई कंपनी का नाम और GST नंबर भरें।¦इथे नवीन कंपनीचे नाव आणि GST नंबर भरा.¦Enter the new company's name and GST number here.
+नया आइटम जोड़ना¦नवीन आयटम जोडणे¦Adding a new item
+एक आइटम हाथ से, या पूरी फाइल से चुनें¦एक आयटम हाताने किंवा पूर्ण फाइलमधून, ते निवडा¦Choose one item by hand, or a whole file
+एक आइटम के लिए पहला, पूरी फाइल के लिए दूसरा बटन दबाएँ।¦एका आयटमसाठी पहिले, पूर्ण फाइलसाठी दुसरे बटण दाबा.¦Press the first button for one item, or the second for a whole file.
+माल की रिपोर्ट¦मालाचा रिपोर्ट¦Stock reports
+गोदाम, ब्रांड, दिन या महीने का खाना चुनें¦गोदाम, ब्रँड, दिवस किंवा महिन्याचा भाग निवडा¦Choose the godown, brand, day or month tab
+ऊपर से जो रिपोर्ट चाहिए, उसका खाना दबाएँ।¦वरून जो रिपोर्ट हवा आहे, तो भाग दाबा.¦Press the tab at the top for the report you need.
+स्टाफ और उनकी अनुमति¦स्टाफ आणि त्यांची परवानगी¦Staff and their permissions
+स्टाफ का नाम ढूँढें¦स्टाफचे नाव शोधा¦Find the staff member's name
+वहीं से पासवर्ड, काम और गोदाम की अनुमति बदलती है¦पासवर्ड, काम आणि गोदामाची परवानगी तिथूनच बदलते¦Password, role and godown permissions are changed there
+नीचे जाकर स्टाफ का नाम ढूँढें।¦खाली जाऊन स्टाफचे नाव शोधा.¦Scroll down and find the staff member's name.
+गोदाम जोड़ना या बंद करना¦गोदाम जोडणे किंवा बंद करणे¦Adding or closing a godown
+सबसे ऊपर गोदाम की लिस्ट है¦सगळ्यात वर गोदामांची यादी आहे¦The godown list is at the very top
+गोदाम जोड़ने और बंद करने के बटन यहीं ऊपर हैं।¦गोदाम जोडण्याची आणि बंद करण्याची बटणे इथेच वर आहेत.¦The buttons to add or close a godown are here at the top.
+Tally और ऐप का मिलान¦Tally आणि ॲपचा ताळमेळ¦Matching Tally with the app
+Tally की फाइल डालें¦Tally ची फाइल टाका¦Add the Tally file
+जिन आइटम में फर्क है, वे लिस्ट में दिखेंगे¦ज्या आयटममध्ये फरक आहे ते यादीत दिसतील¦Items with a difference will show in the list
+यहाँ फाइल डालने से सिर्फ़ मिलान दिखता है। ऐप का स्टॉक नहीं बदलता।¦इथे फाइल टाकल्याने फक्त ताळमेळ दिसतो. ॲपचा स्टॉक बदलत नाही.¦Adding a file here only shows the comparison. The app's stock does not change.
+यहाँ Tally की फाइल डालें। फर्क वाले आइटम नीचे लिस्ट में आएँगे।¦इथे Tally ची फाइल टाका. फरक असलेले आयटम खाली यादीत येतील.¦Add the Tally file here. Items with a difference will appear in the list below.
+GSTR-3B की तैयारी¦GSTR-3B ची तयारी¦Preparing GSTR-3B
+तिमाही चुनें और आंकड़े जाँचें¦तिमाही निवडा आणि आकडे तपासा¦Choose the quarter and check the figures
+Excel या प्रिंट CA को दें¦Excel किंवा प्रिंट CA ला द्या¦Give the Excel file or printout to your CA
+यह सिर्फ़ शीट बनाता है। GST पोर्टल पर अपने आप कुछ जमा नहीं होता।¦हे फक्त शीट बनवते. GST पोर्टलवर आपोआप काही जमा होत नाही.¦This only makes a sheet. Nothing is filed on the GST portal by itself.
+तिमाही चुनें, आंकड़े देखें, फिर Excel या प्रिंट आप खुद निकालें।¦तिमाही निवडा, आकडे पाहा, मग Excel किंवा प्रिंट तुम्ही स्वतः काढा.¦Choose the quarter, check the figures, then take the Excel file or printout yourself.
+GSTR-1 के आंकड़े¦GSTR-1 चे आकडे¦GSTR-1 figures
+तिमाही चुनकर आंकड़े देखें¦तिमाही निवडून आकडे पाहा¦Choose a quarter to see the figures
+यहाँ R1 के भरे हुए आंकड़े दिखते हैं। R1 की फाइल पोर्टल पर जमा करना CA का काम है, ऐप खुद जमा नहीं करता।¦इथे R1 चे भरलेले आकडे दिसतात. R1 ची फाइल पोर्टलवर जमा करणे CA चे काम आहे, ॲप स्वतः जमा करत नाही.¦The R1 figures entered so far show here. Filing R1 on the portal is your CA's job; the app does not file it.
+तिमाही चुनें और GSTR-1 के आंकड़े देखें।¦तिमाही निवडा आणि GSTR-1 चे आकडे पाहा.¦Choose the quarter and see the GSTR-1 figures.
+GST में क्या अटका है¦GST मध्ये काय अडकले आहे¦What is pending in GST
+लाल: पोर्टल पर है पर ऐप में नहीं। नीला: ऐप में है पर पोर्टल पर नहीं¦लाल: पोर्टलवर आहे पण ॲपमध्ये नाही. निळा: ॲपमध्ये आहे पण पोर्टलवर नाही¦Red: on the portal but not in the app. Blue: in the app but not on the portal
+लाल वाले बिल पार्टी से मँगाकर चढ़ाने पर इनपुट मिल सकता है। नीले वाले में पार्टी को अपने R1 में बिल डालना होगा।¦लाल बिले पार्टीकडून मागवून चढवल्यास इनपुट मिळू शकते. निळ्या बिलांसाठी पार्टीने तिच्या R1 मध्ये बिल टाकायला हवे.¦For red bills, get the bill from the party and enter it, and you may get the input credit. For blue bills, the party must add the bill in its own R1.
+हर डिब्बे में पार्टी और बिल नंबर लिखा है। पहले लाल वाले देखें।¦प्रत्येक डब्यात पार्टी आणि बिल नंबर लिहिला आहे. आधी लाल पाहा.¦Each box shows the party and bill number. Look at the red ones first.
+2B फाइल डालना¦2B फाइल टाकणे¦Adding the 2B file
+GST पोर्टल से 2B की Excel फाइल डाउनलोड करें¦GST पोर्टलवरून 2B ची Excel फाइल डाउनलोड करा¦Download the 2B Excel file from the GST portal
+सही तिमाही के खाने में "{}" दबाएँ¦योग्य तिमाहीच्या खान्यात "{=1}" दाबा¦Press "{=1}" in the box for the right quarter
+पोर्टल और ऐप के बिल आपस में मिलेंगे और पता चलेगा कि कौन सा बिल अटका है। स्टॉक नहीं बदलता।¦पोर्टल आणि ॲपची बिले जुळवली जातील आणि कोणते बिल अडकले आहे ते कळेल. स्टॉक बदलत नाही.¦The portal and app bills are matched, and you will see which bills are pending. Stock does not change.
+GSTR-2B वाले हिस्से में सही तिमाही का खाना देखें। फाइल आप खुद डालें।¦GSTR-2B च्या भागात योग्य तिमाहीचा खाना पाहा. फाइल तुम्ही स्वतः टाका.¦Find the box for the right quarter in the GSTR-2B section. Add the file yourself.
+बिना बिल का खर्च और RCM¦बिलाशिवाय खर्च आणि RCM¦Expenses without a bill, and RCM
+बैंक चार्ज और भाड़े के बिल यहाँ हैं।¦बँक चार्ज आणि भाड्याची बिले इथे आहेत.¦Bank charges and freight bills are here.
+GST हिसाब¦GST हिशोब¦GST accounts
+जो काम है, उसका डिब्बा दबाएँ¦जे काम आहे, त्याचा डबा दाबा¦Press the box for the job
+हर डिब्बे में लिखा है कि अंदर क्या दिखेगा।¦आत काय दिसेल ते प्रत्येक डब्यावर लिहिले आहे.¦Each box says what you will find inside.
+अटकी या भटकी हुई एंट्री¦अडकलेली किंवा हरवलेली एंट्री¦A stuck or misplaced entry
+"{}" दबाएँ: जिन एंट्री की जगह तय नहीं, वे यहाँ हैं¦"{=1}" दाबा: ज्या एंट्रीची जागा ठरलेली नाही, त्या इथे आहेत¦Press "{=1}": entries with no place yet are here
+यहाँ न मिले तो "{}" में उस खाते को खोलें¦इथे मिळाली नाही तर "{=1}" मध्ये ते खाते उघडा¦If it is not here, open that account in "{=1}"
+सही जगह चुनने पर रकम पुराने खाते से हटकर नए खाते में दिखेगी। चुनना और सेव करना आपको है।¦योग्य जागा निवडल्यावर रक्कम जुन्या खात्यातून निघून नवीन खात्यात दिसेल. निवडणे आणि सेव्ह करणे तुम्हालाच आहे.¦When you choose the right place, the amount leaves the old account and shows in the new one. You choose and save it yourself.
+जिन एंट्री की जगह तय नहीं हुई, वे यहाँ हैं। सही जगह आप खुद चुनें।¦ज्या एंट्रीची जागा ठरलेली नाही, त्या इथे आहेत. योग्य जागा तुम्ही स्वतः निवडा.¦Entries with no place yet are here. Choose the right place yourself.
+एंट्री का हेड देखना¦एंट्रीचे हेड पाहणे¦Checking an entry's head
+जिस हेड में एंट्री है, वह खाता खोलें¦ज्या हेडमध्ये एंट्री आहे, ते खाते उघडा¦Open the account (head) that holds the entry
+एंट्री वहीं से आप खुद सुधारें¦एंट्री तिथूनच तुम्ही स्वतः दुरुस्त करा¦Correct the entry there yourself
+एक खर्चे के हेड से दूसरे खर्चे के हेड में डालने पर कुल मुनाफ़ा वही रहता है। खर्चे से किसी और तरह के खाते में डालने पर मुनाफ़ा बदल सकता है, इसलिए CA से पूछ लें।¦एका खर्चाच्या हेडमधून दुसऱ्या खर्चाच्या हेडमध्ये टाकल्यास एकूण नफा तोच राहतो. खर्चातून वेगळ्या प्रकारच्या खात्यात टाकल्यास नफा बदलू शकतो, म्हणून CA ला विचारा.¦Moving an entry from one expense head to another keeps the total profit the same. Moving it from an expense to another kind of account can change the profit, so ask your CA.
+जिस हेड में एंट्री है, उस खाते पर दबाएँ।¦ज्या हेडमध्ये एंट्री आहे, त्या खात्यावर दाबा.¦Press the account (head) that holds the entry.
+नफा-नुकसान¦नफा-तोटा¦Profit and loss
+ऊपर से महीना चुनें।¦वरून महिना निवडा.¦Choose the month at the top.
+बैंक की एंट्री¦बँकेच्या एंट्री¦Bank entries
+स्टेटमेंट डालें और हर एंट्री जाँचकर हाँ करें¦स्टेटमेंट टाका आणि प्रत्येक एंट्री तपासून हो करा¦Add the statement, then check each entry and say yes
+बैंक की एंट्री यहाँ हैं। हाँ आप खुद दबाएँ।¦बँकेच्या एंट्री इथे आहेत. हो तुम्ही स्वतः दाबा.¦Bank entries are here. Press yes yourself.
+खर्च और आमदनी की एंट्री¦खर्च आणि उत्पन्नाची एंट्री¦Expense and income entries
+बोलकर या लिखकर एंट्री करें¦बोलून किंवा लिहून एंट्री करा¦Make the entry by speaking or typing
+यहाँ एंट्री बोलें या लिखें। सेव आप खुद करें।¦इथे एंट्री बोला किंवा लिहा. सेव्ह तुम्ही स्वतः करा.¦Speak or type the entry here. Save it yourself.
+ऊपर खोज में आइटम का नाम या कोड लिखें¦वर शोधमध्ये आयटमचे नाव किंवा कोड लिहा¦Type the item name or code in the search box at the top
+यह पहली स्क्रीन है। ऊपर खोज में आइटम का नाम या कोड लिखें।¦ही पहिली स्क्रीन आहे. वर शोधमध्ये आयटमचे नाव किंवा कोड लिहा.¦This is the first screen. Type the item name or code in the search box at the top.
+ऊपर से खाना चुनें: कोटेशन, सेल और वापसी, ग्राहक¦वरून भाग निवडा: कोटेशन, सेल आणि परत, ग्राहक¦Choose a tab at the top: quotations, sales and returns, or customers
+ऊपर से जो खाना चाहिए, वह दबाएँ।¦वरून जो भाग हवा आहे, तो दाबा.¦Press the tab you need at the top.
+बोलकर या हाथ से माल चढ़ाना¦बोलून किंवा हाताने माल चढवणे¦Adding goods by voice or by hand
+आइटम, मात्रा और गोदाम चुनें¦आयटम, संख्या आणि गोदाम निवडा¦Choose the item, quantity and godown
+आइटम, मात्रा और गोदाम चुनें। गए हुए माल के लिए यही बटन "{}" में है।¦आयटम, संख्या आणि गोदाम निवडा. गेलेल्या मालासाठी हेच बटण "{=1}" मध्ये आहे.¦Choose the item, quantity and godown. For goods sent out, the same button is in "{=1}".
+नीचे बीच वाला "{}" बटन दबाएँ¦खाली मधले "{=1}" बटण दाबा¦Press the middle "{=1}" button at the bottom
+आइटम का नाम बोलें¦आयटमचे नाव बोला¦Say the item name
+यह चमकता "{}" बटन आप खुद दबाएँ।¦हे चमकणारे "{=1}" बटण तुम्ही स्वतः दाबा.¦Press this highlighted "{=1}" button yourself.
+यह चमकता बटन आप खुद दबाएँ।¦हे चमकणारे बटण तुम्ही स्वतः दाबा.¦Press this highlighted button yourself.
+सुधार Report¦दुरुस्ती रिपोर्ट¦Corrections report
+इसे दबाएँ। यहाँ दिखेगा कि किसने क्या बदला।¦हे दाबा. कोणी काय बदलले ते इथे दिसेल.¦Press this. It shows who changed what.
+नए आइटम की मंज़ूरी¦नवीन आयटमची मंजुरी¦Approving new items
+इसे दबाएँ। मंज़ूरी आप खुद दें।¦हे दाबा. मंजुरी तुम्ही स्वतः द्या.¦Press this. Give the approval yourself.
+समस्या रिपोर्ट¦समस्या रिपोर्ट¦Problem reports
+इसे दबाएँ। स्टाफ की भेजी हुई समस्याएँ यहाँ हैं।¦हे दाबा. स्टाफने पाठवलेल्या समस्या इथे आहेत.¦Press this. Problems sent by staff are here.
+GST मिलान¦GST ताळमेळ¦GST matching
+हरे बिल मिल गए हैं, लाल बिल नहीं मिले।¦हिरवी बिले जुळली आहेत, लाल बिले जुळली नाहीत.¦Green bills match; red bills do not.
+CA से करवाने के काम¦CA कडून करून घ्यायची कामे¦Work for your CA
+यहाँ हर काम की आखिरी तारीख लिखी है।¦इथे प्रत्येक कामाची शेवटची तारीख लिहिली आहे.¦The due date for each job is here.
+GST पोर्टल रिपोर्ट¦GST पोर्टल रिपोर्ट¦GST portal reports
+पोर्टल की हर रिपोर्ट का मतलब यहाँ लिखा है।¦पोर्टलच्या प्रत्येक रिपोर्टचा अर्थ इथे लिहिला आहे.¦The meaning of each portal report is explained here.
+काम-सूची और बातचीत¦कामांची यादी आणि चर्चा¦Task list and messages
+किसको कौन सा काम दिया है, यहाँ दिखेगा।¦कोणाला कोणते काम दिले आहे ते इथे दिसेल.¦This shows which job was given to whom.
+अकाउंटेंट / CA¦अकाउंटंट / CA¦Accountant / CA
+अकाउंटेंट और CA के नाम और अनुमति यहाँ हैं।¦अकाउंटंट आणि CA ची नावे आणि परवानगी इथे आहेत.¦The accountant's and CA's names and permissions are here.
+अकाउंट के नोट¦अकाउंटचे नोट¦Account notes
+नोट यहाँ हैं।¦नोट इथे आहेत.¦The notes are here.
+अकाउंट का लेजर¦अकाउंटचे लेजर¦Account ledger
+जो खाता देखना है, उस पर दबाएँ।¦जे खाते पाहायचे आहे, त्यावर दाबा.¦Press the account you want to see.
+Help ने कुछ नहीं बदला। भरना और सेव करना आपको है।¦Help ने काहीही बदललेले नाही. भरणे आणि सेव्ह करणे तुम्हालाच आहे.¦Help has not changed anything. Filling in and saving are up to you.
+{} सिर्फ़ मालिक के login पर खुलता है। क्या करें: मालिक से पूछें।¦{1} फक्त मालकाच्या login वर उघडते. काय करावे: मालकाला विचारा.¦{1}: this opens only in the owner's login. What to do: ask the owner.
+बंद करें¦बंद करा¦Close
+रास्ता बताता है, कुछ बदलता नहीं¦रस्ता दाखवते, काही बदलत नाही¦Shows the way, changes nothing
+लिखें या 🎤 दबाकर बोलें¦लिहा किंवा 🎤 दाबून बोला¦Type, or press 🎤 and speak
+Help से सवाल¦Help ला प्रश्न¦Ask Help
+भेजें¦पाठवा¦Send
+पार्टी के लेजर में फर्क कहाँ है?¦पार्टीच्या लेजरमध्ये फरक कुठे आहे?¦Where is the difference in a party ledger?
+Tally से मिलान में फर्क कहाँ है?¦Tally मध्ये फरक कुठे आहे?¦Where is the difference with Tally?
+GST में क्या अटका है?¦GST मध्ये काय अडकले आहे?¦What is pending in GST?
+3B जनरेट करना है¦3B तयार करायचे आहे¦How to prepare 3B
+कौन सी एंट्री गलत हेड में है?¦कोणती एंट्री चुकीच्या हेडमध्ये आहे?¦Which entry is under the wrong head?
+5000 की एंट्री कहाँ गई?¦5000 ची एंट्री कुठे गेली?¦Where is the 5000 entry?
+कोटेशन स्क्रीन पर प्रिंट बटन लगाओ¦कोटेशन स्क्रीनवर प्रिंट बटन लावा¦Add a print button on the quotation screen
+MRP कहाँ बदलेगी?¦MRP कुठे बदलायची?¦Where do I change the MRP?
+चालान कहाँ डालूँ?¦चलन कुठे टाकायचे?¦Where do I add a challan?
+कोटेशन कैसे बनेगा?¦कोटेशन कसे बनवायचे?¦How do I make a quotation?
+सेल बिल कहाँ बनेगा?¦सेल बिल कुठे बनवायचे?¦Where do I make a sale bill?
+टूटा हुआ माल कहाँ लिखूँ?¦तुटलेला माल कुठे लिहायचा?¦Where do I enter broken goods?
+गोदाम से गोदाम माल कैसे भेजूँ?¦एका गोदामातून दुसऱ्या गोदामात ट्रांसफर कसे करायचे?¦How do I transfer between godowns?
+पर्ची की फोटो कहाँ डालूँ?¦चिठ्ठीचा फोटो कुठे टाकायचा?¦Where do I add a slip photo (OCR)?
+नमस्ते! क्या मदद करूँ?¦नमस्कार! काय मदत करू?¦Hello! How can I help?
+दिक्कत बताइए या पूछिए कि काम कहाँ होगा। मैं वहाँ तक ले जाऊँगा।¦अडचण सांगा किंवा काम कुठे होईल ते विचारा. मी तिथपर्यंत घेऊन जाईन.¦Tell me the problem, or ask where something is done. I will take you there.
+पूछिए कि कौन सी एंट्री कहाँ होगी। किसी आइटम का स्टॉक या MRP भी पूछ सकते हैं।¦कोणती एंट्री कुठे होईल ते विचारा. एखाद्या आयटमचा स्टॉक किंवा MRP सुद्धा विचारू शकता.¦Ask where an entry is made. You can also ask for an item's stock or MRP.
+इस फोन के browser में बोलने की सुविधा नहीं है। क्या करें: Chrome में खोलें, या लिखकर पूछें।¦या फोनच्या browser मध्ये बोलण्याची सोय नाही. काय करावे: Chrome मध्ये उघडा, किंवा लिहून विचारा.¦This phone's browser does not support speaking. What to do: open it in Chrome, or type your question.
+सुन रहा हूँ, बोलिए…¦ऐकतो आहे, बोला…¦Listening, please speak…
+माइक की अनुमति बंद है। क्या करें: browser की सेटिंग में इस साइट का माइक चालू करें।¦माइकची परवानगी बंद आहे. काय करावे: browser च्या सेटिंगमध्ये या साइटचा माइक चालू करा.¦Microphone permission is off. What to do: turn on the microphone for this site in the browser settings.
+आवाज़ साफ़ नहीं आई। क्या करें: फिर से 🎤 दबाकर बोलें, या लिखकर पूछें।¦आवाज स्पष्ट आला नाही. काय करावे: पुन्हा 🎤 दाबून बोला, किंवा लिहून विचारा.¦I could not hear that clearly. What to do: press 🎤 and speak again, or type your question.
+{} क्या करें: इंटरनेट देखकर फिर पूछें।¦{1} काय करावे: इंटरनेट तपासून पुन्हा विचारा.¦{1} What to do: check the internet and ask again.
+जानकारी नहीं आई¦माहिती आली नाही.¦The information did not load.
+खरीद का रेट¦खरेदीचा दर¦Purchase rate
+स्क्रीन पर बटन लगाना¦स्क्रीनवर बटण लावणे¦Adding screen buttons
+Tally का हिसाब¦Tally चा हिशोब¦Tally accounts
+अकाउंट की एंट्री¦अकाउंटची एंट्री¦Account entries
+पार्टी का हिसाब¦पार्टीचा हिशोब¦Party accounts
+MRP या रेट बदलना¦MRP किंवा दर बदलणे¦Changing the MRP or rate
+माल कब टूटा?¦माल कधी तुटला?¦When did the goods break?
+खरीद में ही टूटा या कम आया¦खरेदीतच तुटलेला किंवा कमी आला¦Arrived broken or short on a purchase
+बाद में गोदाम में टूटा¦नंतर गोदामात तुटला¦Broke later in the godown
+{} आपके login में नहीं है। क्या करें: यह काम मैनेजर या मालिक से करवाएँ।¦{1}: हे तुमच्या login मध्ये नाही. काय करावे: हे काम मॅनेजर किंवा मालकाकडून करून घ्या.¦{1}: this is not in your login. What to do: ask the manager or owner to do it.
+"{}" खुल गया।¦"{=1}" उघडले.¦"{=1}" is open.
+यह सवाल मैं समझ नहीं पाया। अंदाज़े से गलत रास्ता नहीं बताऊँगा।¦हा प्रश्न मला समजला नाही. अंदाजाने चुकीचा रस्ता सांगणार नाही.¦I did not understand this question. I will not guess and send you the wrong way.
+क्या करें: काम का नाम बोलें, जैसे "चालान", "कोटेशन", "सेल बिल" या "ट्रांसफर"।¦काय करावे: कामाचे नाव बोला, जसे "चलन", "कोटेशन", "सेल बिल" किंवा "ट्रांसफर".¦What to do: say the name of the job, such as "challan", "quotation", "sale bill" or "transfer".
+क्या होगा: {}¦काय होईल: {1}¦What will happen: {1}
+वहाँ ले चलो¦तिथे घेऊन चला¦Take me there
+किस आइटम का? क्या करें: नाम या कोड भी बोलें, जैसे "बिब कॉक की MRP"।¦कोणत्या आयटमचे? काय करावे: नाव किंवा कोडही बोला, जसे "बिब कॉकची MRP".¦Which item? What to do: say the name or code too, such as "MRP of bib cock".
+MRP आप खुद बदलेंगे, मैं जगह दिखाता हूँ¦MRP तुम्ही स्वतः बदलाल, मी जागा दाखवतो¦You change the MRP yourself; I will show you where
+"{}" का स्टॉक और MRP¦"{=1}" चा स्टॉक आणि MRP¦Stock and MRP of "{=1}"
+Home पर आइटम ढूँढें¦Home वर आयटम शोधा¦Find the item on Home
+सही आइटम पर "Edit" दबाएँ¦योग्य आयटमवर "Edit" दाबा¦Press "Edit" on the right item
+नई MRP लिखकर सेव करें¦नवीन MRP लिहून सेव्ह करा¦Type the new MRP and save
+Home पर खोज में "{}" लिखें¦Home वर शोधमध्ये "{=1}" लिहा¦Type "{=1}" in the search box on Home
+हर आइटम के सामने स्टॉक, गोदाम और MRP दिखेगी¦प्रत्येक आयटमसमोर स्टॉक, गोदाम आणि MRP दिसेल¦Each item shows its stock, godown and MRP
+नई MRP आगे के कोटेशन और बिल में आएगी। पुराने बिल नहीं बदलेंगे।¦नवीन MRP पुढच्या कोटेशन आणि बिलांत येईल. जुनी बिले बदलणार नाहीत.¦The new MRP is used in future quotations and bills. Old bills do not change.
+सही आइटम देखकर "Edit" आप खुद दबाएँ।¦योग्य आयटम पाहून "Edit" तुम्ही स्वतः दाबा.¦Find the right item and press "Edit" yourself.
+नीचे देखें: हर आइटम के सामने स्टॉक और MRP है।¦खाली पाहा: प्रत्येक आयटमसमोर स्टॉक आणि MRP आहे.¦See below: each item shows its stock and MRP.
+किस पार्टी का लेजर देखूँ?¦कोणत्या पार्टीचे लेजर पाहू?¦Which party's ledger should I check?
+पार्टी का नाम भी बोलें, जैसे "राज ट्रेडर्स के लेजर में फर्क कहाँ है"।¦पार्टीचे नावही बोला, जसे "राज ट्रेडर्सच्या लेजरमध्ये फरक कुठे आहे".¦Say the party name too, such as "where is the difference in the Raj Traders ledger".
+पार्टी की लिस्ट खोलो¦पार्टीची यादी उघडा¦Open the party list
+यहाँ पार्टी का नाम ढूँढकर उस पर दबाएँ।¦इथे पार्टीचे नाव शोधून त्यावर दाबा.¦Find the party's name here and press it.
+इस नाम की पार्टी नहीं मिली। क्या करें: नाम का पहला शब्द बोलें या लिखें।¦या नावाची पार्टी मिळाली नाही. काय करावे: नावाचा पहिला शब्द बोला किंवा लिहा.¦No party with that name was found. What to do: say or type the first word of the name.
+इनमें से कौन सी पार्टी?¦यांपैकी कोणती पार्टी?¦Which of these parties?
+लेजर नहीं आया। क्या करें: इंटरनेट देखकर फिर पूछें।¦लेजर आले नाही. काय करावे: इंटरनेट तपासून पुन्हा विचारा.¦The ledger did not load. What to do: check the internet and ask again.
+बिल {} और {} एक जैसे लग रहे हैं: दोनों {} के हैं ({})।¦बिल {=1} आणि {=2} सारखेच वाटतात: दोन्ही {=3} चे आहेत ({=4}).¦Bills {=1} and {=2} look the same: both are for {=3} ({=4}).
+{} को {} के दो पेमेंट हैं। देख लें कि एक ही पेमेंट दो बार तो नहीं चढ़ा।¦{=1} ला {=2} चे दोन पेमेंट आहेत. एकच पेमेंट दोनदा चढले नाही ना, ते पाहा.¦There are two payments of {=2} on {=1}. Check that one payment was not entered twice.
+ऐसी {} और जोड़ी हैं।¦अशा आणखी {=1} जोड्या आहेत.¦There are {=1} more such pairs.
+1 अप्रैल 2026 की शुरुआती बाकी (opening) नहीं चढ़ी है। पार्टी से फर्क इसी वजह से भी आ सकता है।¦1 एप्रिल 2026 ची सुरुवातीची बाकी (opening) चढवलेली नाही. पार्टीशी फरक यामुळेही येऊ शकतो.¦The opening balance for 1 April 2026 is not entered. This could also cause a difference with the party.
+ऐप में बाकी: {} (हमारा पैसा उनके पास ज़्यादा है)¦ॲपमध्ये बाकी: {=1} (आपले पैसे त्यांच्याकडे जास्त आहेत)¦Balance in the app: {=1} (they hold extra money of ours)
+ऐप में बाकी: {}¦ॲपमध्ये बाकी: {=1}¦Balance in the app: {=1}
+दोहरी एंट्री नहीं मिली और opening चढ़ी हुई है। फिर भी फर्क हो, तो पार्टी का स्टेटमेंट लेकर इसी पन्ने पर मिलान करें।¦दुहेरी एंट्री मिळाली नाही आणि opening चढवलेली आहे. तरीही फरक असेल, तर पार्टीचे स्टेटमेंट घेऊन याच पानावर ताळमेळ करा.¦No duplicate entry was found and the opening balance is entered. If there is still a difference, get the party's statement and match it on this page.
+क्या होगा: अगर ये सच में दोहरी हैं और आप एक-एक हटाते हैं, तो बाकी {} (उनके पास ज़्यादा) हो जाएगी। हटाने से पहले असली बिल ज़रूर देखें।¦काय होईल: या खरोखर दुहेरी असतील आणि तुम्ही एक-एक काढल्या, तर बाकी {=1} (त्यांच्याकडे जास्त) होईल. काढण्याआधी मूळ बिल नक्की पाहा.¦What will happen: if these really are duplicates and you remove one of each, the balance will be {=1} (extra with them). Always check the original bill before removing.
+क्या होगा: अगर ये सच में दोहरी हैं और आप एक-एक हटाते हैं, तो बाकी {} हो जाएगी। हटाने से पहले असली बिल ज़रूर देखें।¦काय होईल: या खरोखर दुहेरी असतील आणि तुम्ही एक-एक काढल्या, तर बाकी {=1} होईल. काढण्याआधी मूळ बिल नक्की पाहा.¦What will happen: if these really are duplicates and you remove one of each, the balance will be {=1}. Always check the original bill before removing.
+पार्टी का लेजर खोलो¦पार्टीचे लेजर उघडा¦Open the party ledger
+पीले घेरे वाली एंट्री देखें। सुधार आप खुद करें।¦पिवळ्या चौकटीतील एंट्री पाहा. दुरुस्ती तुम्ही स्वतः करा.¦Look at the entries outlined in yellow. Make the correction yourself.
+यह रहा {} का लेजर।¦हे {=1} चे लेजर.¦This is the ledger of {=1}.
+Help ने कुछ नहीं बदला। हिसाब सीधे आपके ऐप से पढ़ा, AI को नहीं भेजा।¦Help ने काहीही बदललेले नाही. हिशोब थेट तुमच्या ॲपमधून वाचला, AI ला पाठवला नाही.¦Help has not changed anything. The accounts were read directly from your app and not sent to AI.
+Help ने कुछ नहीं बदला। आंकड़े सीधे आपके ऐप से पढ़े, AI को नहीं भेजे।¦Help ने काहीही बदललेले नाही. आकडे थेट तुमच्या ॲपमधून वाचले, AI ला पाठवले नाहीत.¦Help has not changed anything. The figures were read directly from your app and not sent to AI.
+⏳ Tally और ऐप का स्टॉक मिला रहा हूँ…¦⏳ Tally आणि ॲपचा स्टॉक जुळवतो आहे…¦⏳ Matching Tally and app stock…
+Tally की स्टॉक फाइल अभी नहीं डली है¦Tally ची स्टॉक फाइल अजून टाकलेली नाही¦The Tally stock file has not been added yet
+क्या करें: Tally से स्टॉक की फाइल निकालकर इस पन्ने पर डालें। उसके बाद मैं बता पाऊँगा कि फर्क कहाँ है।¦काय करावे: Tally मधून स्टॉकची फाइल काढून या पानावर टाका. त्यानंतर फरक कुठे आहे ते मी सांगू शकेन.¦What to do: export the stock file from Tally and add it on this page. Then I can tell you where the difference is.
+यहाँ Tally की स्टॉक फाइल डालें।¦इथे Tally ची स्टॉक फाइल टाका.¦Add the Tally stock file here.
+इस फाइल से फर्क नहीं निकल सकता¦या फाइलवरून फरक काढता येत नाही¦This file cannot show the difference
+Tally की फाइल {} की है। ऐप में स्टॉक {} से चालू हुआ, इसलिए उस तारीख का ऐप का स्टॉक है ही नहीं।¦Tally ची फाइल {1} ची आहे. ॲपमध्ये स्टॉक {2} पासून सुरू झाला, म्हणून त्या तारखेचा ॲपचा स्टॉकच नाही.¦The Tally file is dated {1}. Stock in the app starts from {2}, so the app has no stock for that date.
+पुरानी तारीख¦जुन्या तारखे¦an older date
+बाद¦नंतर¦a later date
+क्या करें: Tally से आज की तारीख की स्टॉक फाइल निकालकर इसी पन्ने पर डालें, फिर मुझसे दोबारा पूछें।¦काय करावे: Tally मधून आजच्या तारखेची स्टॉक फाइल काढून याच पानावर टाका, मग मला पुन्हा विचारा.¦What to do: export today's stock file from Tally, add it on this page, then ask me again.
+यहाँ Tally की नई स्टॉक फाइल डालें।¦इथे Tally ची नवीन स्टॉक फाइल टाका.¦Add the new Tally stock file here.
+{}: Tally में {}, ऐप में {}। बराबर है।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. बरोबर आहे.¦{=1}: {=2} in Tally, {=3} in the app. They match.
+{}: Tally में {}, ऐप में {}। Tally में स्टॉक माइनस में है।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. Tally मध्ये स्टॉक मायनसमध्ये आहे.¦{=1}: {=2} in Tally, {=3} in the app. Tally stock is negative.
+{}: Tally में {}। Tally में स्टॉक माइनस में है।¦{=1}: Tally मध्ये {=2}. Tally मध्ये स्टॉक मायनसमध्ये आहे.¦{=1}: {=2} in Tally. Tally stock is negative.
+{}: Tally में {}। ऐप के किसी आइटम से जुड़ा नहीं है।¦{=1}: Tally मध्ये {=2}. ॲपच्या कोणत्याही आयटमशी जोडलेले नाही.¦{=1}: {=2} in Tally. It is not linked to any item in the app.
+{}: Tally में {}, ऐप में {}। Tally में {} ज़्यादा ({})।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. Tally मध्ये {=4} जास्त ({=5}).¦{=1}: {=2} in Tally, {=3} in the app. Tally has {=4} more ({=5}).
+{}: Tally में {}, ऐप में {}। Tally में {} कम ({})।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. Tally मध्ये {=4} कमी ({=5}).¦{=1}: {=2} in Tally, {=3} in the app. Tally has {=4} less ({=5}).
+{}: Tally में {}, ऐप में {}। Tally में {} ज़्यादा।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. Tally मध्ये {=4} जास्त.¦{=1}: {=2} in Tally, {=3} in the app. Tally has {=4} more.
+{}: Tally में {}, ऐप में {}। Tally में {} कम।¦{=1}: Tally मध्ये {=2}, ॲपमध्ये {=3}. Tally मध्ये {=4} कमी.¦{=1}: {=2} in Tally, {=3} in the app. Tally has {=4} less.
+इस आइटम का मिलान ({})¦या आयटमचा ताळमेळ ({=1})¦Comparison for this item ({=1})
+{} आइटम में फर्क है ({})¦{=1} आयटममध्ये फरक आहे ({=2})¦{=1} items have a difference ({=2})
+जुड़े हुए आइटम में फर्क नहीं मिला¦जोडलेल्या आयटममध्ये फरक मिळाला नाही¦No difference found in linked items
+आपका बताया आइटम Tally की फाइल में नहीं मिला। सबसे बड़े फर्क ये हैं:¦तुम्ही सांगितलेला आयटम Tally च्या फाइलमध्ये मिळाला नाही. सगळ्यात मोठे फरक हे आहेत:¦The item you named is not in the Tally file. The biggest differences are:
+{} आइटम ऐप से जुड़े नहीं हैं, इसलिए उनका फर्क अभी पता नहीं चलता।¦{=1} आयटम ॲपशी जोडलेले नाहीत, म्हणून त्यांचा फरक आत्ता कळत नाही.¦{=1} items are not linked to the app, so their difference is not known yet.
+क्या करने से क्या होगा: पहले गोदाम में माल गिनें। गिनती ऐप से मिले तो Tally सुधारें, Tally से मिले तो ऐप में छूटी एंट्री करें। सही जगह सुधारने पर फर्क 0 हो जाएगा।¦काय केल्याने काय होईल: आधी गोदामात माल मोजा. मोजणी ॲपशी जुळली तर Tally दुरुस्त करा, Tally शी जुळली तर ॲपमध्ये राहिलेली एंट्री करा. योग्य ठिकाणी दुरुस्त केल्यावर फरक 0 होईल.¦What to do and what happens: count the goods in the godown first. If the count matches the app, correct Tally; if it matches Tally, make the missing entry in the app. Once the right one is corrected, the difference becomes 0.
+"{}" यहाँ देखें। सुधार आप खुद करें।¦"{=1}" इथे पाहा. दुरुस्ती तुम्ही स्वतः करा.¦See "{=1}" here. Make the correction yourself.
+यहाँ पूरी लिस्ट है।¦इथे पूर्ण यादी आहे.¦The full list is here.
+अप्रैल से जून¦एप्रिल ते जून¦April to June
+जुलाई से सितंबर¦जुलै ते सप्टेंबर¦July to September
+अक्टूबर से दिसंबर¦ऑक्टोबर ते डिसेंबर¦October to December
+जनवरी से मार्च¦जानेवारी ते मार्च¦January to March
+⏳ GST के बिल मिला रहा हूँ…¦⏳ GST ची बिले जुळवतो आहे…¦⏳ Matching GST bills…
+पोर्टल पर हैं, ऐप में नहीं: {} (GST {})। {}¦पोर्टलवर आहेत, ॲपमध्ये नाहीत: {=1} (GST {=2}). {3}¦On the portal, not in the app: {=1} (GST {=2}). {3}
+ऐप में हैं, पोर्टल पर नहीं: {} (GST {})। {}¦ॲपमध्ये आहेत, पोर्टलवर नाहीत: {=1} (GST {=2}). {3}¦In the app, not on the portal: {=1} (GST {=2}). {3}
+दोनों जगह हैं पर टैक्स अलग: {}। {}¦दोन्हीकडे आहेत पण टॅक्स वेगळा: {=1}. {2}¦In both places, but the tax differs: {=1}. {2}
+{} और {} और¦{1} आणि आणखी {=2}¦{1} and {=2} more
+{}; {}¦{1}; {2}¦{1}; {2}
+{}, क्रेडिट नोट {} (GST {})¦{=1}, क्रेडिट नोट {=2} (GST {=3})¦{=1}, credit note {=2} (GST {=3})
+{}, बिल {} (GST {})¦{=1}, बिल {=2} (GST {=3})¦{=1}, bill {=2} (GST {=3})
+{} बिल पर पोर्टल इनपुट नहीं दे रहा। इनके लिए CA से पूछें।¦{=1} बिलांवर पोर्टल इनपुट देत नाही. यांसाठी CA ला विचारा.¦The portal is not giving input credit on {=1} bills. Ask your CA about these.
+{} ({}): 2B फाइल अभी ऐप में नहीं है¦{1} ({=2}): 2B फाइल अजून ॲपमध्ये नाही¦{1} ({=2}): the 2B file is not in the app yet
+इसलिए अभी नहीं बता सकता कि कौन सा बिल अटका है। ऐप में इस तिमाही के {} Purchase बिल हैं (GST {})। पार्टियों ने इन्हें पोर्टल पर डाला या नहीं, यह 2B से ही पता चलेगा।¦म्हणून कोणते बिल अडकले आहे ते आत्ता सांगता येत नाही. ॲपमध्ये या तिमाहीची {=1} Purchase बिले आहेत (GST {=2}). पार्ट्यांनी ती पोर्टलवर टाकली की नाही, ते 2B वरूनच कळेल.¦So I cannot say yet which bills are pending. The app has {=1} purchase bills for this quarter (GST {=2}). Only the 2B file will show whether the parties added them on the portal.
+क्या करें: GST पोर्टल से इस तिमाही की 2B फाइल डाउनलोड करके ऐप में डालें।¦काय करावे: GST पोर्टलवरून या तिमाहीची 2B फाइल डाउनलोड करून ॲपमध्ये टाका.¦What to do: download this quarter's 2B file from the GST portal and add it in the app.
+पोर्टल पर यह फाइल आम तौर पर {} {} को बनती है।¦पोर्टलवर ही फाइल साधारणपणे {=1} {2}ला तयार होते.¦The portal usually makes this file on {=1} {2}.
+जनवरी¦जानेवारी¦January
+अप्रैल¦एप्रिल¦April
+जुलाई¦जुलै¦July
+अक्टूबर¦ऑक्टोबर¦October
+क्या होगा: बिल आपस में मिल जाएँगे। फिर यही सवाल पूछने पर अटके बिल दिखेंगे।¦काय होईल: बिले आपसात जुळतील. मग हाच प्रश्न विचारल्यावर अडकलेली बिले दिसतील.¦What will happen: the bills are matched. Ask the same question again to see the pending bills.
+2B डालने की जगह दिखाओ¦2B टाकण्याची जागा दाखवा¦Show where to add 2B
+GSTR-2B वाले हिस्से में "{}" का खाना देखें। फाइल आप खुद डालें।¦GSTR-2B च्या भागात "{1}" चा खाना पाहा. फाइल तुम्ही स्वतः टाका.¦Find the "{1}" box in the GSTR-2B section. Add the file yourself.
+3B की शीट खोलो¦3B ची शीट उघडा¦Open the 3B sheet
+आंकड़े देखें। 2B डलने तक खरीद का इनपुट पक्का नहीं है।¦आकडे पाहा. 2B टाकेपर्यंत खरेदीचे इनपुट पक्के नाही.¦Check the figures. Purchase input credit is not final until 2B is added.
+{}, {} ({}): अभी कोई बिल नहीं है¦{=1}, {2} ({=3}): अजून एकही बिल नाही¦{=1}, {2} ({=3}): no bills yet
+{}, {} ({}): ये बाकी हैं¦{=1}, {2} ({=3}): हे बाकी आहेत¦{=1}, {2} ({=3}): these are pending
+{}, {} ({}): सब मिल रहा है¦{=1}, {2} ({=3}): सगळे जुळते आहे¦{=1}, {2} ({=3}): everything matches
+{} ({}): अभी कोई बिल नहीं है¦{1} ({=2}): अजून एकही बिल नाही¦{1} ({=2}): no bills yet
+{} ({}): ये बाकी हैं¦{1} ({=2}): हे बाकी आहेत¦{1} ({=2}): these are pending
+{} ({}): सब मिल रहा है¦{1} ({=2}): सगळे जुळते आहे¦{1} ({=2}): everything matches
+क्या करें: GST हिसाब में इस तिमाही की 2B फाइल डालें और Purchase बिल चढ़ाएँ।¦काय करावे: "GST हिसाब" मध्ये या तिमाहीची 2B फाइल टाका आणि Purchase बिले चढवा.¦What to do: in "GST हिसाब", add this quarter's 2B file and enter the purchase bills.
+ऐप और पोर्टल के बिल बराबर हैं।¦ॲप आणि पोर्टलची बिले जुळतात.¦The app and portal bills match.
+पोर्टल वाले बिल पार्टी से मँगाकर ऐप में चढ़ाएँगे, तो खरीद का हिसाब पूरा होगा।¦पोर्टलवरची बिले पार्टीकडून मागवून ॲपमध्ये चढवली, तर खरेदीचा हिशोब पूर्ण होईल.¦Get the portal bills from the parties and enter them in the app to complete your purchase accounts.
+जो पोर्टल पर नहीं हैं, उनका इनपुट तभी मिलेगा जब पार्टी अपने R1 में बिल डालेगी। अभी 3B बनाने पर यह इनपुट रुका रहेगा।¦जी पोर्टलवर नाहीत, त्यांचे इनपुट पार्टीने तिच्या R1 मध्ये बिल टाकल्यावरच मिळेल. आत्ता 3B केल्यास हे इनपुट थांबून राहील.¦For bills not on the portal, you get the input credit only after the party adds them in its R1. If you prepare 3B now, this credit stays on hold.
+बाकी बिल दिखाओ¦बाकी बिले दाखवा¦Show pending bills
+यह {} ({}) की लिस्ट है। जो करना है, आप खुद करें।¦ही {1} ({=2}) ची यादी आहे. जे करायचे ते तुम्ही स्वतः करा.¦This is the list for {1} ({=2}). Do whatever is needed yourself.
+आंकड़े देखें, फिर Excel या प्रिंट आप खुद निकालें।¦आकडे पाहा, मग Excel किंवा प्रिंट तुम्ही स्वतः काढा.¦Check the figures, then take the Excel file or printout yourself.
+शीट सिर्फ़ हिसाब दिखाती है। पोर्टल पर अपने आप कुछ जमा नहीं होता।¦शीट फक्त हिशोब दाखवते. पोर्टलवर आपोआप काही जमा होत नाही.¦The sheet only shows the calculation. Nothing is filed on the portal by itself.
+नकद¦रोख¦Cash
+बैंक¦बँक¦Bank
+ग्राहकों से लेना¦ग्राहकांकडून येणे¦Receivable from customers
+स्टॉक¦स्टॉक¦Stock
+दुकान की संपत्ति¦दुकानाची मालमत्ता¦Shop assets
+डिपॉज़िट¦डिपॉझिट¦Deposit
+एडवांस दिया¦दिलेला ॲडव्हान्स¦Advance given
+खरीद पर मिला GST¦खरेदीवर मिळालेला GST¦GST on purchases
+कटा हुआ TDS¦कापलेला TDS¦TDS deducted
+नकद-बैंक के बीच का पैसा¦रोख-बँकेमधील पैसे¦Cash-bank in transit
+सस्पेंस¦सस्पेन्स¦Suspense
+सप्लायर को देना¦सप्लायरला देणे¦Payable to suppliers
+GST देना¦GST देणे¦GST payable
+लोन¦कर्ज¦Loan
+बाकी खर्च देना¦बाकी खर्च देणे¦Expenses payable
+इनकम टैक्स¦इन्कम टॅक्स¦Income tax
+पार्टनर का पैसा¦पार्टनरचे पैसे¦Partners' capital
+बिक्री¦विक्री¦Sales
+मिला डिस्काउंट¦मिळालेला डिस्काउंट¦Discount received
+ब्याज मिला¦मिळालेले व्याज¦Interest received
+कमीशन मिला¦मिळालेले कमिशन¦Commission received
+दूसरी इनकम¦इतर उत्पन्न¦Other income
+सेल वापसी¦विक्री परत¦Sales returns
+बिके माल की खरीद कीमत¦विकलेल्या मालाची खरेदी किंमत¦Cost of goods sold
+तनख्वाह / मजदूरी¦पगार / मजुरी¦Salary / wages
+दुकान किराया¦दुकान भाडे¦Shop rent
+दूसरा खर्च¦इतर खर्च¦Other expenses
+लाइट बिल¦लाइट बिल¦Electricity bill
+पानी बिल¦पाणी बिल¦Water bill
+भाड़ा / ट्रांसपोर्ट¦भाडे / ट्रान्सपोर्ट¦Freight / transport
+घिसाई¦घसारा¦Depreciation
+बैंक चार्ज¦बँक चार्ज¦Bank charges
+दुकान खर्च¦दुकान खर्च¦Shop expenses
+अकाउंटिंग फीस¦अकाउंटिंग फी¦Accounting fees
+लोडिंग / फॉरवर्डिंग¦लोडिंग / फॉरवर्डिंग¦Loading / forwarding
+GST रिटर्न फीस¦GST रिटर्न फी¦GST return fees
+बीमा¦विमा¦Insurance
+ऑडिट फीस¦ऑडिट फी¦Audit fees
+दी हुई छूट¦दिलेली सूट¦Discount given
+कमीशन दिया¦दिलेले कमिशन¦Commission paid
+ITR फीस¦ITR फी¦ITR fees
+प्रोफेशनल फीस¦प्रोफेशनल फी¦Professional fees
+सरकारी टैक्स / लाइसेंस¦सरकारी टॅक्स / लायसन्स¦Government taxes / licences
+ब्याज दिया¦दिलेले व्याज¦Interest paid
+मरम्मत¦दुरुस्ती¦Repairs
+बैंक ब्याज¦बँक व्याज¦Bank interest
+कैश कम-ज़्यादा¦कॅश कमी-जास्त¦Cash short or over
+यह रही वह एंट्री।¦ही ती एंट्री.¦This is the entry.
+सुधारने की जगह: अकाउंट में "{}", उसी महीने की चढ़ी हुई एंट्री।¦दुरुस्त करण्याची जागा: अकाउंटमध्ये "{=1}", त्याच महिन्याची चढवलेली एंट्री.¦Where to correct it: "{=1}" in accounts, the saved entry for that month.
+सुधारने की जगह: अकाउंट में "{}", उसी महीने में वह एंट्री खोलकर वापस लें और सही हेड में फिर डालें।¦दुरुस्त करण्याची जागा: अकाउंटमध्ये "{=1}", त्याच महिन्यात ती एंट्री उघडून मागे घ्या आणि योग्य हेडमध्ये पुन्हा टाका.¦Where to correct it: "{=1}" in accounts. Open the entry in that month, take it back, and enter it again under the right head.
+यह Purchase बिल से अपने आप आई है, इसलिए बिल में ही सुधरेगी।¦ही Purchase बिलातून आपोआप आली आहे, म्हणून बिलातच दुरुस्त होईल.¦This came from a purchase bill by itself, so correct it in the bill.
+⏳ इस साल की एंट्री पढ़ रहा हूँ…¦⏳ या वर्षाच्या एंट्री वाचतो आहे…¦⏳ Reading this year's entries…
+कौन सी एंट्री ढूँढूँ?¦कोणती एंट्री शोधू?¦Which entry should I find?
+रकम या नाम बोलें, जैसे "5000 की एंट्री कहाँ गई" या "लाइट बिल की एंट्री कहाँ है"।¦रक्कम किंवा नाव बोला, जसे "5000 ची एंट्री कुठे गेली" किंवा "लाइट बिलची एंट्री कुठे आहे".¦Say an amount or a name, such as "where is the 5000 entry" or "where is the light bill entry".
+सस्पेंस देखो¦सस्पेन्स पाहा¦Open suspense
+ऐसी एंट्री इस साल के अकाउंट में नहीं मिली।¦अशी एंट्री या वर्षाच्या अकाउंटमध्ये मिळाली नाही.¦No such entry was found in this year's accounts.
+कुछ महीनों में एंट्री बहुत ज़्यादा हैं, इसलिए सब नहीं देख पाया।¦काही महिन्यांत एंट्री खूप जास्त आहेत, म्हणून सगळ्या पाहता आल्या नाहीत.¦Some months have too many entries, so I could not check them all.
+क्या करें: सिर्फ़ रकम बोलकर देखें। बैंक की एंट्री पर अभी "हाँ" बाकी हो, तो वह भी यहाँ नहीं दिखेगी। उसे "{}" में देखें।¦काय करावे: फक्त रक्कम बोलून पाहा. बँकेच्या एंट्रीवर अजून "हाँ" बाकी असेल, तर तीही इथे दिसणार नाही. ती "{=1}" मध्ये पाहा.¦What to do: try saying only the amount. A bank entry still waiting for "हाँ" (yes) will not show here either. Look for it in "{=1}".
+{} एंट्री मिली¦{=1} एंट्री मिळाल्या¦{=1} entries found
+{}, {}: {}। अभी यहाँ है: {}, {}।¦{=1}, {=2}: {=3}. आत्ता इथे आहे: {=4}, {5}.¦{=1}, {=2}: {=3}. It is now in: {=4}, {5}.
+{}, {}: {}। अभी यहाँ है: {}।¦{=1}, {=2}: {=3}. आत्ता इथे आहे: {4}.¦{=1}, {=2}: {=3}. It is now in: {4}.
+यह एंट्री खोलो¦ही एंट्री उघडा¦Open this entry
+और {} हैं। नाम या सही रकम भी बोलें, तो कम दिखेंगी।¦आणखी {=1} आहेत. नाव किंवा अचूक रक्कमही बोला, म्हणजे कमी दिसतील.¦There are {=1} more. Say a name or the exact amount too, to narrow them down.
+{}, {}: {}। अभी "{}" में है, "{}" की लगती है।¦{=1}, {=2}: {=3}. आत्ता "{4}" मध्ये आहे, "{5}" ची वाटते.¦{=1}, {=2}: {=3}. It is under "{4}" now, but looks like "{5}".
+{}, {}: {}: एक बार हाथ से और एक बार बैंक से, दो बार चढ़ी लगती है।¦{=1}, {=2}: {=3}: एकदा हाताने आणि एकदा बँकेतून, दोनदा चढलेली वाटते.¦{=1}, {=2}: {=3}: this looks entered twice, once by hand and once from the bank.
+गलत हेड वाली एंट्री नहीं मिली¦चुकीच्या हेडमधील एंट्री मिळाली नाही¦No entry under a wrong head was found
+{} एंट्री देखीं। मैं सिर्फ़ उन्हीं को पकड़ पाता हूँ जिनके नाम में काम लिखा हो, जैसे "light bill" या "salary"।¦{=1} एंट्री पाहिल्या. ज्यांच्या नावात काम लिहिले आहे त्याच मला ओळखता येतात, जसे "light bill" किंवा "salary".¦I checked {=1} entries. I can only catch those whose text names the expense, such as "light bill" or "salary".
+किसी एक एंट्री पर शक हो तो रकम बोलें, जैसे "5000 की एंट्री कहाँ गई"।¦एखाद्या एंट्रीवर शंका असेल तर रक्कम बोला, जसे "5000 ची एंट्री कुठे गेली".¦If you doubt one entry, say its amount, such as "where is the 5000 entry".
+{} एंट्री पर शक है¦{=1} एंट्रीवर शंका आहे¦{=1} entries look doubtful
+बाकी इन्हें सुधारने के बाद फिर पूछें।¦बाकीच्या, या दुरुस्त केल्यावर पुन्हा विचारा.¦For the rest, ask again after correcting these.
+क्या करने से क्या होगा: दोहरी एंट्री वापस लेने पर खर्च उतना कम हो जाएगा।¦काय केल्याने काय होईल: दुहेरी एंट्री मागे घेतल्यावर खर्च तेवढा कमी होईल.¦What happens: taking back a duplicate entry lowers the expense by that amount.
+यह मेरा अंदाज़ा है। पक्का आप करें, या CA से पूछ लें।¦हा माझा अंदाज आहे. पक्के तुम्ही करा, किंवा CA ला विचारा.¦This is my guess. Please confirm it yourself, or ask your CA.
+लेजर नहीं खुला। क्या करें: "{}" दबाकर देखें।¦लेजर उघडले नाही. काय करावे: "{=1}" दाबून पाहा.¦The ledger did not open. What to do: try pressing "{=1}".
+खाता नहीं मिला। क्या करें: ऊपर "{}" लिखकर ढूँढें।¦खाते मिळाले नाही. काय करावे: वर "{=1}" लिहून शोधा.¦The account was not found. What to do: search for "{=1}" at the top.
+कोटेशन / नया सेल बिल¦कोटेशन / नवीन सेल बिल¦Quotation / new sale bill
+सेल और वापसी की लिस्ट¦सेल आणि परत यांची यादी¦Sales and returns list
+Purchase रजिस्टर¦Purchase रजिस्टर¦Purchase register
+बोलें / लिखें / हाथ से¦बोला / लिहा / हाताने¦Speak / type / by hand
+पार्टी¦पार्टी¦Party
+अकाउंट¦अकाउंट¦Accounts
+Tally ↔ Application हिसाब¦Tally ↔ Application हिशोब¦Tally ↔ Application accounts
+बटन सेव नहीं हुआ।¦बटण सेव्ह झाले नाही.¦The button was not saved.
+अभी स्क्रीन में कोई बदलाव नहीं हुआ है।¦अजून स्क्रीनमध्ये कोणताही बदल झालेला नाही.¦No screen has been changed yet.
+यह बटन तैयार लिस्ट में नहीं है, इसलिए अभी नहीं लग सकता।¦हे बटण तयार यादीत नाही, म्हणून आत्ता लावता येत नाही.¦This button is not in the ready list, so it cannot be added now.
+अभी ये लग सकते हैं: प्रिंट, Back, Undo, खाली रो हटाएँ।¦आत्ता ही लावता येतात: प्रिंट, Back, Undo, रिकाम्या ओळी काढा.¦You can add these now: Print, Back, Undo, Remove empty rows.
+क्या करें: नया बटन चाहिए तो Claude की चैट में लिखें। बनकर और जाँच के बाद वह इस लिस्ट में जुड़ जाएगा।¦काय करावे: नवीन बटण हवे असेल तर Claude च्या चॅटमध्ये लिहा. बनवून तपासल्यावर ते या यादीत येईल.¦What to do: if you need a new button, write in the Claude chat. Once it is built and tested, it joins this list.
+कौन सी स्क्रीन पर? क्या करें: स्क्रीन का नाम भी बोलें, जैसे "कोटेशन स्क्रीन पर प्रिंट बटन लगाओ"।¦कोणत्या स्क्रीनवर? काय करावे: स्क्रीनचे नावही बोला, जसे "कोटेशन स्क्रीनवर प्रिंट बटन लावा".¦On which screen? What to do: say the screen name too, such as "add a print button on the quotation screen".
+"{}" स्क्रीन पर भरने वाली लाइनें नहीं हैं, इसलिए यह बटन वहाँ काम नहीं करेगा।¦"{1}" स्क्रीनवर भरायच्या ओळी नाहीत, म्हणून हे बटण तिथे चालणार नाही.¦The "{1}" screen has no lines to fill in, so this button will not work there.
+Home सबसे पहली स्क्रीन है, वहाँ Back बटन का काम नहीं है।¦Home ही सगळ्यात पहिली स्क्रीन आहे, तिथे Back बटणाचे काम नाही.¦Home is the first screen, so a Back button has no use there.
+यह बटन उस स्क्रीन पर है ही नहीं।¦हे बटण त्या स्क्रीनवर नाहीच.¦That button is not on that screen.
+यह बटन "{}" पर पहले से लगा है।¦हे बटण "{1}" वर आधीपासून आहे.¦This button is already on "{1}".
+यह स्क्रीन जैसी दिख रही है, वैसी छपेगी। कुछ सेव नहीं होगा।¦ही स्क्रीन जशी दिसते आहे तशीच छापली जाईल. काही सेव्ह होणार नाही.¦The screen prints as you see it. Nothing is saved.
+एक कदम पीछे ले जाएगा।¦एक पाऊल मागे नेईल.¦Takes you one step back.
+सेव से पहले की आखिरी लिखाई वापस लाएगा। सेव हो चुकी एंट्री नहीं बदलेगी।¦सेव्ह करण्याआधीचे शेवटचे लिखाण परत आणेल. सेव्ह झालेली एंट्री बदलणार नाही.¦Brings back your last typing from before saving. Saved entries do not change.
+सिर्फ़ पूरी खाली रो हटेगी। जिसमें कुछ भी भरा है, वह रहेगी।¦फक्त पूर्ण रिकामी ओळ निघेल. ज्यात काहीही भरले आहे, ती राहील.¦Only completely empty rows are removed. Any row with something in it stays.
+🖨️ प्रिंट¦🖨️ प्रिंट¦🖨️ Print
+🧹 खाली रो हटाएँ¦🧹 रिकाम्या ओळी काढा¦🧹 Remove empty rows
+कोई अतिरिक्त बटन नहीं¦जादा बटण नाही¦No extra buttons
+Confirm (पक्का करें)¦Confirm (पक्के करा)¦Confirm
+लग रहा है…¦लावतो आहे…¦Adding…
+Confirm दबाया गया।¦Confirm दाबले.¦Confirm pressed.
+स्क्रीन बदल गई¦स्क्रीन बदलली¦The screen has changed
+दूसरे फोन में 10 मिनट के अंदर या Refresh करने पर दिखेगी।¦दुसऱ्या फोनमध्ये 10 मिनिटांत किंवा Refresh केल्यावर दिसेल.¦Other phones will show it within 10 minutes, or after Refresh.
+स्क्रीन खोलकर देखो¦स्क्रीन उघडून पाहा¦Open the screen and see
+बटन ऊपर लगे हैं।¦बटणे वर लावली आहेत.¦The buttons are at the top.
+{} क्या करें: इंटरनेट देखकर फिर Confirm दबाएँ।¦{1} काय करावे: इंटरनेट तपासून पुन्हा Confirm दाबा.¦{1} What to do: check the internet and press Confirm again.
+रद्द करें¦रद्द करा¦Cancel
+ठीक है, कुछ नहीं बदला।¦ठीक आहे, काही बदलले नाही.¦OK, nothing was changed.
+प्रीव्यू: "{}" ऐसी दिखेगी¦प्रीव्ह्यू: "{1}" अशी दिसेल¦Preview: how "{1}" will look
+बाकी बटन वैसे ही रहेंगे।¦बाकी बटणे तशीच राहतील.¦The other buttons stay as they are.
+सिर्फ़ स्क्रीन बदलेगी, कोई आंकड़ा नहीं।¦फक्त स्क्रीन बदलेल, एकही आकडा नाही.¦Only the screen changes, not any figure.
+जिसके login में यह स्क्रीन खुलती है, उसे दिखेगा।¦ज्याच्या login मध्ये ही स्क्रीन उघडते, त्याला दिसेल.¦Anyone whose login opens this screen will see it.
+पिछली लिखाई वापस आ गई।¦आधीचे लिखाण परत आले.¦Your previous typing is back.
+वापस लाने को कुछ नहीं है। सेव हो चुकी एंट्री इससे नहीं बदलती।¦परत आणायला काही नाही. सेव्ह झालेली एंट्री याने बदलत नाही.¦There is nothing to bring back. This does not change saved entries.
+{} खाली रो हटीं। भरी हुई रो वैसी ही हैं।¦{=1} रिकाम्या ओळी निघाल्या. भरलेल्या ओळी तशाच आहेत.¦{=1} empty rows removed. Filled rows are unchanged.
+कोई पूरी खाली रो नहीं है।¦पूर्ण रिकामी ओळ नाही.¦There is no completely empty row.
+रुकिए, इस स्क्रीन पर आपने कुछ लिखा है।¦थांबा, या स्क्रीनवर तुम्ही काही लिहिले आहे.¦Wait, you have typed something on this screen.
+सेव नहीं किया है, तो यहाँ से जाने पर वह मिट सकता है।¦सेव्ह केले नसेल, तर इथून गेल्यावर ते पुसले जाऊ शकते.¦If it is not saved, leaving this screen may erase it.
+पहले सेव करूँगा, यहीं रहो¦आधी सेव्ह करतो, इथेच राहा¦Stay here, I will save first
+सेव हो चुका है, वहाँ ले चलो¦सेव्ह झाले आहे, तिथे घेऊन चला¦It is saved, take me there
+ठीक है¦ठीक आहे¦OK
+वह जगह अभी नहीं खुली। क्या करें: स्क्रीन Refresh करके Help से फिर पूछें।¦ती जागा आत्ता उघडली नाही. काय करावे: स्क्रीन Refresh करून Help ला पुन्हा विचारा.¦That place did not open. What to do: refresh the screen and ask Help again.
+खोज का खाना नहीं मिला। क्या करें: Home दबाकर फिर पूछें।¦शोधण्याचा खाना मिळाला नाही. काय करावे: Home दाबून पुन्हा विचारा.¦The search box was not found. What to do: press Home and ask again.
+"{}" नाम का आइटम नहीं मिला। क्या करें: ऊपर खोज में छोटा नाम या कोड लिखें।¦"{=1}" नावाचा आयटम मिळाला नाही. काय करावे: वर शोधमध्ये छोटे नाव किंवा कोड लिहा.¦No item named "{=1}" was found. What to do: type a shorter name or the code in the search box at the top.
+पार्टी की लिस्ट नहीं खुली। क्या करें: नीचे "पार्टी" दबाकर देखें।¦पार्टीची यादी उघडली नाही. काय करावे: खाली "पार्टी" दाबून पाहा.¦The party list did not open. What to do: try pressing "पार्टी" at the bottom.
+पार्टी नहीं मिली। क्या करें: ऊपर नाम लिखकर ढूँढें।¦पार्टी मिळाली नाही. काय करावे: वर नाव लिहून शोधा.¦The party was not found. What to do: type the name at the top to search.
+क्या करने से क्या होगा: खर्चे के एक हेड से दूसरे में डालने पर मुनाफ़ा वही रहता है, सिर्फ़ हेड की रकम बदलती है। सस्पेंस या इनकम से खर्चे में डालने पर मुनाफ़ा बदलेगा।¦काय केल्याने काय होईल: खर्चाच्या एका हेडमधून दुसऱ्यात टाकल्यास नफा तोच राहतो, फक्त हेडची रक्कम बदलते. सस्पेन्स किंवा उत्पन्नातून खर्चात टाकल्यास नफा बदलेल.¦What happens: moving an entry between expense heads keeps the profit the same; only the head's amount changes. Moving it from suspense or income to an expense will change the profit.
+⏳ इस साल की एंट्री पढ़ रहा हूँ: महीना {}¦⏳ या वर्षाच्या एंट्री वाचतो आहे: महिना {=1}¦⏳ Reading this year's entries: month {=1}`.trim().split('\n').filter(Boolean).map(function (l) { return l.split('¦').map(function (x) { return x.trim(); }); });
+  var ex = {}, pat = [];
+  T.forEach(function (r) {
+    if (r[0].indexOf('{}') < 0) { ex[r[0]] = r; return; }
+    pat.push([new RegExp('^' + r[0].split('{}').map(function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('([\\s\\S]*?)') + '$'), r]);
+  });
+  var wt = function (r) { return r[0] === '{}; {}' ? 2 : /^\{\}, (बिल|क्रेडिट)/.test(r[0]) ? 1 : r[0].length + 10; }; // "A; B और 3 और" पहले टुकड़ों में, फिर एक-एक बिल
+  pat.sort(function (a, b) { return wt(b[1]) - wt(a[1]); });
+  function one(s, i) {
+    var t = s.trim(); if (ex[t]) return ex[t][i];
+    for (var k = 0; k < pat.length; k++) { var m = pat[k][0].exec(t); if (m) return pat[k][1][i].replace(/\{(=?)(\d)\}/g, function (_, raw, n) { var v = m[n]; return raw ? v : ex[v] ? ex[v][i] : whole(v, i) || v; }); }
+    return null;
+  }
+  function whole(s, i) { // दो-तीन वाक्य जुड़े हों तो पहचाने हुए टुकड़ों में
+    var r = one(s, i); if (r !== null) return r;
+    for (var p = s.lastIndexOf(' '); p > 0; p = s.lastIndexOf(' ', p - 1)) { if (!/[।:?!]/.test(s[p - 1])) continue; var a = one(s.slice(0, p), i); if (a === null) continue; var b = whole(s.slice(p + 1), i); if (b !== null) return a + ' ' + b; }
+    return null;
+  }
+  window.TSC_HELP_MISS = [];
+  window.TSC_HELP_LANG = function (s, lang) {
+    if (!/[\u0900-\u097f]/.test(s)) return s;
+    var r = whole(s, lang === 'mr' ? 1 : 2); if (r === null) { window.TSC_HELP_MISS.push(s); return s; } return r;
+  };
+})();

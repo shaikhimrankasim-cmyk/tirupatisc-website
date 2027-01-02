@@ -48,7 +48,7 @@
   };
   function route(input, init) {
     if (input === '/api/snapshot?lite=1') return snapshot(init);
-    if (input === '/api/help') return realFetch(HELP + input, init); // Update98
+    if (/^\/api\/help(\/|\?|$)/.test(input)) return realFetch(HELP + input, init); // Update98, 101
     if (input.indexOf('/api/suchi') === 0) return realFetch(SUCHI + input, init); // Update82: बिल और पुरानी एंट्रियों की लिस्ट (सिर्फ़ पढ़ना)
     if (input.indexOf('/api/lejar') === 0) return realFetch(LEJAR + input, init); // Update89
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server

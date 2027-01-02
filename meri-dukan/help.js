@@ -1,4 +1,4 @@
-// Help बटन (Update97 से 108): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
+// Help बटन (Update97 से 109): सिर्फ़ रास्ता दिखाता है और पढ़कर बताता है. कोई आंकड़ा नहीं बदलता.
 // दो ताले: (1) server से सिर्फ़ GET (पढ़ना); POST सिर्फ़ दो: saveScreen() (किस स्क्रीन पर कौन सा बटन) और smart() (सवाल के शब्द समझना). दोनों किसी आंकड़े को नहीं छूते,
 //          (2) सिर्फ़ SAFE वाले बटन दबा सकता है, यानी स्क्रीन खोलने वाले. सेव / मंज़ूर / हटाएँ कभी नहीं (पूरी खाली रो छोड़कर, वह भी मालिक-स्टाफ के दबाने पर).
 // नया बटन बने तो यहीं G में एक लाइन जोड़ें, या उस बटन की फ़ाइल से: window.TSC_HELP_ADD({ id, k, t, s, go, el, tip, own })
@@ -117,7 +117,7 @@
   var LK = 'tsc-help-lang', pickL = 'hi', ansL = 'hi', lp = null;
   try { pickL = localStorage.getItem(LK) || (localStorage.getItem('tsc-language') === 'mr' ? 'mr' : 'hi'); } catch (e) { /* */ }
   if (!/^(hi|mr|en)$/.test(pickL)) pickL = 'hi'; ansL = pickL;
-  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=108'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
+  function needLang() { if (pickL === 'hi' && ansL === 'hi' || window.TSC_HELP_LANG) return Promise.resolve(); return lp || (lp = new Promise(function (ok) { var x = document.createElement('script'); x.src = './help-lang.js?v=109'; x.onload = ok; x.onerror = function () { lp = null; ok(); }; document.head.appendChild(x); })); }
   function tr(t) { var F = window.TSC_HELP_LANG; return ansL === 'hi' || !F ? t : F(String(t), ansL); }
   function langOf(t) { // सवाल की भाषा पहचानना; पक्का न हो तो ऊपर चुनी हुई
     var s = ' ' + t.toLowerCase().replace(/[?!.,।"]/g, ' ').replace(/\s+/g, ' ') + ' ';

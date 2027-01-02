@@ -10,6 +10,7 @@
   var LEJAR = SUCHI.replace('/suchi/', '/lejar/'); // Update89: पार्टी के लेजर का सेव मिलान
   var RADD = SUCHI.replace('/suchi/', '/radd/'); // Update105: बिल डिलीट / अंडू
   var HELP = SUCHI.replace('/suchi/', '/help/'); // Update98: Help के बटनों की सूची
+  var BOLI = SUCHI.replace('/suchi/', '/boli/'); // Update108: मेरी बोली और बिल के सवाल
   var OURS = /^\/(health$|api\/|auth\/)/;
   var realFetch = window.fetch.bind(window);
   var kept = null; // { auth, tag, hashes, data }: पिछली बार आया stock, सिर्फ़ इस खुले पन्ने की memory में
@@ -51,6 +52,7 @@
     if (input === '/api/snapshot?lite=1') return snapshot(init);
     if (/^\/api\/help(\/|\?|$)/.test(input)) return realFetch(HELP + input, init); // Update98, 101
     if (input.indexOf('/api/suchi') === 0) return realFetch(SUCHI + input, init); // Update82: बिल और पुरानी एंट्रियों की लिस्ट (सिर्फ़ पढ़ना)
+    if (input.indexOf('/api/boli') === 0) return realFetch(BOLI + input, init); // Update108
     if (input.indexOf('/api/radd') === 0) return realFetch(RADD + input, init); // Update105
     if (input.indexOf('/api/lejar') === 0) return realFetch(LEJAR + input, init); // Update89
     if (input.indexOf('/api/pbills') === 0) return realFetch(PBILLS + input, init); // Update23: Purchase बिल का अलग server

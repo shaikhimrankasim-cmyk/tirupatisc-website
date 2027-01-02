@@ -66,6 +66,7 @@
     { id: 'gst3b', own: 1, k: ['3b', '3 b', '3बी', 'थ्री बी', 'जीएसटी भर', 'gst भर', 'कितना टैक्स'], t: 'GSTR-3B की तैयारी', s: ['नीचे "GST हिसाब" दबाएँ', '"3B तैयारी शीट" दबाएँ', 'तिमाही चुनें और आंकड़े जाँचें', 'Excel या प्रिंट CA को दें'], why: 'यह सिर्फ़ शीट बनाता है। GST पोर्टल पर अपने आप कुछ जमा नहीं होता।', go: [NAV.gst, q1('[data-testid=gst-tile-sheet3b]')], tip: 'तिमाही चुनें, आंकड़े देखें, फिर Excel या प्रिंट आप खुद निकालें।' },
     { id: 'gstr1', own: 1, k: ['r1', 'r 1', 'आर वन', 'आर 1', 'gstr1', 'gstr-1', 'gstr 1'], t: 'GSTR-1 के आंकड़े', s: ['नीचे "GST हिसाब" दबाएँ', '"2B · GSTR-1 · 3B · ITC रजिस्टर" दबाएँ', 'तिमाही चुनकर आंकड़े देखें'], why: 'यहाँ R1 के भरे हुए आंकड़े दिखते हैं। R1 की फाइल पोर्टल पर जमा करना CA का काम है, ऐप खुद जमा नहीं करता।', go: [NAV.gst, q1('[data-testid=gst-tile-register]')], tip: 'तिमाही चुनें और GSTR-1 के आंकड़े देखें।' },
     { id: 'gstpend', own: 1, k: ['2b', '2 b', '2बी', 'itc', 'इनपुट', 'बिल नहीं आया', 'gst में फर्क', 'gst फर्क', 'gst दिक्कत', 'जीएसटी में', 'gst में', 'gst मिलान', 'बाकी काम'], t: 'GST में क्या अटका है', s: ['नीचे "GST हिसाब" दबाएँ', '"बाकी काम" दबाएँ', 'लाल: पोर्टल पर है पर ऐप में नहीं। नीला: ऐप में है पर पोर्टल पर नहीं'], why: 'लाल वाले बिल पार्टी से मँगाकर चढ़ाने पर इनपुट मिल सकता है। नीले वाले में पार्टी को अपने R1 में बिल डालना होगा।', go: [NAV.gst, q1('[data-testid=gst-tile-tasks]')], tip: 'हर डिब्बे में पार्टी और बिल नंबर लिखा है। पहले लाल वाले देखें।' },
+    { id: 'gst2b', own: 1, k: ['2b फाइल', '2b file', '2बी फाइल', '2बी की फाइल', '2b की फाइल', '2a फाइल', '2a की फाइल'], t: '2B फाइल डालना', s: ['GST पोर्टल से 2B की Excel फाइल डाउनलोड करें', 'ऐप में नीचे "GST हिसाब" दबाएँ', '"2A / 2B फ़ाइल डालें" दबाएँ', 'सही तिमाही के खाने में "📤 फ़ाइल डालें" दबाएँ'], why: 'पोर्टल और ऐप के बिल आपस में मिलेंगे और पता चलेगा कि कौन सा बिल अटका है। स्टॉक नहीं बदलता।', go: [NAV.gst, q1('[data-testid=gst-tile-files]')], tip: 'GSTR-2B वाले हिस्से में सही तिमाही का खाना देखें। फाइल आप खुद डालें।' },
     { id: 'rcm', own: 1, k: ['rcm', 'आरसीएम', 'भाड़ा', 'बैंक चार्ज', 'transport'], t: 'बिना बिल का खर्च और RCM', s: ['नीचे "GST हिसाब" दबाएँ', '"बिना बिल का खर्च और RCM" दबाएँ'], go: [NAV.gst, q1('[data-testid=gst-tile-expense]')], tip: 'बैंक चार्ज और भाड़े के बिल यहाँ हैं।' },
     { id: 'gst', own: 1, k: ['gst', 'जीएसटी'], t: 'GST हिसाब', s: ['नीचे "GST हिसाब" दबाएँ', 'जो काम है, उसका डिब्बा दबाएँ'], go: [NAV.gst], tip: 'हर डिब्बे में लिखा है कि अंदर क्या दिखेगा।' },
     { id: 'susp', own: 1, k: ['सस्पेंस', 'suspense', 'एंट्री कहाँ गई', 'एंट्री नहीं मिल', 'गलत जगह', 'गलत एंट्री'], t: 'अटकी या भटकी हुई एंट्री', s: ['नीचे "अकाउंट" दबाएँ', '"⏳ सस्पेंस" दबाएँ: जिन एंट्री की जगह तय नहीं, वे यहाँ हैं', 'यहाँ न मिले तो "📚 लेजर" में उस खाते को खोलें'], why: 'सही जगह चुनने पर रकम पुराने खाते से हटकर नए खाते में दिखेगी। चुनना और सेव करना आपको है।', page: 'accounts', go: [q1('[data-testid=tab-susp]')], tip: 'जिन एंट्री की जगह तय नहीं हुई, वे यहाँ हैं। सही जगह आप खुद चुनें।' },
@@ -78,7 +79,9 @@
 
   // ---- स्क्रीन ----
   var css = document.createElement('style');
-  css.textContent = '#tsch-fab{position:fixed;right:14px;bottom:18px;z-index:30;min-height:52px;padding:0 20px;border:2px solid #fff;border-radius:28px;background:#1D4ED8;color:#fff;font:700 17px system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,42,74,.4);cursor:pointer}' +
+  css.textContent = '#tsch-fab{position:fixed;right:10px;top:calc(env(safe-area-inset-top,0px) + 11px);z-index:30;min-height:44px;padding:0 12px;border:2px solid #fff;border-radius:22px;background:#1D4ED8;color:#fff;font:700 16px system-ui,sans-serif;white-space:nowrap;box-shadow:0 2px 8px rgba(15,42,74,.4);cursor:pointer}' +
+    // ऊपर की पट्टी में Help की जगह खाली रखना, ताकि दुकान का नाम, भाषा, Logout और "पीछे / आगे" न ढकें
+    'body.tsch-on header.top{padding-right:116px}@media(max-width:700px){body.tsch-on .app-header .brand-copy{padding-right:98px}body.tsch-on header.top{padding-right:102px}body.tsch-on header.top h1{font-size:17px;line-height:1.25}body.tsch-on header.top small{font-size:12px;line-height:1.3}body.tsch-on [data-testid=backfwd-bar]{padding-right:116px!important}}@media(min-width:701px){body.tsch-on .app-header{padding-right:124px}body.tsch-on:has(.app-header) #tsch-fab{top:20px}body.tsch-on [data-testid=backfwd-bar]{right:124px!important}}body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{z-index:3001}@media(max-width:700px){body.tsch-on:has([data-testid=backfwd-bar]) #tsch-fab{top:calc(env(safe-area-inset-top,0px) + 2px)}}' +
     '#tsch{position:fixed;inset:0;z-index:8000;display:none;justify-content:flex-end;background:rgba(13,32,50,.45);font:400 16px/1.5 system-ui,sans-serif;color:#0F2A4A}#tsch.on{display:flex}#tsch *{box-sizing:border-box}' +
     '#tsch>div{display:flex;flex-direction:column;width:100%;max-width:460px;height:100%;background:#F1F5FB}' +
     '#tsch header{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:#1D4ED8;color:#fff}#tsch header b{font-size:19px;display:block}#tsch header small{font-size:14px;color:#fff}' +
@@ -87,7 +90,7 @@
     '.tsch-m ol,.tsch-m ul{margin:6px 0;padding-left:22px}.tsch-m ul{list-style:disc outside}.tsch-m ol{list-style:decimal outside}.tsch-m li{display:list-item;margin:4px 0}.tsch-m p{margin:6px 0}.tsch-m .n{font-size:14px;color:#475569}#tsch .go{display:block;width:100%;margin-top:10px;background:#15803D;color:#fff}#tsch .al{display:block;width:100%;margin-top:8px;text-align:left}' +
     '#tsch-ch{display:flex;gap:8px;overflow-x:auto;padding:8px 12px}#tsch-ch button{flex:none;background:#fff;border:1px solid #1D4ED8;color:#1D4ED8;font-weight:600;font-size:15px}' +
     '#tsch form{display:flex;gap:6px;padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px));background:#fff;border-top:1px solid #CBD5E1}#tsch input{flex:1;min-width:0;height:48px;border:1.5px solid #94A3B8;border-radius:12px;padding:0 12px;font-size:16px;background:#fff;color:#0F172A}#tsch #tsch-mic{background:#B91C1C;color:#fff;padding:6px 12px}#tsch #tsch-mic.on{background:#15803D}#tsch form [type=submit]{background:#1D4ED8;color:#fff;padding:6px 12px}' +
-    '#tsch-tip{position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top,0px));z-index:7900;max-width:560px;margin:auto;display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #B45309;border-radius:14px;padding:10px 12px;color:#451A03;font:600 16px/1.45 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}#tsch-tip span{flex:1}#tsch-tip button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#B45309;color:#fff;font:700 15px system-ui,sans-serif}' +
+    '#tsch-tip{position:fixed;left:10px;right:10px;top:calc(64px + env(safe-area-inset-top,0px));z-index:7900;max-width:560px;margin:auto;display:flex;gap:10px;align-items:center;background:#FEF3C7;border:2px solid #B45309;border-radius:14px;padding:10px 12px;color:#451A03;font:600 16px/1.45 system-ui,sans-serif;box-shadow:0 4px 16px rgba(0,0,0,.25)}#tsch-tip span{flex:1}#tsch-tip button{flex:none;min-height:44px;border:0;border-radius:10px;padding:0 14px;background:#B45309;color:#fff;font:700 15px system-ui,sans-serif}' +
     '.tsch-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}#tsch-bar{padding:8px 0}.tsch-b{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border:1.5px solid #1D4ED8;border-radius:12px;background:#EFF6FF;color:#1D4ED8;font:700 15px system-ui,sans-serif;cursor:pointer}.tsch-b.new{border:3px dashed #15803D;background:#F0FDF4;color:#14532D}.tsch-mini{border:1px solid #94A3B8;border-radius:12px;padding:12px;background:#F8FAFC;margin:8px 0}.tsch-mini b{display:block;margin-bottom:8px}.tsch-mini i{display:block;height:11px;border-radius:6px;background:#CBD5E1;margin:8px 0}#tsch button:disabled{opacity:.6}@media print{#tsch-bar,body.tsch-pr nav.bottom-nav,body.tsch-pr header,body.tsch-pr #tsc-move,body.tsch-pr .flow-head button{display:none!important}}.tsch-glow{outline:4px solid #F59E0B!important;outline-offset:3px;border-radius:10px}@media print{#tsch-fab,#tsch,#tsch-tip{display:none!important}}';
   document.head.appendChild(css);
   var fab, box, log, inp, mic, last = 0;
@@ -270,6 +273,14 @@
       if (wait_.length) L.push('ऐप में हैं, पोर्टल पर नहीं: ' + wait_.length + ' (GST ' + inr(tot(wait_)) + ')। ' + top(wait_));
       if (diff.length) L.push('दोनों जगह हैं पर टैक्स अलग: ' + diff.length + '। ' + top(diff));
       if (noitc && !mine.length) L.push(noitc + ' बिल पर पोर्टल इनपुट नहीं दे रहा। इनके लिए CA से पूछें।');
+      // 2B डली ही न हो तो "पार्टी ने नहीं डाला" कहना गलत होगा
+      if (rows.length && !(r.only_portal || []).length && !N((r.b2b || {}).bills || 0) && !rows.some(function (x) { return x.portal_id; })) {
+        var qi = Number(k.q.slice(1)), y0 = Number(k.fy.slice(0, 4)) + (qi >= 3 ? 1 : 0), bana = new Date(y0, [6, 9, 0, 3][qi - 1], 14);
+        return say([{ b: k.name + ': 2B फाइल अभी ऐप में नहीं है' }, 'इसलिए अभी नहीं बता सकता कि कौन सा बिल अटका है। ऐप में इस तिमाही के ' + rows.length + ' Purchase बिल हैं (GST ' + inr(rows.reduce(function (t, x) { return t + sum(x, 'a_'); }, 0)) + ')। पार्टियों ने इन्हें पोर्टल पर डाला या नहीं, यह 2B से ही पता चलेगा।',
+          'क्या करें: GST पोर्टल से इस तिमाही की 2B फाइल डाउनलोड करके ऐप में डालें।' + (new Date() < bana ? ' पोर्टल पर यह फाइल आम तौर पर ' + bana.getDate() + ' ' + ['जनवरी', '', '', 'अप्रैल', '', '', 'जुलाई', '', '', 'अक्टूबर'][bana.getMonth()] + ' को बनती है।' : ''), 'क्या होगा: बिल आपस में मिल जाएँगे। फिर यही सवाल पूछने पर अटके बिल दिखेंगे।',
+          goSay('2B डालने की जगह दिखाओ', { id: 'gst2b', slot: k.q, go: [NAV.gst, q1('[data-testid=gst-tile-files]')], tip: 'GSTR-2B वाले हिस्से में "' + k.name.split(' (')[0] + '" का खाना देखें। फाइल आप खुद डालें।' }),
+          b3 ? goSay('3B की शीट खोलो', { id: 'gst3b', go: [NAV.gst, q1('[data-testid=gst-tile-sheet3b]')], gq: { fy: k.fy, q: k.q }, tip: 'आंकड़े देखें। 2B डलने तक खरीद का इनपुट पक्का नहीं है।' }) : null, PADHA]);
+      }
       var nothing = !rows.length && !(r.only_portal || []).length;
       return say([{ b: (mine.length ? mine[0] + ', ' : '') + k.name + (nothing ? ': अभी कोई बिल नहीं है' : L.length ? ': ये बाकी हैं' : ': सब मिल रहा है') }, nothing ? 'क्या करें: GST हिसाब में इस तिमाही की 2B फाइल डालें और Purchase बिल चढ़ाएँ।' : L.length ? { ul: L } : 'ऐप और पोर्टल के बिल बराबर हैं।',
         miss.length ? 'पोर्टल वाले बिल पार्टी से मँगाकर ऐप में चढ़ाएँगे, तो खरीद का हिसाब पूरा होगा।' : null, wait_.length ? 'जो पोर्टल पर नहीं हैं, उनका इनपुट तभी मिलेगा जब पार्टी अपने R1 में बिल डालेगी। अभी 3B बनाने पर यह इनपुट रुका रहेगा।' : null,
@@ -405,7 +416,7 @@
     clearTip(); var t = mk('div'), b = mk('button', '', 'ठीक है'); t.id = 'tsch-tip'; t.setAttribute('role', 'status'); t.appendChild(mk('span', '', text)); t.appendChild(b); b.onclick = clearTip; document.body.appendChild(t);
     els = (els || []).filter(Boolean); els.forEach(function (e) { e.classList.add('tsch-glow'); }); if (els[0]) els[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
-  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, led: g.led, gq: g.gq, mark: g.mark, page: g.page, t: Date.now() })); } catch (e) { /* */ } }
+  function keep(g) { try { sessionStorage.setItem(PEND, JSON.stringify({ id: g.id, find: g.find, edit: g.edit, party: g.party, refs: g.refs, tip: g.tip, led: g.led, gq: g.gq, mark: g.mark, slot: g.slot, page: g.page, t: Date.now() })); } catch (e) { /* */ } }
   function run(g) {
     if (box) box.classList.remove('on'); clearTip();
     var want = g.page || '';
@@ -427,6 +438,7 @@
         return sleep(900).then(function () { var ed = btn(/^(Edit|सुधार|बदल)/)(), p = $('.product-row') || $('.product-card'); if (!p && !ed) return tip('"' + g.find + '" नाम का आइटम नहीं मिला। क्या करें: ऊपर खोज में छोटा नाम या कोड लिखें।', [e.closest('label') || e]); tip(g.tip, [g.edit ? ed || p : p]); });
       });
       if (g.party) return openParty(g);
+      if (g.slot || g.id === 'gst2b') return wait(function () { return $('[data-testid=gst-slot-2B-' + (g.slot || quarter('').q) + ']'); }, 5000).then(function (e) { tip(g.tip, [e]); });
       if (g.led) return openLed(g);
       if (g.gq) return wait(function () { return $('main select[aria-label="तिमाही"]'); }, 4000).then(function (q) { var y = $('main select[aria-label="साल"]'); if (y) pickSel(y, g.gq.fy); return sleep(150).then(function () { if (q) pickSel($('main select[aria-label="तिमाही"]') || q, g.gq.q); tip(g.tip, [q]); }); });
       if (g.mark) return wait(function () { return all('[data-testid=item],main tr,main article,main .card button').filter(function (x) { return txt(x).indexOf(g.mark) >= 0; }).pop(); }, 7000).then(function (e) { tip(g.tip, [e]); });
@@ -454,17 +466,16 @@
   // ---- बटन दिखाना ----
   function place() {
     var nav = $('nav.bottom-nav'), ready = token() && (PAGE ? $('header.top') : nav && nav.children.length);
-    if (!ready) { if (fab) fab.style.display = 'none'; return; }
+    document.body.classList.toggle('tsch-on', !!ready); if (!ready) { if (fab) fab.style.display = 'none'; return; }
     if (!fab) { fab = mk('button', '', '💬 Help'); fab.id = 'tsch-fab'; fab.setAttribute('data-help-text', 'पूछें कि कौन सा काम कहाँ होगा'); fab.onclick = open; document.body.appendChild(fab); }
-    var r = nav && nav.getBoundingClientRect(), low = r && r.width > innerWidth * 0.7 && r.bottom > innerHeight - 30;
-    drawBar(); fab.style.display = ''; fab.style.bottom = (low ? innerHeight - r.top + 12 : 90 * (innerWidth >= 900 && PAGE ? 2 : 0.2) + 0) + 'px';
+    drawBar(); fab.style.display = '';
   }
   function start() {
     if (token()) { loadCfg(); who(); }
     place(); setInterval(place, 800); document.addEventListener('click', function () { setTimeout(drawBar, 120); });
     var p = null; try { p = JSON.parse(sessionStorage.getItem(PEND) || 'null'); sessionStorage.removeItem(PEND); } catch (e) { /* */ }
     if (!p || Date.now() - p.t > 60000) return;
-    var kg = G.filter(function (x) { return x.id === p.id; })[0], g = kg ? Object.assign({}, kg, { tip: p.tip || kg.tip, gq: p.gq }) : p.id === 'led' ? { id: 'led', own: 1, page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: p.led, tip: p.tip } : p.id === 'tallyS' ? { id: 'tallyS', own: 1, page: 'hisab', go: [q1('[data-testid=t-S]')], mark: p.mark, tip: p.tip } : { id: p.id, go: [p.party || p.id === 'plist' ? NAV.party : NAV.home], find: p.find, edit: p.edit, party: p.party, refs: p.refs, tip: p.tip };
+    var kg = G.filter(function (x) { return x.id === p.id; })[0], g = kg ? Object.assign({}, kg, { tip: p.tip || kg.tip, gq: p.gq, slot: p.slot }) : p.id === 'led' ? { id: 'led', own: 1, page: 'accounts', go: [q1('[data-testid=tab-ledger]')], led: p.led, tip: p.tip } : p.id === 'tallyS' ? { id: 'tallyS', own: 1, page: 'hisab', go: [q1('[data-testid=t-S]')], mark: p.mark, tip: p.tip } : { id: p.id, go: [p.party || p.id === 'plist' ? NAV.party : NAV.home], find: p.find, edit: p.edit, party: p.party, refs: p.refs, tip: p.tip };
     wait(function () { return PAGE === 'accounts' ? $('nav.tabs') : PAGE ? $('header.top') : navs().length > 2; }, 15000).then(function (ok) { if (ok) who().then(function () { if (allowed(g) && (!p.party || me.own)) run(g); }); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
